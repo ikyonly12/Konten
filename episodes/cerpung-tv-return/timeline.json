@@ -1,0 +1,810 @@
+{
+ "timeline": [
+  {
+   "id": "01",
+   "speaker": "DAN",
+   "start": 0.2,
+   "end": 4.185,
+   "window": [
+    0.2,
+    4.1
+   ],
+   "text": "Morning, Maya. I'm returning this TV for the forty-seventh time.",
+   "highlights": [
+    {
+     "word": "forty-seventh",
+     "occ": 0
+    }
+   ],
+   "gain_class": "hook",
+   "gain_db": 0.22,
+   "speech_s": 3.861,
+   "pauses_s": [
+    0.124,
+    0
+   ],
+   "pause_scale": 0.55,
+   "fit_tempo": 1.0,
+   "beat": {
+    "listener": "MAYA",
+    "eyeline": "MAYA, then receipt on 'forty-seventh'",
+    "expression": "DAN easy half-smile / MAYA brows up, mouth neutral",
+    "action": "DAN stops at floor mark, sets receipt on counter, huge TV box beside him",
+    "camera": "wide two-shot push-in, anchor 'forty-seventh'",
+    "insert": "receipt 'RETURN #47 - $299.00' readable before 'forty-seventh', dwell>=0.8s; RETURNS sign + MAYA name tag; policy sign still hidden by TV box",
+    "stop_point": "floor mark left-front of returns counter",
+    "highlight": "forty-seventh"
+   }
+  },
+  {
+   "id": "02",
+   "speaker": "MAYA",
+   "start": 4.48,
+   "end": 6.62,
+   "window": [
+    4.48,
+    6.62
+   ],
+   "text": "Dan, that screen is bigger than my car.",
+   "highlights": [
+    {
+     "word": "bigger",
+     "occ": 0
+    }
+   ],
+   "gain_class": "excited",
+   "gain_db": 0.13,
+   "speech_s": 2.033,
+   "pauses_s": [
+    0.107,
+    0
+   ],
+   "pause_scale": 0.648,
+   "fit_tempo": 1.0,
+   "beat": {
+    "listener": "DAN",
+    "eyeline": "TV box on 'bigger', back to DAN on 'car'",
+    "expression": "MAYA incredulous / DAN quietly proud",
+    "action": "MAYA stops facing DAN, hands measure box width",
+    "camera": "two-shot shift right, anchor 'bigger'",
+    "insert": "box size label '85in' readable",
+    "stop_point": "behind returns counter right",
+    "highlight": "bigger"
+   }
+  },
+  {
+   "id": "03",
+   "speaker": "DAN",
+   "start": 7.0,
+   "end": 10.27,
+   "window": [
+    7.0,
+    10.11
+   ],
+   "text": "Same TV. Well, same receipt: two hundred ninety-nine.",
+   "highlights": [
+    {
+     "word": "receipt",
+     "occ": 0
+    }
+   ],
+   "gain_class": "neutral",
+   "gain_db": -0.41,
+   "speech_s": 3.258,
+   "pauses_s": [
+    0.103,
+    0
+   ],
+   "pause_scale": 0.55,
+   "fit_tempo": 1.028,
+   "beat": {
+    "listener": "MAYA",
+    "eyeline": "receipt on 'receipt', MAYA on 'two ninety-nine'",
+    "expression": "DAN deadpan / MAYA suspicious squint",
+    "action": "DAN taps receipt twice (hand to target)",
+    "camera": "push-in to receipt between them, anchor 'receipt'",
+    "insert": "receipt '$299.00' large readable, dwell>=0.8s",
+    "stop_point": "floor mark left-front of returns counter",
+    "highlight": "receipt"
+   }
+  },
+  {
+   "id": "04",
+   "speaker": "MAYA",
+   "start": 10.49,
+   "end": 13.911,
+   "window": [
+    10.49,
+    13.88
+   ],
+   "text": "Forty-seven Fridays ago, that bought our smallest TV.",
+   "highlights": [
+    {
+     "word": "smallest",
+     "occ": 0
+    }
+   ],
+   "gain_class": "warm",
+   "gain_db": -0.58,
+   "speech_s": 3.269,
+   "pauses_s": [
+    0.121,
+    0
+   ],
+   "pause_scale": 0.642,
+   "fit_tempo": 1.0,
+   "beat": {
+    "listener": "DAN",
+    "eyeline": "small TV on 'smallest'",
+    "expression": "MAYA wry remembering / DAN relaxed",
+    "action": "flashback match cut on receipt stamp; MAYA slides small 24in TV to DAN, same counter/stop marks",
+    "camera": "wider two-shot, anchor 'smallest'",
+    "insert": "small TV price tag '$299' + '24in' label readable before 'smallest'",
+    "stop_point": "behind returns counter right",
+    "highlight": "smallest"
+   }
+  },
+  {
+   "id": "05",
+   "speaker": "DAN",
+   "start": 14.25,
+   "end": 18.004,
+   "window": [
+    14.25,
+    18.0
+   ],
+   "text": "Your sign promised: \"No questions. No deadline. Ever.\"",
+   "highlights": [
+    {
+     "word": "Ever",
+     "occ": 0
+    }
+   ],
+   "gain_class": "hook",
+   "gain_db": 0.07,
+   "speech_s": 3.414,
+   "pauses_s": [
+    0.157,
+    0.179,
+    0
+   ],
+   "pause_scale": 0.748,
+   "fit_tempo": 1.0,
+   "beat": {
+    "listener": "MAYA",
+    "eyeline": "policy sign on 'sign', MAYA on 'Ever'",
+    "expression": "DAN pointedly clear / MAYA swallows",
+    "action": "DAN points at policy sign (arm on target side), MAYA turns to follow",
+    "camera": "tilt/push to sign behind MAYA, anchor 'No questions' (arrive -0.3s)",
+    "insert": "policy sign first fully readable 'NO QUESTIONS. NO DEADLINE. EVER.', dwell>=1.2s",
+    "stop_point": "floor mark left-front of returns counter",
+    "highlight": "Ever"
+   }
+  },
+  {
+   "id": "06",
+   "speaker": "MAYA",
+   "start": 18.38,
+   "end": 21.3,
+   "window": [
+    18.38,
+    21.3
+   ],
+   "text": "Every Friday since, a bigger TV went on sale...",
+   "highlights": [
+    {
+     "word": "bigger",
+     "occ": 0
+    }
+   ],
+   "gain_class": "warm",
+   "gain_db": -0.03,
+   "speech_s": 2.784,
+   "pauses_s": [
+    0.136,
+    0
+   ],
+   "pause_scale": 0.722,
+   "fit_tempo": 1.0,
+   "beat": {
+    "listener": "DAN",
+    "eyeline": "TV wall on 'bigger', DAN on 'sale'",
+    "expression": "MAYA resigned, counting / DAN nods",
+    "action": "MAYA points along growing TV row",
+    "camera": "short pan following MAYA hand, anchor 'bigger'",
+    "insert": "sale tag 'SALE $299' on bigger TV readable",
+    "stop_point": "behind returns counter right",
+    "highlight": "bigger"
+   }
+  },
+  {
+   "id": "07",
+   "speaker": "DAN",
+   "start": 21.68,
+   "end": 25.31,
+   "window": [
+    21.68,
+    25.15
+   ],
+   "text": "For exactly two hundred ninety-nine. I returned last week's,",
+   "highlights": [
+    {
+     "word": "exactly",
+     "occ": 0
+    }
+   ],
+   "gain_class": "neutral",
+   "gain_db": -1.19,
+   "speech_s": 3.49,
+   "pauses_s": [
+    0.1,
+    0.116,
+    0
+   ],
+   "pause_scale": 0.55,
+   "fit_tempo": 1.021,
+   "beat": {
+    "listener": "MAYA",
+    "eyeline": "price tag on 'exactly', old TV box on 'last week's'",
+    "expression": "DAN pleased-logical / MAYA sighs",
+    "action": "DAN pushes last week's TV box onto counter",
+    "camera": "two-shot, push-in price tag, anchor 'exactly'",
+    "insert": "price tag '$299' beside refund receipt '$299.00' readable",
+    "stop_point": "floor mark left-front of returns counter",
+    "highlight": "exactly"
+   }
+  },
+  {
+   "id": "08",
+   "speaker": "MAYA",
+   "start": 25.53,
+   "end": 27.92,
+   "window": [
+    25.53,
+    27.92
+   ],
+   "text": "bought this week's, and never spent another cent.",
+   "highlights": [
+    {
+     "word": "never",
+     "occ": 0
+    }
+   ],
+   "gain_class": "excited",
+   "gain_db": 0.33,
+   "speech_s": 2.222,
+   "pauses_s": [
+    0.168,
+    0
+   ],
+   "pause_scale": 0.892,
+   "fit_tempo": 1.0,
+   "beat": {
+    "listener": "DAN",
+    "eyeline": "DAN throughout, his closed wallet on 'never'",
+    "expression": "MAYA amazed-annoyed / DAN shrugs",
+    "action": "MAYA hands over bigger TV box; DAN never opens wallet",
+    "camera": "two-shot, anchor 'never'",
+    "insert": "size label one step up + '$299' tag readable",
+    "stop_point": "behind returns counter right",
+    "highlight": "never"
+   }
+  },
+  {
+   "id": "09",
+   "speaker": "DAN",
+   "start": 28.3,
+   "end": 32.735,
+   "window": [
+    28.3,
+    32.75
+   ],
+   "text": "Thirty-two inches. Forty-three. Fifty-five. Sixty-five inches.",
+   "highlights": [
+    {
+     "word": "Sixty-five",
+     "occ": 0
+    }
+   ],
+   "gain_class": "excited",
+   "gain_db": -1.32,
+   "speech_s": 3.831,
+   "pauses_s": [
+    0.18,
+    0.18,
+    0.21,
+    0.0
+   ],
+   "pause_scale": 1.0,
+   "fit_tempo": 1.0,
+   "beat": {
+    "listener": "MAYA",
+    "eyeline": "each size label as named",
+    "expression": "DAN prouder each cut / MAYA tireder each cut",
+    "action": "escalation montage, match cut mid-action per size 32/43/55/65in, both return to stop marks facing each other",
+    "camera": "locked two-shot, gradual push-in, anchor each size number",
+    "insert": "labels '32in','43in','55in','65in' + return counter #8/#19/#31/#40 readable in turn",
+    "stop_point": "floor mark left-front of returns counter",
+    "highlight": "Sixty-five"
+   }
+  },
+  {
+   "id": "10",
+   "speaker": "MAYA",
+   "start": 33.13,
+   "end": 36.885,
+   "window": [
+    33.13,
+    37.02
+   ],
+   "text": "Seventy-five. Eighty-five. Our manager tried to stop you.",
+   "highlights": [
+    {
+     "word": "manager",
+     "occ": 0
+    }
+   ],
+   "gain_class": "warm",
+   "gain_db": -0.52,
+   "speech_s": 3.2,
+   "pauses_s": [
+    0.18,
+    0.21,
+    0.15,
+    0.0
+   ],
+   "pause_scale": 1.0,
+   "fit_tempo": 1.0,
+   "beat": {
+    "listener": "DAN",
+    "eyeline": "75in/85in labels, then manager silhouette on 'manager'",
+    "expression": "MAYA exhausted / DAN calm",
+    "action": "75in then 85in boxes (counter #44/#46); manager steps into background, raises stopping hand",
+    "camera": "two-shot widens, anchor 'manager'",
+    "insert": "labels '75in','85in' + counter '#46' readable",
+    "stop_point": "behind returns counter right",
+    "highlight": "manager"
+   }
+  },
+  {
+   "id": "11",
+   "speaker": "DAN",
+   "start": 37.4,
+   "end": 39.856,
+   "window": [
+    37.4,
+    39.85
+   ],
+   "text": "He read your sign, then quietly walked away.",
+   "highlights": [
+    {
+     "word": "quietly",
+     "occ": 0
+    }
+   ],
+   "gain_class": "neutral",
+   "gain_db": -1.12,
+   "speech_s": 2.265,
+   "pauses_s": [
+    0.185,
+    0
+   ],
+   "pause_scale": 0.88,
+   "fit_tempo": 1.0,
+   "beat": {
+    "listener": "MAYA",
+    "eyeline": "policy sign on 'sign', departing manager on 'quietly'",
+    "expression": "DAN deadpan / MAYA suppresses smile",
+    "action": "manager reads policy sign, lowers hand, walks away; DAN points at sign once",
+    "camera": "two-shot, push-in sign, anchor 'sign'",
+    "insert": "policy sign 'NO QUESTIONS. NO DEADLINE. EVER.' readable, dwell>=0.8s",
+    "stop_point": "floor mark left-front of returns counter",
+    "highlight": "quietly"
+   }
+  },
+  {
+   "id": "12",
+   "speaker": "MAYA",
+   "start": 40.23,
+   "end": 44.259,
+   "window": [
+    40.23,
+    43.98
+   ],
+   "text": "Today makes forty-seven returns. Refund: two hundred ninety-nine.",
+   "highlights": [
+    {
+     "word": "forty-seven",
+     "occ": 0
+    }
+   ],
+   "gain_class": "neutral",
+   "gain_db": 0.14,
+   "speech_s": 3.811,
+   "pauses_s": [
+    0.103,
+    0.116,
+    0
+   ],
+   "pause_scale": 0.55,
+   "fit_tempo": 1.0,
+   "beat": {
+    "listener": "DAN",
+    "eyeline": "receipt on 'forty-seven', register screen on 'Refund'",
+    "expression": "MAYA formally resigned / DAN waits",
+    "action": "present day match cut on stamp; MAYA stamps receipt, register beeps, refund receipt prints; then ~1.0s pre-payoff hush, both still facing each other",
+    "camera": "push-in receipt/register between them, anchor 'forty-seven'",
+    "insert": "stamp 'RETURN #47' + register 'REFUND $299.00' readable, dwell>=0.8s",
+    "stop_point": "behind returns counter right",
+    "highlight": "forty-seven"
+   }
+  },
+  {
+   "id": "13",
+   "speaker": "DAN",
+   "start": 44.93,
+   "end": 47.521,
+   "window": [
+    44.93,
+    47.52
+   ],
+   "text": "Then I'll take the biggest TV in the store.",
+   "highlights": [
+    {
+     "word": "biggest",
+     "occ": 0
+    }
+   ],
+   "gain_class": "payoff",
+   "gain_db": -0.35,
+   "speech_s": 2.467,
+   "pauses_s": [
+    0.124,
+    0
+   ],
+   "pause_scale": 0.55,
+   "fit_tempo": 1.0,
+   "beat": {
+    "listener": "MAYA",
+    "eyeline": "biggest TV on far wall on 'biggest', MAYA at line end",
+    "expression": "DAN quietly certain / MAYA freezes",
+    "action": "DAN points at 98in TV (size label still covered by sale banner), stops facing MAYA",
+    "camera": "two-shot push toward point direction, anchor 'biggest'",
+    "insert": "biggest TV full in frame, SALE banner visible, price not yet readable",
+    "stop_point": "floor mark left-front of returns counter",
+    "highlight": "biggest"
+   }
+  },
+  {
+   "id": "14",
+   "speaker": "MAYA",
+   "start": 47.9,
+   "end": 51.379,
+   "window": [
+    47.9,
+    51.22
+   ],
+   "text": "The ninety-eight-inch? It finally dropped to two hundred ninety-nine.",
+   "highlights": [
+    {
+     "word": "ninety-eight-inch",
+     "occ": 0
+    }
+   ],
+   "gain_class": "payoff",
+   "gain_db": 1.41,
+   "speech_s": 3.389,
+   "pauses_s": [
+    0.1,
+    0.124,
+    0
+   ],
+   "pause_scale": 0.55,
+   "fit_tempo": 1.027,
+   "beat": {
+    "listener": "DAN",
+    "eyeline": "98in TV on 'ninety-eight', price tag on 'two ninety-nine'",
+    "expression": "MAYA disbelieving, melting / DAN small smile",
+    "action": "banner shifts / MAYA points at price tag",
+    "camera": "push-in price tag, anchor 'ninety-eight' (label arrives -0.3s)",
+    "insert": "label '98in' + tag 'SALE $299' readable, dwell>=1.0s",
+    "stop_point": "behind returns counter right",
+    "highlight": "ninety-eight-inch"
+   }
+  },
+  {
+   "id": "15",
+   "speaker": "DAN",
+   "start": 51.6,
+   "end": 54.7,
+   "window": [
+    51.6,
+    54.7
+   ],
+   "text": "Perfect. My first TV just bought my last one.",
+   "highlights": [
+    {
+     "word": "first",
+     "occ": 0
+    }
+   ],
+   "gain_class": "payoff",
+   "gain_db": -0.63,
+   "speech_s": 2.954,
+   "pauses_s": [
+    0.146,
+    0
+   ],
+   "pause_scale": 0.696,
+   "fit_tempo": 1.0,
+   "beat": {
+    "listener": "MAYA",
+    "eyeline": "first receipt on 'first', 98in TV on 'last'",
+    "expression": "DAN warmly pleased / MAYA small surrender laugh",
+    "action": "DAN sets $299 receipt on counter, MAYA slides it to register",
+    "camera": "two-shot, anchor 'first'",
+    "insert": "receipt '$299.00' and '98in' label readable in one frame",
+    "stop_point": "floor mark left-front of returns counter",
+    "highlight": "first"
+   }
+  },
+  {
+   "id": "16",
+   "speaker": "MAYA",
+   "start": 55.08,
+   "end": 57.18,
+   "window": [
+    55.08,
+    57.02
+   ],
+   "text": "No questions. No deadline.",
+   "highlights": [
+    {
+     "word": "deadline",
+     "occ": 0
+    }
+   ],
+   "gain_class": "warm",
+   "gain_db": -0.4,
+   "speech_s": 2.126,
+   "pauses_s": [
+    0.124,
+    0
+   ],
+   "pause_scale": 0.55,
+   "fit_tempo": 1.052,
+   "beat": {
+    "listener": "DAN",
+    "eyeline": "policy sign on 'No questions', DAN on 'deadline'",
+    "expression": "MAYA formally quoting, wry smile / DAN waits for punchline",
+    "action": "MAYA thumbs toward policy sign",
+    "camera": "two-shot, push-in sign, anchor 'deadline'",
+    "insert": "policy sign readable, dwell>=0.8s",
+    "stop_point": "behind returns counter right",
+    "highlight": "deadline"
+   }
+  },
+  {
+   "id": "17",
+   "speaker": "DAN",
+   "start": 57.4,
+   "end": 59.246,
+   "window": [
+    57.4,
+    59.48
+   ],
+   "text": "Ever. See you next Friday, Maya.",
+   "highlights": [
+    {
+     "word": "Ever",
+     "occ": 0
+    }
+   ],
+   "gain_class": "payoff",
+   "gain_db": 0.13,
+   "speech_s": 1.832,
+   "pauses_s": [
+    0.248,
+    0
+   ],
+   "pause_scale": 0.871,
+   "fit_tempo": 1.12,
+   "beat": {
+    "listener": "MAYA",
+    "eyeline": "MAYA on 'Ever', sliding door on 'next Friday', back to MAYA",
+    "expression": "DAN deadpan smile / MAYA eyes-closed resigned, then smiles",
+    "action": "DAN pushes cart with 98in TV one step toward door (match-on-action, never passes MAYA), small wave",
+    "camera": "pull-back to hook composition (loop echo), anchor 'Friday'",
+    "insert": "receipt 'RETURN #47 - $299.00' on counter + '98in' label readable in final frame",
+    "stop_point": "floor mark left-front of returns counter",
+    "highlight": "Ever"
+   }
+  }
+ ],
+ "words": 135,
+ "duration_s": 60.0,
+ "casting": {
+  "DAN": {
+   "blend": {
+    "am_michael": 0.7,
+    "am_fenrir": 0.3
+   },
+   "test_sentence_f0_median_hz": 133,
+   "test_f0_p25_hz": 106,
+   "test_f0_p75_hz": 148,
+   "target_median_hz": [
+    100,
+    140
+   ]
+  },
+  "MAYA": {
+   "blend": {
+    "af_heart": 0.7,
+    "af_bella": 0.3
+   },
+   "test_sentence_f0_median_hz": 203,
+   "test_f0_p25_hz": 184,
+   "test_f0_p75_hz": 226,
+   "target_median_hz": [
+    180,
+    230
+   ]
+  }
+ },
+ "post": {
+  "DAN": {
+   "pitch_st": 0,
+   "tempo": 1.0
+  },
+  "MAYA": {
+   "pitch_st": 0,
+   "tempo": 1.0
+  }
+ },
+ "highlight_post": {
+  "04": [
+   {
+    "word": "smallest",
+    "start": 2.23,
+    "end": 2.69,
+    "tempo": 0.88,
+    "pitch_st": 0.0,
+    "gain_db": 0.0
+   },
+   {
+    "word": "__line__",
+    "start": 0,
+    "end": 999,
+    "tempo": 1.0,
+    "pitch_st": 0.0,
+    "gain_db": -0.8
+   }
+  ],
+  "10": [
+   {
+    "word": "manager",
+    "start": 2.51,
+    "end": 2.85,
+    "tempo": 0.88,
+    "pitch_st": 1.2,
+    "gain_db": 0.0
+   },
+   {
+    "word": "__line__",
+    "start": 0,
+    "end": 999,
+    "tempo": 1.0,
+    "pitch_st": 0.0,
+    "gain_db": -0.8
+   }
+  ],
+  "16": [
+   {
+    "word": "deadline.",
+    "start": 1.32,
+    "end": 1.72,
+    "tempo": 1.0,
+    "pitch_st": 1.2,
+    "gain_db": 2.0
+   },
+   {
+    "word": "__line__",
+    "start": 0,
+    "end": 999,
+    "tempo": 1.0,
+    "pitch_st": 0.0,
+    "gain_db": -0.8
+   }
+  ],
+  "17": [
+   {
+    "word": "Ever.",
+    "start": 0.08,
+    "end": 0.22,
+    "tempo": 0.88,
+    "pitch_st": 1.2,
+    "gain_db": 0.0
+   },
+   {
+    "word": "__line__",
+    "start": 0,
+    "end": 999,
+    "tempo": 1.0,
+    "pitch_st": 0.0,
+    "gain_db": -0.8
+   }
+  ],
+  "05": [
+   {
+    "word": "Ever.",
+    "start": 3.27,
+    "end": 3.53,
+    "tempo": 0.88,
+    "pitch_st": 0.0,
+    "gain_db": 0.0
+   },
+   {
+    "word": "__line__",
+    "start": 0,
+    "end": 999,
+    "tempo": 1.0,
+    "pitch_st": 0.0,
+    "gain_db": -0.8
+   }
+  ],
+  "09": [
+   {
+    "word": "Sixty-five",
+    "start": 3.2,
+    "end": 3.68,
+    "tempo": 0.88,
+    "pitch_st": 0.0,
+    "gain_db": 0.0
+   },
+   {
+    "word": "__line__",
+    "start": 0,
+    "end": 999,
+    "tempo": 1.0,
+    "pitch_st": 0.0,
+    "gain_db": -0.8
+   }
+  ],
+  "11": [
+   {
+    "word": "quietly",
+    "start": 1.28,
+    "end": 1.56,
+    "tempo": 0.88,
+    "pitch_st": 0.0,
+    "gain_db": 0.0
+   },
+   {
+    "word": "__line__",
+    "start": 0,
+    "end": 999,
+    "tempo": 1.0,
+    "pitch_st": 0.0,
+    "gain_db": -0.8
+   }
+  ],
+  "14": [
+   {
+    "word": "ninety-eight-inch?",
+    "start": 0.2,
+    "end": 1.08,
+    "tempo": 1.0,
+    "pitch_st": 1.2,
+    "gain_db": 0.0
+   },
+   {
+    "word": "__line__",
+    "start": 0,
+    "end": 999,
+    "tempo": 1.0,
+    "pitch_st": 0.0,
+    "gain_db": -0.8
+   }
+  ]
+ }
+}

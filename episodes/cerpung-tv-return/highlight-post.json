@@ -1,0 +1,146 @@
+{
+ "04": [
+  {
+   "word": "smallest",
+   "start": 2.23,
+   "end": 2.69,
+   "tempo": 0.88,
+   "pitch_st": 0.0,
+   "gain_db": 0.0
+  },
+  {
+   "word": "__line__",
+   "start": 0,
+   "end": 999,
+   "tempo": 1.0,
+   "pitch_st": 0.0,
+   "gain_db": -0.8
+  }
+ ],
+ "10": [
+  {
+   "word": "manager",
+   "start": 2.51,
+   "end": 2.85,
+   "tempo": 0.88,
+   "pitch_st": 1.2,
+   "gain_db": 0.0
+  },
+  {
+   "word": "__line__",
+   "start": 0,
+   "end": 999,
+   "tempo": 1.0,
+   "pitch_st": 0.0,
+   "gain_db": -0.8
+  }
+ ],
+ "16": [
+  {
+   "word": "deadline.",
+   "start": 1.32,
+   "end": 1.72,
+   "tempo": 1.0,
+   "pitch_st": 1.2,
+   "gain_db": 2.0
+  },
+  {
+   "word": "__line__",
+   "start": 0,
+   "end": 999,
+   "tempo": 1.0,
+   "pitch_st": 0.0,
+   "gain_db": -0.8
+  }
+ ],
+ "17": [
+  {
+   "word": "Ever.",
+   "start": 0.08,
+   "end": 0.22,
+   "tempo": 0.88,
+   "pitch_st": 1.2,
+   "gain_db": 0.0
+  },
+  {
+   "word": "__line__",
+   "start": 0,
+   "end": 999,
+   "tempo": 1.0,
+   "pitch_st": 0.0,
+   "gain_db": -0.8
+  }
+ ],
+ "05": [
+  {
+   "word": "Ever.",
+   "start": 3.27,
+   "end": 3.53,
+   "tempo": 0.88,
+   "pitch_st": 0.0,
+   "gain_db": 0.0
+  },
+  {
+   "word": "__line__",
+   "start": 0,
+   "end": 999,
+   "tempo": 1.0,
+   "pitch_st": 0.0,
+   "gain_db": -0.8
+  }
+ ],
+ "09": [
+  {
+   "word": "Sixty-five",
+   "start": 3.2,
+   "end": 3.68,
+   "tempo": 0.88,
+   "pitch_st": 0.0,
+   "gain_db": 0.0
+  },
+  {
+   "word": "__line__",
+   "start": 0,
+   "end": 999,
+   "tempo": 1.0,
+   "pitch_st": 0.0,
+   "gain_db": -0.8
+  }
+ ],
+ "11": [
+  {
+   "word": "quietly",
+   "start": 1.28,
+   "end": 1.56,
+   "tempo": 0.88,
+   "pitch_st": 0.0,
+   "gain_db": 0.0
+  },
+  {
+   "word": "__line__",
+   "start": 0,
+   "end": 999,
+   "tempo": 1.0,
+   "pitch_st": 0.0,
+   "gain_db": -0.8
+  }
+ ],
+ "14": [
+  {
+   "word": "ninety-eight-inch?",
+   "start": 0.2,
+   "end": 1.08,
+   "tempo": 1.0,
+   "pitch_st": 1.2,
+   "gain_db": 0.0
+  },
+  {
+   "word": "__line__",
+   "start": 0,
+   "end": 999,
+   "tempo": 1.0,
+   "pitch_st": 0.0,
+   "gain_db": -0.8
+  }
+ ]
+}

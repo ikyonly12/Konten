@@ -1,0 +1,571 @@
+{
+ "whisper": "small.en",
+ "tokens": 150,
+ "verbatim_stem": 143,
+ "verbatim_master": 145,
+ "verbatim_stem_pct": 95.3,
+ "verbatim_master_pct": 96.7,
+ "heard_stem": "Morning Maya. I'm returning this TV for the 47th time Dan that screen is bigger than my car same TV Well, Sam receipt 299 47 Fridays ago that bought our smallest TV your sign promised no questions No deadline ever every Friday since a bigger TV went on sale for exactly two hundred ninety -nine. I returned last week's. Bought this week's and never spent another cent. Thirty -two inches. Forty -three. Fifty -five. Sixty -five inches. Seventy -five. Eighty -five. Our manager tried to stop you. He read your sign then, quietly walked away. Today makes forty -seven returns. Refund two hundred ninety -nine. Then I'll take the biggest TV in the store. The ninety -eight inch. It finally dropped to two Perfect, my. First TV just bought my last one. No questions. No. Deadline. Ever. See you next Friday, Maya.",
+ "heard_master": "Morning Maya, I'm returning this TV for the 47th time. Dan, that screen is bigger than my car. Same TV, well same. Receipt 299. 47 Fridays ago, that bought our smallest TV. Your sign promised, no questions, no deadline, ever. Every Friday since, a bigger TV went on sale. For exactly 299, I returned last week's. Bought this week's and never spent another cent. 32 inches, 43, 55, 65 inches 75, 85, our manager tried to stop you He read your sign then, quietly walked away Today makes 47 returns, refund, 299 Then I'll take the biggest TV in the store The 90th inch, it finally dropped to 299 Perfect, my first TV just bought my last one No questions, no, deadline Ever. See you next Friday, Maya.",
+ "casting_f0": {
+  "DAN": {
+   "f0_median_hz": 130.4,
+   "f0_p25_hz": 111.9,
+   "f0_p75_hz": 154.3,
+   "f0_frames": 1525,
+   "target_median_hz": [
+    100,
+    140
+   ],
+   "pass": true,
+   "line_rms_median": 0.1067
+  },
+  "MAYA": {
+   "f0_median_hz": 213.3,
+   "f0_p25_hz": 186.8,
+   "f0_p75_hz": 241.2,
+   "f0_frames": 1395,
+   "target_median_hz": [
+    180,
+    230
+   ],
+   "pass": true,
+   "line_rms_median": 0.1096
+  },
+  "direction": {
+   "maya_minus_dan_semitones": 8.52,
+   "pass": true
+  }
+ },
+ "highlights": [
+  {
+   "line": "01",
+   "speaker": "DAN",
+   "word": "forty-seventh",
+   "dur_s": 0.88,
+   "ratio": 2.44,
+   "df0_st": 2.97,
+   "drms_db": 4.95,
+   "prob": 0.95,
+   "target": [
+    1.3,
+    1.0,
+    1.5
+   ],
+   "pass": true
+  },
+  {
+   "line": "02",
+   "speaker": "MAYA",
+   "word": "bigger",
+   "dur_s": 0.32,
+   "ratio": 1.23,
+   "df0_st": 3.09,
+   "drms_db": 3.74,
+   "prob": 0.99,
+   "target": [
+    1.3,
+    1.0,
+    1.5
+   ],
+   "pass": true
+  },
+  {
+   "line": "04",
+   "speaker": "MAYA",
+   "word": "smallest",
+   "dur_s": 0.54,
+   "ratio": 1.17,
+   "df0_st": 4.49,
+   "drms_db": 5.96,
+   "prob": 1.0,
+   "target": [
+    1.3,
+    1.0,
+    1.5
+   ],
+   "pass": false
+  },
+  {
+   "line": "05",
+   "speaker": "DAN",
+   "word": "Ever.",
+   "dur_s": 0.62,
+   "ratio": 1.22,
+   "df0_st": 1.12,
+   "drms_db": 2.14,
+   "prob": 0.95,
+   "target": [
+    1.3,
+    1.0,
+    1.5
+   ],
+   "pass": true
+  },
+  {
+   "line": "06",
+   "speaker": "MAYA",
+   "word": "bigger",
+   "dur_s": 0.42,
+   "ratio": 1.24,
+   "df0_st": 2.77,
+   "drms_db": 5.2,
+   "prob": 0.99,
+   "target": [
+    1.3,
+    1.0,
+    1.5
+   ],
+   "pass": true
+  },
+  {
+   "line": "07",
+   "speaker": "DAN",
+   "word": "exactly",
+   "dur_s": 0.68,
+   "ratio": 2.0,
+   "df0_st": 4.49,
+   "drms_db": 3.39,
+   "prob": 0.96,
+   "target": [
+    1.3,
+    1.0,
+    1.5
+   ],
+   "pass": true
+  },
+  {
+   "line": "08",
+   "speaker": "MAYA",
+   "word": "never",
+   "dur_s": 0.46,
+   "ratio": 1.53,
+   "df0_st": 2.07,
+   "drms_db": 3.25,
+   "prob": 0.95,
+   "target": [
+    1.3,
+    1.0,
+    1.5
+   ],
+   "pass": true
+  },
+  {
+   "line": "09",
+   "speaker": "DAN",
+   "word": "Sixty-five",
+   "dur_s": 0.64,
+   "ratio": 1.6,
+   "df0_st": 2.8,
+   "drms_db": 2.46,
+   "prob": 0.99,
+   "target": [
+    1.3,
+    1.0,
+    1.5
+   ],
+   "pass": true
+  },
+  {
+   "line": "10",
+   "speaker": "MAYA",
+   "word": "manager",
+   "dur_s": 0.38,
+   "ratio": 1.19,
+   "df0_st": -0.28,
+   "drms_db": 3.34,
+   "prob": 0.98,
+   "target": [
+    1.3,
+    1.0,
+    1.5
+   ],
+   "pass": false
+  },
+  {
+   "line": "11",
+   "speaker": "DAN",
+   "word": "quietly",
+   "dur_s": 0.44,
+   "ratio": 1.69,
+   "df0_st": 2.67,
+   "drms_db": 3.06,
+   "prob": 0.99,
+   "target": [
+    1.3,
+    1.0,
+    1.5
+   ],
+   "pass": true
+  },
+  {
+   "line": "12",
+   "speaker": "MAYA",
+   "word": "forty-seven",
+   "dur_s": 0.78,
+   "ratio": 2.05,
+   "df0_st": 3.58,
+   "drms_db": 3.51,
+   "prob": 0.49,
+   "target": [
+    1.3,
+    1.0,
+    1.5
+   ],
+   "pass": true
+  },
+  {
+   "line": "13",
+   "speaker": "DAN",
+   "word": "biggest",
+   "dur_s": 0.46,
+   "ratio": 1.64,
+   "df0_st": 2.51,
+   "drms_db": 4.09,
+   "prob": 0.97,
+   "target": [
+    1.4,
+    1.2,
+    1.8
+   ],
+   "pass": true
+  },
+  {
+   "line": "14",
+   "speaker": "MAYA",
+   "word": "ninety-eight-inch?",
+   "dur_s": 0.9,
+   "ratio": 3.75,
+   "df0_st": 0.57,
+   "drms_db": 3.38,
+   "prob": 0.52,
+   "target": [
+    1.4,
+    1.2,
+    1.8
+   ],
+   "pass": true
+  },
+  {
+   "line": "15",
+   "speaker": "DAN",
+   "word": "first",
+   "dur_s": 0.36,
+   "ratio": 1.2,
+   "df0_st": 4.79,
+   "drms_db": 4.61,
+   "prob": 0.93,
+   "target": [
+    1.4,
+    1.2,
+    1.8
+   ],
+   "pass": true
+  },
+  {
+   "line": "16",
+   "speaker": "MAYA",
+   "word": "deadline.",
+   "dur_s": 0.36,
+   "ratio": 1.38,
+   "df0_st": 0.48,
+   "drms_db": 5.99,
+   "prob": 0.49,
+   "target": [
+    1.3,
+    1.0,
+    1.5
+   ],
+   "pass": false
+  },
+  {
+   "line": "17",
+   "speaker": "DAN",
+   "word": "Ever.",
+   "dur_s": 0.14,
+   "ratio": 0.88,
+   "df0_st": 1.28,
+   "drms_db": 8.23,
+   "prob": 0.94,
+   "target": [
+    1.4,
+    1.2,
+    1.8
+   ],
+   "pass": false
+  }
+ ],
+ "wpm": [
+  {
+   "line": "01",
+   "speaker": "DAN",
+   "words": 10,
+   "wpm_span": 146,
+   "wpm_speech": 153
+  },
+  {
+   "line": "02",
+   "speaker": "MAYA",
+   "words": 8,
+   "wpm_span": 186,
+   "wpm_speech": 186
+  },
+  {
+   "line": "03",
+   "speaker": "DAN",
+   "words": 8,
+   "wpm_span": 140,
+   "wpm_speech": 103
+  },
+  {
+   "line": "04",
+   "speaker": "MAYA",
+   "words": 8,
+   "wpm_span": 131,
+   "wpm_speech": 131
+  },
+  {
+   "line": "05",
+   "speaker": "DAN",
+   "words": 8,
+   "wpm_span": 118,
+   "wpm_speech": 133
+  },
+  {
+   "line": "06",
+   "speaker": "MAYA",
+   "words": 9,
+   "wpm_span": 155,
+   "wpm_speech": 155
+  },
+  {
+   "line": "07",
+   "speaker": "DAN",
+   "words": 9,
+   "wpm_span": 129,
+   "wpm_speech": 135
+  },
+  {
+   "line": "08",
+   "speaker": "MAYA",
+   "words": 8,
+   "wpm_span": 224,
+   "wpm_speech": 224
+  },
+  {
+   "line": "09",
+   "speaker": "DAN",
+   "words": 6,
+   "wpm_span": 86,
+   "wpm_speech": 125
+  },
+  {
+   "line": "10",
+   "speaker": "MAYA",
+   "words": 8,
+   "wpm_span": 129,
+   "wpm_speech": 158
+  },
+  {
+   "line": "11",
+   "speaker": "DAN",
+   "words": 8,
+   "wpm_span": 202,
+   "wpm_speech": 216
+  },
+  {
+   "line": "12",
+   "speaker": "MAYA",
+   "words": 8,
+   "wpm_span": 123,
+   "wpm_speech": 154
+  },
+  {
+   "line": "13",
+   "speaker": "DAN",
+   "words": 9,
+   "wpm_span": 211,
+   "wpm_speech": 211
+  },
+  {
+   "line": "14",
+   "speaker": "MAYA",
+   "words": 9,
+   "wpm_span": 209,
+   "wpm_speech": 241
+  },
+  {
+   "line": "15",
+   "speaker": "DAN",
+   "words": 9,
+   "wpm_span": 160,
+   "wpm_speech": 211
+  },
+  {
+   "line": "16",
+   "speaker": "MAYA",
+   "words": 4,
+   "wpm_span": 152,
+   "wpm_speech": 429
+  },
+  {
+   "line": "17",
+   "speaker": "DAN",
+   "words": 6,
+   "wpm_span": 225,
+   "wpm_speech": 400
+  }
+ ],
+ "loudness": {
+  "lufs_i": -14.21,
+  "true_peak_dbtp": -1.78,
+  "lra": 2.0
+ },
+ "master_duration_s": 60.0,
+ "highlight_post_plan": {
+  "04": [
+   {
+    "word": "smallest",
+    "start": 2.23,
+    "end": 2.69,
+    "tempo": 0.88,
+    "pitch_st": 0.0,
+    "gain_db": 0.0
+   },
+   {
+    "word": "__line__",
+    "start": 0,
+    "end": 999,
+    "tempo": 1.0,
+    "pitch_st": 0.0,
+    "gain_db": -0.8
+   }
+  ],
+  "10": [
+   {
+    "word": "manager",
+    "start": 2.51,
+    "end": 2.85,
+    "tempo": 0.88,
+    "pitch_st": 1.2,
+    "gain_db": 0.0
+   },
+   {
+    "word": "__line__",
+    "start": 0,
+    "end": 999,
+    "tempo": 1.0,
+    "pitch_st": 0.0,
+    "gain_db": -0.8
+   }
+  ],
+  "16": [
+   {
+    "word": "deadline.",
+    "start": 1.32,
+    "end": 1.72,
+    "tempo": 1.0,
+    "pitch_st": 1.2,
+    "gain_db": 2.0
+   },
+   {
+    "word": "__line__",
+    "start": 0,
+    "end": 999,
+    "tempo": 1.0,
+    "pitch_st": 0.0,
+    "gain_db": -0.8
+   }
+  ],
+  "17": [
+   {
+    "word": "Ever.",
+    "start": 0.08,
+    "end": 0.22,
+    "tempo": 0.88,
+    "pitch_st": 1.2,
+    "gain_db": 0.0
+   },
+   {
+    "word": "__line__",
+    "start": 0,
+    "end": 999,
+    "tempo": 1.0,
+    "pitch_st": 0.0,
+    "gain_db": -0.8
+   }
+  ],
+  "05": [
+   {
+    "word": "Ever.",
+    "start": 3.27,
+    "end": 3.53,
+    "tempo": 0.88,
+    "pitch_st": 0.0,
+    "gain_db": 0.0
+   },
+   {
+    "word": "__line__",
+    "start": 0,
+    "end": 999,
+    "tempo": 1.0,
+    "pitch_st": 0.0,
+    "gain_db": -0.8
+   }
+  ],
+  "09": [
+   {
+    "word": "Sixty-five",
+    "start": 3.2,
+    "end": 3.68,
+    "tempo": 0.88,
+    "pitch_st": 0.0,
+    "gain_db": 0.0
+   },
+   {
+    "word": "__line__",
+    "start": 0,
+    "end": 999,
+    "tempo": 1.0,
+    "pitch_st": 0.0,
+    "gain_db": -0.8
+   }
+  ],
+  "11": [
+   {
+    "word": "quietly",
+    "start": 1.28,
+    "end": 1.56,
+    "tempo": 0.88,
+    "pitch_st": 0.0,
+    "gain_db": 0.0
+   },
+   {
+    "word": "__line__",
+    "start": 0,
+    "end": 999,
+    "tempo": 1.0,
+    "pitch_st": 0.0,
+    "gain_db": -0.8
+   }
+  ],
+  "14": [
+   {
+    "word": "ninety-eight-inch?",
+    "start": 0.2,
+    "end": 1.08,
+    "tempo": 1.0,
+    "pitch_st": 1.2,
+    "gain_db": 0.0
+   },
+   {
+    "word": "__line__",
+    "start": 0,
+    "end": 999,
+    "tempo": 1.0,
+    "pitch_st": 0.0,
+    "gain_db": -0.8
+   }
+  ]
+ }
+}

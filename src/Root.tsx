@@ -8,6 +8,7 @@ import {CerpungV3, V3_FPS, V3_FRAMES} from './scenes/CerpungV3';
 import {CerpungV4, V4_FPS, V4_FRAMES} from './scenes/CerpungV4';
 import {CerpungBenchmark, BENCH_FPS, BENCH_FRAMES} from './scenes/CerpungBenchmark';
 import {CerpungGrandma, GRANDMA_FPS, GRANDMA_FRAMES} from './scenes/CerpungGrandma';
+import {CerpungTvReturn, TVRET_FPS, TVRET_FRAMES} from './scenes/CerpungTvReturn';
 export const Root: React.FC = () => (
   <>
     <Composition id="TestScene" component={TestScene}
@@ -26,6 +27,8 @@ export const Root: React.FC = () => (
       width={1080} height={1920} fps={BENCH_FPS} durationInFrames={BENCH_FRAMES} />
     <Composition id="CerpungGrandma" component={CerpungGrandma}
       width={1080} height={1920} fps={GRANDMA_FPS} durationInFrames={GRANDMA_FRAMES} />
+    <Composition id="CerpungTvReturn" component={CerpungTvReturn}
+      width={1080} height={1920} fps={TVRET_FPS} durationInFrames={TVRET_FRAMES} />
     <Composition id="CerpungV3Day" component={CerpungV3}
       width={1080} height={1920} fps={V3_FPS} durationInFrames={V3_FRAMES}
       defaultProps={{condition: 'day' as const}} />
