@@ -27,6 +27,14 @@ on:
         description: "Nama file audio hasil decode di public/"
         required: true
         default: "invisible-river-master.m4a"
+      shard_crf:
+        description: "CRF mezzanine shard (bukan lantai bitrate; lantai di merge)"
+        required: true
+        default: "10"
+      video_bitrate_kbps:
+        description: "Target bitrate video master kbps (2-pass ABR di merge)"
+        required: true
+        default: "17500"
 
 permissions:
   contents: read
@@ -64,13 +72,22 @@ jobs:
           npm ci --no-audit --no-fund
           npx remotion browser ensure
           base64 -d "${{ inputs.audio_b64 }}" > "public/${{ inputs.audio_out }}"
+      # Shard = mezzanine near-lossless, BUKAN master final. CRF adalah target
+      # kualitas (bitrate hasil tergantung konten: konten flat cerpung CRF13
+      # hanya ~9,2 Mbps, CRF8 pun ~14,4) sehingga tidak pernah bisa menjamin
+      # lantai >=16 Mbps. Lantai bitrate ditegakkan di job merge (2-pass ABR).
+      # --image-format=png: frame JPEG (default config lokal) membuang detail
+      # + matriks BT.601 sebelum encode; PNG RGB + --color-space=bt709 =
+      # konversi+tag BT.709 limited yang konsisten (primaries/transfer/matrix).
       - name: Render shard ${{ matrix.shard }} (frame ${{ steps.range.outputs.start }}-${{ steps.range.outputs.end }})
         if: steps.range.outputs.skip == 'false'
         run: |
           mkdir -p out
           npx remotion render src/index.ts "${{ inputs.composition }}" "out/shard-${{ matrix.shard }}.mp4" \
             --frames=${{ steps.range.outputs.start }}-${{ steps.range.outputs.end }} \
-            --gl=angle --concurrency=2 --muted --crf=13 --overwrite
+            --gl=angle --concurrency=2 --muted --overwrite \
+            --crf=${{ inputs.shard_crf }} --x264-preset=slow \
+            --color-space=bt709 --image-format=png
       - uses: actions/upload-artifact@v4
         if: steps.range.outputs.skip == 'false'
         with:
@@ -88,17 +105,71 @@ jobs:
           pattern: shard-*
           path: shards
           merge-multiple: true
-      - name: Gabung shard + mux audio master
+      # Merge TIDAK lagi -c:v copy (itu mewarisi bitrate CRF shard apa adanya).
+      # Encode final 2-pass ABR dari mezzanine CRF10: satu-satunya cara
+      # menjamin lantai bitrate master >=16 Mbps tanpa filler/upscale semu.
+      # Target video 17,5 Mbps (2-pass terukur undershoot ~0,5%; +AAC 192k
+      # total ~17,6), maxrate 25 Mbps = cap API Meta Reels, GOP 15 tertutup
+      # (setengah fps, rekomendasi YouTube), B-frame 2, High@4.1, yuv420p,
+      # tag BT.709 limited eksplisit, faststart (moov di depan).
+      - name: Gabung shard + encode master 2-pass + mux audio
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           ls shards/ | sort -t- -k2 -n | sed "s|^|file '$PWD/shards/|;s|$|'|" > list.txt
           cat list.txt
           base64 -d "${{ inputs.audio_b64 }}" > master-audio.m4a
+          COMMON="-c:v libx264 -preset medium -profile:v high -level 4.1 \
+            -pix_fmt yuv420p -b:v ${{ inputs.video_bitrate_kbps }}k \
+            -maxrate 25M -bufsize 35M -g 15 -keyint_min 15 \
+            -x264-params scenecut=0 -bf 2 \
+            -color_primaries bt709 -color_trc bt709 -colorspace bt709 \
+            -color_range tv"
+          ffmpeg -y -f concat -safe 0 -i list.txt -map 0:v:0 $COMMON \
+            -pass 1 -passlogfile master -an -f null /dev/null
           ffmpeg -y -f concat -safe 0 -i list.txt -i master-audio.m4a \
-            -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -shortest \
+            -map 0:v:0 -map 1:a:0 $COMMON \
+            -pass 2 -passlogfile master \
+            -c:a aac -b:a 192k -ar 48000 -shortest \
             -movflags +faststart episode-final.mp4
-          ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate \
-            -show_entries format=duration -of default=noprint_wrappers=1 episode-final.mp4
+      - name: Gate encode master (>=16 Mbps, BT.709, faststart)
+        run: |
+          python3 - <<'PY'
+          import json, struct, subprocess, sys
+          p = "episode-final.mp4"
+          probe = json.loads(subprocess.check_output([
+              "ffprobe", "-v", "error", "-show_format", "-show_streams",
+              "-of", "json", p]))
+          v = next(s for s in probe["streams"] if s["codec_type"] == "video")
+          fmt = probe["format"]
+          boxes, off = [], 0
+          with open(p, "rb") as f:
+              import os; size = os.path.getsize(p)
+              while off < size:
+                  f.seek(off); hdr = f.read(16)
+                  if len(hdr) < 8: break
+                  sz, typ = struct.unpack(">I4s", hdr[:8])
+                  typ = typ.decode("latin1")
+                  if sz == 1: sz = struct.unpack(">Q", hdr[8:16])[0]
+                  elif sz == 0: sz = size - off
+                  boxes.append(typ)
+                  if sz <= 0: break
+                  off += sz
+          checks = {
+              "bitrate>=16Mbps": int(fmt["bit_rate"]) >= 16_000_000,
+              "color_primaries=bt709": v.get("color_primaries") == "bt709",
+              "color_transfer=bt709": v.get("color_transfer") == "bt709",
+              "color_space=bt709": v.get("color_space") == "bt709",
+              "color_range=tv": v.get("color_range") == "tv",
+              "pix_fmt=yuv420p": v.get("pix_fmt") == "yuv420p",
+              "faststart moov<mdat": boxes.index("moov") < boxes.index("mdat"),
+          }
+          print(f"{v['width']}x{v['height']} {v.get('avg_frame_rate')} "
+                f"dur={float(fmt['duration']):.3f}s "
+                f"bitrate={int(fmt['bit_rate'])/1e6:.2f}Mbps boxes={boxes[:4]}")
+          for k, ok in checks.items():
+              print(("PASS " if ok else "FAIL ") + k)
+          sys.exit(0 if all(checks.values()) else 1)
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: episode-final
