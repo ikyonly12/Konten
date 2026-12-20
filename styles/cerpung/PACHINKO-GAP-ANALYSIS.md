@@ -166,3 +166,28 @@ antar set (1,2,19,20,39), lengan lentur (§3), ekspresi+CU (8,9),
 signage+densitas (3,4), burst payoff (14), hook paradoks+re-hook+callback
 (28,30,32). Lalu P1: insert grafis, thought-bubble, cast/crowd, refleksi
 glossy, neon multi-hue, metafora visual. P2 menyusul.
+
+## 5. Bedah lanjutan (perintah user: audio + temuan terlewat)
+Dokumen pendamping di folder ini:
+- `PACHINKO-AUDIO-DISSECTION.md` — bedah audio terukur: VO 138 kata,
+  register akting per frasa (F0 139 Hz deadpan → 336 Hz dialog terkeras),
+  jeda median 0,34 dtk, ducking terbukti (pita rendah −3,3 dB saat VO),
+  SFX diegetik nyaris nol (15/302 onset di luar kata), ambience per set
+  nol, −14,41 LUFS, caption median +0,01 dtk dari awal kata. VO Bahasa
+  Indonesia fasih BUKAN Kokoro (Kokoro tak punya Bahasa Indonesia) —
+  inferensi kuat TTS ekspresif multibahasa / manusia teredit; brand
+  tidak terbukti dari transcode.
+- `KOKORO-EMOTION-RECIPE.md` — Kokoro natural dari arsitektur StyleTTS 2
+  + iSTFTNet, bukan emotion token (tidak ada). Emosi dibangun berlapis:
+  casting/blend voice, tanda baca/frasa, speed+jeda, post pitch/tempo/
+  formant/EQ, wajah/musik/SFX. Bukti ukur sampel emosi di
+  ~/workspace/your_files/kokoro-emotion-test/.
+- `PACHINKO-EXTRA-FINDINGS.md` — 48 temuan baru di luar 40 (E1–E48)
+  + 4 koreksi (caption anchor mengikuti subjek bukan tetap 83–87%;
+  contact shadow interior sering tidak ada; loop visual tidak mulus;
+  refleksi aula tidak terbukti). P0: caption anchor subjek, tint kulit
+  mengikuti cahaya set, turnaround ≥5 arah, pupil eye-lead, signage dua
+  lapis bahasa, lokalisasi kostum, prop muncul saat kata benda disebut,
+  micro-beat senyum licik sesudah dialog.
+
+Total temuan gap pachinko vs kita: 40 + 48 = 88, plus bedah audio penuh.
