@@ -1,0 +1,653 @@
+{
+ "whisper": "small.en",
+ "tokens": 146,
+ "verbatim_stem": 142,
+ "verbatim_master": 141,
+ "heard_stem": "Grandma, my homework video call starts in five minutes. Please, what's the Wi -Fi password? The screen is locked. Oh dear, I hid that password from burglars and from myself. But I left myself clues. Start with the fridge, sweetheart. On the recipe note. First, my favorite grandson. That's me. L -E -O, one clue down. Now the old photo. The year I married your grandpa. 1962, so far. Leo, 1962. Mochi guards the ending. Check the tag on her collar. Her tag says, wait, ehh, exclamation mark. Really? Okay, Leo 1962. Exclamation mark, typing. It failed? Grandma. The router is blinking red. Read the little router sticker, dear. Caps lock. Grandma. Capital L, E, O, 1962. Exclamation mark. Green light. It worked. I'm in, Grandma. Of course, sweetheart. You are simply unforgettable. Plus punctuation, Grandma. Plus punctuation!",
+ "heard_master": "Grandma, my homework video call starts in five minutes. Please, what's the Wi -Fi password? The screen is locked. Oh dear, I hid that password from burglars and from myself, but I left myself clues. Start with the fridge, sweetheart. On the recipe note, first, my favorite grandson. That's me, L -E -O, one clue down. Now the old photo, the year I married your grandpa. 1962, so far, Leo, 1962. Mochi guards the ending. check the tag on her collar her tag says wait an exclamation mark really okay Leo 1962 exclamation mark typing it failed grandma the router is blinking red read the little router sticker dear caps lock grandma capital L oh 1962 exclamation mark green light it worked I'm in grandma of course sweetheart you who are simply unforgettable. Plus punctuation, Grandma. Plus punctuation.",
+ "highlights": [
+  {
+   "line": "01",
+   "speaker": "LEO",
+   "word": "five",
+   "dur_s": 0.3,
+   "ratio": 1.07,
+   "df0_st": 4.21,
+   "drms_db": 4.97,
+   "prob": 0.54,
+   "target": [
+    1.6,
+    3.0,
+    2.5
+   ],
+   "pass": false
+  },
+  {
+   "line": "02",
+   "speaker": "LEO",
+   "word": "password?",
+   "dur_s": 0.4,
+   "ratio": 1.67,
+   "df0_st": -0.1,
+   "drms_db": -0.67,
+   "prob": 1.0,
+   "target": [
+    1.6,
+    3.0,
+    2.5
+   ],
+   "pass": false
+  },
+  {
+   "line": "03",
+   "speaker": "GRANDMA",
+   "word": "myself.",
+   "dur_s": 0.42,
+   "ratio": 2.1,
+   "df0_st": 0.0,
+   "drms_db": 1.75,
+   "prob": 1.0,
+   "target": [
+    1.7,
+    1.5,
+    1.5
+   ],
+   "pass": false
+  },
+  {
+   "line": "04",
+   "speaker": "GRANDMA",
+   "word": "fridge,",
+   "dur_s": 0.48,
+   "ratio": 2.18,
+   "df0_st": -1.64,
+   "drms_db": -1.48,
+   "prob": 0.94,
+   "target": [
+    1.7,
+    1.5,
+    1.5
+   ],
+   "pass": false
+  },
+  {
+   "line": "05",
+   "speaker": "LEO",
+   "word": "grandson.",
+   "dur_s": 0.38,
+   "ratio": 3.17,
+   "df0_st": null,
+   "drms_db": 2.2,
+   "prob": 1.0,
+   "target": [
+    1.7,
+    1.5,
+    1.5
+   ],
+   "pass": false
+  },
+  {
+   "line": "06",
+   "speaker": "LEO",
+   "word": "L-E-O!",
+   "dur_s": 0.76,
+   "ratio": 3.62,
+   "df0_st": -5.1,
+   "drms_db": 7.62,
+   "prob": 0.72,
+   "target": [
+    1.6,
+    3.0,
+    2.5
+   ],
+   "pass": false
+  },
+  {
+   "line": "07",
+   "speaker": "GRANDMA",
+   "word": "married",
+   "dur_s": 0.56,
+   "ratio": 1.87,
+   "df0_st": 2.08,
+   "drms_db": 1.19,
+   "prob": 0.91,
+   "target": [
+    1.7,
+    1.5,
+    1.5
+   ],
+   "pass": true
+  },
+  {
+   "line": "08",
+   "speaker": "LEO",
+   "word": "sixty-two.",
+   "dur_s": 0.58,
+   "ratio": 1.61,
+   "df0_st": null,
+   "drms_db": -7.49,
+   "prob": 1.0,
+   "target": [
+    1.6,
+    3.0,
+    2.5
+   ],
+   "pass": false
+  },
+  {
+   "line": "09",
+   "speaker": "GRANDMA",
+   "word": "collar.",
+   "dur_s": 0.58,
+   "ratio": 2.23,
+   "df0_st": -0.09,
+   "drms_db": -4.39,
+   "prob": 0.97,
+   "target": [
+    1.7,
+    1.5,
+    1.5
+   ],
+   "pass": false
+  },
+  {
+   "line": "10",
+   "speaker": "LEO",
+   "word": "exclamation",
+   "dur_s": 0.14,
+   "ratio": 0.58,
+   "df0_st": null,
+   "drms_db": -4.64,
+   "prob": 0.99,
+   "target": [
+    1.6,
+    3.0,
+    2.5
+   ],
+   "pass": false
+  },
+  {
+   "line": "11",
+   "speaker": "LEO",
+   "word": "exclamation",
+   "dur_s": 0.26,
+   "ratio": 0.5,
+   "df0_st": 0.19,
+   "drms_db": -3.71,
+   "prob": 0.97,
+   "target": [
+    1.6,
+    3.0,
+    2.5
+   ],
+   "pass": false
+  },
+  {
+   "line": "12",
+   "speaker": "LEO",
+   "word": "red!",
+   "dur_s": 0.38,
+   "ratio": 1.12,
+   "df0_st": -2.58,
+   "drms_db": 8.5,
+   "prob": 0.99,
+   "target": [
+    1.6,
+    3.0,
+    2.5
+   ],
+   "pass": false
+  },
+  {
+   "line": "13",
+   "speaker": "GRANDMA",
+   "word": "Caps",
+   "dur_s": 0.36,
+   "ratio": 1.29,
+   "df0_st": -0.34,
+   "drms_db": -5.25,
+   "prob": 0.93,
+   "target": [
+    1.7,
+    1.5,
+    1.5
+   ],
+   "pass": false
+  },
+  {
+   "line": "14",
+   "speaker": "LEO",
+   "word": "Capital",
+   "dur_s": 0.36,
+   "ratio": 0.9,
+   "df0_st": 6.43,
+   "drms_db": 1.4,
+   "prob": 0.8,
+   "target": [
+    1.8,
+    3.5,
+    4.0
+   ],
+   "pass": false
+  },
+  {
+   "line": "15",
+   "speaker": "LEO",
+   "word": "Green",
+   "dur_s": 0.22,
+   "ratio": 0.85,
+   "df0_st": 0.48,
+   "drms_db": 1.12,
+   "prob": 0.99,
+   "target": [
+    1.8,
+    3.5,
+    4.0
+   ],
+   "pass": false
+  },
+  {
+   "line": "15",
+   "speaker": "LEO",
+   "word": "worked!",
+   "dur_s": 0.34,
+   "ratio": 1.31,
+   "df0_st": 0.81,
+   "drms_db": 6.02,
+   "prob": 1.0,
+   "target": [
+    1.8,
+    3.5,
+    4.0
+   ],
+   "pass": false
+  },
+  {
+   "line": "16",
+   "speaker": "GRANDMA",
+   "word": "unforgettable.",
+   "dur_s": 0.52,
+   "ratio": 2.36,
+   "df0_st": -1.61,
+   "drms_db": 1.13,
+   "prob": 0.99,
+   "target": [
+    1.7,
+    1.5,
+    1.5
+   ],
+   "pass": false
+  },
+  {
+   "line": "17",
+   "speaker": "LEO",
+   "word": "punctuation!",
+   "dur_s": 0.56,
+   "ratio": 0.93,
+   "df0_st": -3.51,
+   "drms_db": 7.22,
+   "prob": 0.7,
+   "target": [
+    1.8,
+    3.5,
+    4.0
+   ],
+   "pass": false
+  }
+ ],
+ "wpm": [
+  {
+   "line": "01",
+   "speaker": "LEO",
+   "words": 9,
+   "wpm_span": 171,
+   "wpm_speech": 188
+  },
+  {
+   "line": "02",
+   "speaker": "LEO",
+   "words": 9,
+   "wpm_span": 200,
+   "wpm_speech": 239
+  },
+  {
+   "line": "03",
+   "speaker": "GRANDMA",
+   "words": 11,
+   "wpm_span": 204,
+   "wpm_speech": 234
+  },
+  {
+   "line": "04",
+   "speaker": "GRANDMA",
+   "words": 10,
+   "wpm_span": 173,
+   "wpm_speech": 234
+  },
+  {
+   "line": "05",
+   "speaker": "LEO",
+   "words": 8,
+   "wpm_span": 183,
+   "wpm_speech": 348
+  },
+  {
+   "line": "06",
+   "speaker": "LEO",
+   "words": 6,
+   "wpm_span": 144,
+   "wpm_speech": 212
+  },
+  {
+   "line": "07",
+   "speaker": "GRANDMA",
+   "words": 10,
+   "wpm_span": 186,
+   "wpm_speech": 213
+  },
+  {
+   "line": "08",
+   "speaker": "LEO",
+   "words": 7,
+   "wpm_span": 156,
+   "wpm_speech": 223
+  },
+  {
+   "line": "09",
+   "speaker": "GRANDMA",
+   "words": 10,
+   "wpm_span": 151,
+   "wpm_speech": 166
+  },
+  {
+   "line": "10",
+   "speaker": "LEO",
+   "words": 8,
+   "wpm_span": 163,
+   "wpm_speech": 308
+  },
+  {
+   "line": "11",
+   "speaker": "LEO",
+   "words": 7,
+   "wpm_span": 167,
+   "wpm_speech": 184
+  },
+  {
+   "line": "12",
+   "speaker": "LEO",
+   "words": 8,
+   "wpm_span": 168,
+   "wpm_speech": 212
+  },
+  {
+   "line": "13",
+   "speaker": "GRANDMA",
+   "words": 9,
+   "wpm_span": 163,
+   "wpm_speech": 307
+  },
+  {
+   "line": "14",
+   "speaker": "LEO",
+   "words": 6,
+   "wpm_span": 118,
+   "wpm_speech": 129
+  },
+  {
+   "line": "15",
+   "speaker": "LEO",
+   "words": 7,
+   "wpm_span": 157,
+   "wpm_speech": 233
+  },
+  {
+   "line": "16",
+   "speaker": "GRANDMA",
+   "words": 7,
+   "wpm_span": 152,
+   "wpm_speech": 200
+  },
+  {
+   "line": "17",
+   "speaker": "LEO",
+   "words": 5,
+   "wpm_span": 100,
+   "wpm_speech": 113
+  }
+ ],
+ "highlight_post_plan": {
+  "01": [
+   {
+    "word": "five",
+    "start": 2.32,
+    "end": 2.6,
+    "tempo": 0.88,
+    "pitch_st": 0.0,
+    "gain_db": 0.0
+   }
+  ],
+  "02": [
+   {
+    "word": "password?",
+    "start": 1.21,
+    "end": 1.59,
+    "tempo": 1.0,
+    "pitch_st": 0.0,
+    "gain_db": 2.5
+   }
+  ],
+  "03": [
+   {
+    "word": "myself.",
+    "start": 2.98,
+    "end": 3.4,
+    "tempo": 1.0,
+    "pitch_st": 1.0,
+    "gain_db": 1.45
+   },
+   {
+    "word": "__line__",
+    "start": 0,
+    "end": 999,
+    "tempo": 1.0,
+    "pitch_st": 0.0,
+    "gain_db": -1.0
+   }
+  ],
+  "04": [
+   {
+    "word": "fridge,",
+    "start": 2.17,
+    "end": 2.65,
+    "tempo": 1.0,
+    "pitch_st": 1.0,
+    "gain_db": 2.5
+   },
+   {
+    "word": "__line__",
+    "start": 0,
+    "end": 999,
+    "tempo": 1.0,
+    "pitch_st": 0.0,
+    "gain_db": -1.0
+   }
+  ],
+  "05": [
+   {
+    "word": "grandson.",
+    "start": 2.28,
+    "end": 2.66,
+    "tempo": 1.0,
+    "pitch_st": 0.0,
+    "gain_db": 2.27
+   }
+  ],
+  "06": [
+   {
+    "word": "L-E-O!",
+    "start": 0.83,
+    "end": 1.57,
+    "tempo": 1.0,
+    "pitch_st": 1.0,
+    "gain_db": 0.0
+   }
+  ],
+  "08": [
+   {
+    "word": "sixty-two.",
+    "start": 2.23,
+    "end": 2.79,
+    "tempo": 1.0,
+    "pitch_st": 0.0,
+    "gain_db": 2.5
+   }
+  ],
+  "09": [
+   {
+    "word": "collar.",
+    "start": 2.84,
+    "end": 3.44,
+    "tempo": 1.0,
+    "pitch_st": 1.0,
+    "gain_db": 2.5
+   },
+   {
+    "word": "__line__",
+    "start": 0,
+    "end": 999,
+    "tempo": 1.0,
+    "pitch_st": 0.0,
+    "gain_db": -1.0
+   }
+  ],
+  "10": [
+   {
+    "word": "exclamation",
+    "start": 1.63,
+    "end": 2.09,
+    "tempo": 1.0,
+    "pitch_st": 1.0,
+    "gain_db": 2.5
+   }
+  ],
+  "11": [
+   {
+    "word": "exclamation",
+    "start": 2.16,
+    "end": 2.42,
+    "tempo": 0.88,
+    "pitch_st": 1.0,
+    "gain_db": 0.0
+   }
+  ],
+  "12": [
+   {
+    "word": "red!",
+    "start": 2.45,
+    "end": 2.83,
+    "tempo": 0.88,
+    "pitch_st": 1.0,
+    "gain_db": 0.0
+   }
+  ],
+  "13": [
+   {
+    "word": "Caps",
+    "start": 1.92,
+    "end": 2.28,
+    "tempo": 0.88,
+    "pitch_st": 1.0,
+    "gain_db": 2.5
+   },
+   {
+    "word": "__line__",
+    "start": 0,
+    "end": 999,
+    "tempo": 1.0,
+    "pitch_st": 0.0,
+    "gain_db": -1.0
+   }
+  ],
+  "14": [
+   {
+    "word": "Capital",
+    "start": 0.05,
+    "end": 0.41,
+    "tempo": 0.88,
+    "pitch_st": 0.0,
+    "gain_db": 1.38
+   },
+   {
+    "word": "__line__",
+    "start": 0,
+    "end": 999,
+    "tempo": 1.0,
+    "pitch_st": 0.0,
+    "gain_db": -1.5
+   }
+  ],
+  "15": [
+   {
+    "word": "Green",
+    "start": 0.0,
+    "end": 0.22,
+    "tempo": 0.88,
+    "pitch_st": 1.0,
+    "gain_db": 2.5
+   },
+   {
+    "word": "__line__",
+    "start": 0,
+    "end": 999,
+    "tempo": 1.0,
+    "pitch_st": 0.0,
+    "gain_db": -1.5
+   },
+   {
+    "word": "worked!",
+    "start": 1.0,
+    "end": 1.3,
+    "tempo": 0.88,
+    "pitch_st": 1.0,
+    "gain_db": 0.0
+   }
+  ],
+  "16": [
+   {
+    "word": "unforgettable.",
+    "start": 2.25,
+    "end": 2.79,
+    "tempo": 1.0,
+    "pitch_st": 1.0,
+    "gain_db": 2.5
+   },
+   {
+    "word": "__line__",
+    "start": 0,
+    "end": 999,
+    "tempo": 1.0,
+    "pitch_st": 0.0,
+    "gain_db": -1.0
+   }
+  ],
+  "17": [
+   {
+    "word": "punctuation!",
+    "start": 1.46,
+    "end": 2.04,
+    "tempo": 0.88,
+    "pitch_st": 1.0,
+    "gain_db": 0.0
+   },
+   {
+    "word": "__line__",
+    "start": 0,
+    "end": 999,
+    "tempo": 1.0,
+    "pitch_st": 0.0,
+    "gain_db": -1.5
+   }
+  ]
+ }
+}
