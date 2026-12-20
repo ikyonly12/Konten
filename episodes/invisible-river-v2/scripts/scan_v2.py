@@ -68,7 +68,7 @@ for beat in T['beats']:
         if len(' '.join(groups[i])) > 25 and len(groups[i]) >= 4:
             half = -(-len(groups[i]) // 2)
             groups[i:i+1] = [groups[i][:half], groups[i][half:]]
-    weights = [len(' '.join(g)) + 3 for g in groups]
+    weights = [len(' '.join(g)) + 7 for g in groups]
     acc = beat['start']
     for g, wt in zip(groups, weights):
         dur = (beat['end'] - beat['start']) * wt / sum(weights)

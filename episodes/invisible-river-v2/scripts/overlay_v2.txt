@@ -49,7 +49,7 @@ const CHUNKS: Chunk[] = (() => {
         groups.splice(i, 1, groups[i].slice(0, half), groups[i].slice(half));
       }
     }
-    const weights = groups.map((g) => g.join(' ').length + 3);
+    const weights = groups.map((g) => g.join(' ').length + 7);
     const total = weights.reduce((a, b) => a + b, 0);
     let acc = beat.start;
     groups.forEach((g, i) => {
@@ -58,6 +58,7 @@ const CHUNKS: Chunk[] = (() => {
       acc += dur;
     });
   }
+  if (out.length) out[out.length - 1].end += 0.6; // CTA caption hold
   return out;
 })();
 const ACCENT = '#2fd2f7'; // the ONE accent colour of v2
