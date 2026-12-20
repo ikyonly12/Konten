@@ -1,0 +1,818 @@
+{
+ "engine": "kokoro-82m (kokoro-onnx), weights Apache 2.0",
+ "casting": {
+  "MAYA": {
+   "blend": {
+    "af_heart": 0.7,
+    "af_bella": 0.3
+   },
+   "target_median_hz": [
+    180,
+    230
+   ]
+  },
+  "BEN": {
+   "blend": {
+    "am_michael": 0.7,
+    "am_fenrir": 0.3
+   },
+   "target_median_hz": [
+    100,
+    140
+   ]
+  },
+  "CEO": {
+   "blend": {
+    "am_onyx": 0.7,
+    "am_fenrir": 0.3
+   },
+   "target_median_hz": [
+    85,
+    125
+   ]
+  }
+ },
+ "lines": [
+  {
+   "id": "01",
+   "speaker": "MAYA",
+   "voice": {
+    "af_heart": 0.7,
+    "af_bella": 0.3
+   },
+   "window": [
+    0.15,
+    2.6
+   ],
+   "text": "One penny bought everything in this machine.",
+   "highlights": [
+    {
+     "word": "penny",
+     "occ": 0
+    }
+   ],
+   "gain_class": "hook",
+   "chunks": [
+    {
+     "file": "01-maya-p0.wav",
+     "text": "One",
+     "pause_after": 0.12,
+     "hl_pos": null,
+     "speed": 0.996,
+     "words": 1,
+     "speech_s": 0.393,
+     "wpm": 153,
+     "rms": 0.1091
+    },
+    {
+     "file": "01-maya-p1.wav",
+     "text": "penny bought everything in this machine.",
+     "pause_after": 0.0,
+     "hl_pos": "first",
+     "speed": 0.975,
+     "words": 6,
+     "speech_s": 1.865,
+     "wpm": 193,
+     "rms": 0.0799
+    }
+   ]
+  },
+  {
+   "id": "02",
+   "speaker": "BEN",
+   "voice": {
+    "am_michael": 0.7,
+    "am_fenrir": 0.3
+   },
+   "window": [
+    2.85,
+    4.95
+   ],
+   "text": "Even the forty-dollar headphones?",
+   "highlights": [
+    {
+     "word": "forty-dollar",
+     "occ": 0
+    }
+   ],
+   "gain_class": "excited",
+   "chunks": [
+    {
+     "file": "02-ben-p0.wav",
+     "text": "Even the",
+     "pause_after": 0.135,
+     "hl_pos": null,
+     "speed": 1.039,
+     "words": 2,
+     "speech_s": 0.667,
+     "wpm": 180,
+     "rms": 0.1091
+    },
+    {
+     "file": "02-ben-p1.wav",
+     "text": "forty-dollar headphones?",
+     "pause_after": 0.0,
+     "hl_pos": "first",
+     "speed": 0.975,
+     "words": 2,
+     "speech_s": 1.348,
+     "wpm": 89,
+     "rms": 0.0982
+    }
+   ]
+  },
+  {
+   "id": "03",
+   "speaker": "MAYA",
+   "voice": {
+    "af_heart": 0.7,
+    "af_bella": 0.3
+   },
+   "window": [
+    5.25,
+    7.25
+   ],
+   "text": "Even the headphones. Watch.",
+   "highlights": [
+    {
+     "word": "headphones",
+     "occ": 0
+    }
+   ],
+   "gain_class": "excited",
+   "chunks": [
+    {
+     "file": "03-maya-p0.wav",
+     "text": "Even the",
+     "pause_after": 0.12,
+     "hl_pos": null,
+     "speed": 1.039,
+     "words": 2,
+     "speech_s": 0.561,
+     "wpm": 214,
+     "rms": 0.1015
+    },
+    {
+     "file": "03-maya-p1.wav",
+     "text": "headphones. Watch.",
+     "pause_after": 0.0,
+     "hl_pos": "first",
+     "speed": 0.975,
+     "words": 2,
+     "speech_s": 1.297,
+     "wpm": 93,
+     "rms": 0.0826
+    }
+   ]
+  },
+  {
+   "id": "04",
+   "speaker": "BEN",
+   "voice": {
+    "am_michael": 0.7,
+    "am_fenrir": 0.3
+   },
+   "window": [
+    7.5,
+    9.35
+   ],
+   "text": "Why is everyone lining up?",
+   "highlights": [
+    {
+     "word": "lining",
+     "occ": 0
+    }
+   ],
+   "gain_class": "neutral",
+   "chunks": [
+    {
+     "file": "04-ben-p0.wav",
+     "text": "Why is everyone",
+     "pause_after": 0.135,
+     "hl_pos": null,
+     "speed": 1.039,
+     "words": 3,
+     "speech_s": 0.924,
+     "wpm": 195,
+     "rms": 0.0999
+    },
+    {
+     "file": "04-ben-p1.wav",
+     "text": "lining up?",
+     "pause_after": 0.0,
+     "hl_pos": "first",
+     "speed": 0.975,
+     "words": 2,
+     "speech_s": 0.75,
+     "wpm": 160,
+     "rms": 0.1035
+    }
+   ]
+  },
+  {
+   "id": "05",
+   "speaker": "MAYA",
+   "voice": {
+    "af_heart": 0.7,
+    "af_bella": 0.3
+   },
+   "window": [
+    9.6,
+    12.9
+   ],
+   "text": "One coin, one snack. Then accounting read the contract.",
+   "highlights": [
+    {
+     "word": "contract",
+     "occ": 0
+    }
+   ],
+   "gain_class": "neutral",
+   "chunks": [
+    {
+     "file": "05-maya-p0.wav",
+     "text": "One coin, one snack.",
+     "pause_after": 0.18,
+     "hl_pos": null,
+     "speed": 1.018,
+     "words": 4,
+     "speech_s": 1.191,
+     "wpm": 202,
+     "rms": 0.0861
+    },
+    {
+     "file": "05-maya-p1.wav",
+     "text": "Then accounting read the",
+     "pause_after": 0.135,
+     "hl_pos": null,
+     "speed": 1.039,
+     "words": 4,
+     "speech_s": 1.157,
+     "wpm": 207,
+     "rms": 0.0832
+    },
+    {
+     "file": "05-maya-p2.wav",
+     "text": "contract.",
+     "pause_after": 0.0,
+     "hl_pos": "only",
+     "speed": 0.933,
+     "words": 1,
+     "speech_s": 0.743,
+     "wpm": 81,
+     "rms": 0.0974
+    }
+   ]
+  },
+  {
+   "id": "06",
+   "speaker": "BEN",
+   "voice": {
+    "am_michael": 0.7,
+    "am_fenrir": 0.3
+   },
+   "window": [
+    13.15,
+    15.65
+   ],
+   "text": "The company pays the vendor for every sale.",
+   "highlights": [
+    {
+     "word": "every",
+     "occ": 0
+    }
+   ],
+   "gain_class": "neutral",
+   "chunks": [
+    {
+     "file": "06-ben-p0.wav",
+     "text": "The company pays the vendor for",
+     "pause_after": 0.15,
+     "hl_pos": null,
+     "speed": 1.018,
+     "words": 6,
+     "speech_s": 1.56,
+     "wpm": 231,
+     "rms": 0.0926
+    },
+    {
+     "file": "06-ben-p1.wav",
+     "text": "every sale.",
+     "pause_after": 0.0,
+     "hl_pos": "first",
+     "speed": 0.954,
+     "words": 2,
+     "speech_s": 0.775,
+     "wpm": 155,
+     "rms": 0.1101
+    }
+   ]
+  },
+  {
+   "id": "07",
+   "speaker": "MAYA",
+   "voice": {
+    "af_heart": 0.7,
+    "af_bella": 0.3
+   },
+   "window": [
+    15.9,
+    18.45
+   ],
+   "text": "So my penny lunch costs us forty dollars?",
+   "highlights": [
+    {
+     "word": "forty",
+     "occ": 0
+    }
+   ],
+   "gain_class": "excited",
+   "chunks": [
+    {
+     "file": "07-maya-p0.wav",
+     "text": "So my penny lunch costs us",
+     "pause_after": 0.135,
+     "hl_pos": null,
+     "speed": 1.039,
+     "words": 6,
+     "speech_s": 1.473,
+     "wpm": 244,
+     "rms": 0.0837
+    },
+    {
+     "file": "07-maya-p1.wav",
+     "text": "forty dollars?",
+     "pause_after": 0.0,
+     "hl_pos": "first",
+     "speed": 0.954,
+     "words": 2,
+     "speech_s": 0.939,
+     "wpm": 128,
+     "rms": 0.0911
+    }
+   ]
+  },
+  {
+   "id": "08",
+   "speaker": "CEO",
+   "voice": {
+    "am_onyx": 0.7,
+    "am_fenrir": 0.3
+   },
+   "window": [
+    19.05,
+    22.2
+   ],
+   "text": "Stop! That line cost us a million dollars!",
+   "highlights": [
+    {
+     "word": "million",
+     "occ": 0
+    }
+   ],
+   "gain_class": "payoff",
+   "chunks": [
+    {
+     "file": "08-ceo-p0.wav",
+     "text": "Stop!",
+     "pause_after": 0.225,
+     "hl_pos": "only",
+     "speed": 0.933,
+     "words": 1,
+     "speech_s": 0.5,
+     "wpm": 120,
+     "rms": 0.1246
+    },
+    {
+     "file": "08-ceo-p1.wav",
+     "text": "That line cost us a",
+     "pause_after": 0.135,
+     "hl_pos": null,
+     "speed": 1.018,
+     "words": 5,
+     "speech_s": 1.287,
+     "wpm": 233,
+     "rms": 0.1024
+    },
+    {
+     "file": "08-ceo-p2.wav",
+     "text": "million dollars!",
+     "pause_after": 0.0,
+     "hl_pos": "first",
+     "speed": 0.933,
+     "words": 2,
+     "speech_s": 1.193,
+     "wpm": 101,
+     "rms": 0.1104
+    }
+   ]
+  },
+  {
+   "id": "09",
+   "speaker": "BEN",
+   "voice": {
+    "am_michael": 0.7,
+    "am_fenrir": 0.3
+   },
+   "window": [
+    22.45,
+    24.2
+   ],
+   "text": "A million? For snacks?",
+   "highlights": [
+    {
+     "word": "million",
+     "occ": 0
+    }
+   ],
+   "gain_class": "excited",
+   "chunks": [
+    {
+     "file": "09-ben-p0.wav",
+     "text": "A",
+     "pause_after": 0.105,
+     "hl_pos": null,
+     "speed": 1.018,
+     "words": 1,
+     "speech_s": 0.376,
+     "wpm": 159,
+     "rms": 0.1153
+    },
+    {
+     "file": "09-ben-p1.wav",
+     "text": "million? For snacks?",
+     "pause_after": 0.0,
+     "hl_pos": "first",
+     "speed": 0.954,
+     "words": 3,
+     "speech_s": 1.257,
+     "wpm": 143,
+     "rms": 0.102
+    }
+   ]
+  },
+  {
+   "id": "10",
+   "speaker": "CEO",
+   "voice": {
+    "am_onyx": 0.7,
+    "am_fenrir": 0.3
+   },
+   "window": [
+    24.45,
+    27.15
+   ],
+   "text": "Twenty-five thousand snacks. One morning.",
+   "highlights": [
+    {
+     "word": "Twenty-five",
+     "occ": 0
+    }
+   ],
+   "gain_class": "neutral",
+   "chunks": [
+    {
+     "file": "10-ceo-p0.wav",
+     "text": "Twenty-five thousand snacks.",
+     "pause_after": 0.195,
+     "hl_pos": "first",
+     "speed": 0.954,
+     "words": 3,
+     "speech_s": 1.678,
+     "wpm": 107,
+     "rms": 0.1122
+    },
+    {
+     "file": "10-ceo-p1.wav",
+     "text": "One morning.",
+     "pause_after": 0.0,
+     "hl_pos": null,
+     "speed": 0.975,
+     "words": 2,
+     "speech_s": 0.913,
+     "wpm": 131,
+     "rms": 0.1227
+    }
+   ]
+  },
+  {
+   "id": "11",
+   "speaker": "MAYA",
+   "voice": {
+    "af_heart": 0.7,
+    "af_bella": 0.3
+   },
+   "window": [
+    27.4,
+    29.3
+   ],
+   "text": "So we stop selling snacks?",
+   "highlights": [
+    {
+     "word": "stop",
+     "occ": 0
+    }
+   ],
+   "gain_class": "neutral",
+   "chunks": [
+    {
+     "file": "11-maya-p0.wav",
+     "text": "So we",
+     "pause_after": 0.12,
+     "hl_pos": null,
+     "speed": 1.039,
+     "words": 2,
+     "speech_s": 0.581,
+     "wpm": 207,
+     "rms": 0.1005
+    },
+    {
+     "file": "11-maya-p1.wav",
+     "text": "stop selling snacks?",
+     "pause_after": 0.0,
+     "hl_pos": "first",
+     "speed": 0.975,
+     "words": 3,
+     "speech_s": 1.198,
+     "wpm": 150,
+     "rms": 0.0853
+    }
+   ]
+  },
+  {
+   "id": "12",
+   "speaker": "CEO",
+   "voice": {
+    "am_onyx": 0.7,
+    "am_fenrir": 0.3
+   },
+   "window": [
+    29.95,
+    33.35
+   ],
+   "text": "No. Everything now costs one thousand dollars.",
+   "highlights": [
+    {
+     "word": "thousand",
+     "occ": 0
+    }
+   ],
+   "gain_class": "payoff",
+   "chunks": [
+    {
+     "file": "12-ceo-p0.wav",
+     "text": "No.",
+     "pause_after": 0.255,
+     "hl_pos": "only",
+     "speed": 0.912,
+     "words": 1,
+     "speech_s": 0.544,
+     "wpm": 110,
+     "rms": 0.1221
+    },
+    {
+     "file": "12-ceo-p1.wav",
+     "text": "Everything now costs one",
+     "pause_after": 0.15,
+     "hl_pos": null,
+     "speed": 1.018,
+     "words": 4,
+     "speech_s": 1.51,
+     "wpm": 159,
+     "rms": 0.1007
+    },
+    {
+     "file": "12-ceo-p2.wav",
+     "text": "thousand dollars.",
+     "pause_after": 0.0,
+     "hl_pos": "first",
+     "speed": 0.912,
+     "words": 2,
+     "speech_s": 1.166,
+     "wpm": 103,
+     "rms": 0.116
+    }
+   ]
+  },
+  {
+   "id": "13",
+   "speaker": "BEN",
+   "voice": {
+    "am_michael": 0.7,
+    "am_fenrir": 0.3
+   },
+   "window": [
+    33.6,
+    35.35
+   ],
+   "text": "One thousand? For gum?",
+   "highlights": [
+    {
+     "word": "thousand",
+     "occ": 0
+    }
+   ],
+   "gain_class": "excited",
+   "chunks": [
+    {
+     "file": "13-ben-p0.wav",
+     "text": "One",
+     "pause_after": 0.105,
+     "hl_pos": null,
+     "speed": 1.018,
+     "words": 1,
+     "speech_s": 0.44,
+     "wpm": 136,
+     "rms": 0.1347
+    },
+    {
+     "file": "13-ben-p1.wav",
+     "text": "thousand? For gum?",
+     "pause_after": 0.0,
+     "hl_pos": "first",
+     "speed": 0.954,
+     "words": 3,
+     "speech_s": 1.161,
+     "wpm": 155,
+     "rms": 0.0954
+    }
+   ]
+  },
+  {
+   "id": "14",
+   "speaker": "CEO",
+   "voice": {
+    "am_onyx": 0.7,
+    "am_fenrir": 0.3
+   },
+   "window": [
+    35.6,
+    37.9
+   ],
+   "text": "Until the million is paid back.",
+   "highlights": [
+    {
+     "word": "million",
+     "occ": 0
+    }
+   ],
+   "gain_class": "neutral",
+   "chunks": [
+    {
+     "file": "14-ceo-p0.wav",
+     "text": "Until the",
+     "pause_after": 0.135,
+     "hl_pos": null,
+     "speed": 1.018,
+     "words": 2,
+     "speech_s": 0.83,
+     "wpm": 145,
+     "rms": 0.1202
+    },
+    {
+     "file": "14-ceo-p1.wav",
+     "text": "million is paid back.",
+     "pause_after": 0.0,
+     "hl_pos": "first",
+     "speed": 0.954,
+     "words": 4,
+     "speech_s": 1.365,
+     "wpm": 176,
+     "rms": 0.1092
+    }
+   ]
+  },
+  {
+   "id": "15",
+   "speaker": "MAYA",
+   "voice": {
+    "af_heart": 0.7,
+    "af_bella": 0.3
+   },
+   "window": [
+    38.15,
+    39.95
+   ],
+   "text": "Then nobody buys anything.",
+   "highlights": [
+    {
+     "word": "nobody",
+     "occ": 0
+    }
+   ],
+   "gain_class": "warm",
+   "chunks": [
+    {
+     "file": "15-maya-p0.wav",
+     "text": "Then",
+     "pause_after": 0.12,
+     "hl_pos": null,
+     "speed": 1.018,
+     "words": 1,
+     "speech_s": 0.417,
+     "wpm": 144,
+     "rms": 0.0987
+    },
+    {
+     "file": "15-maya-p1.wav",
+     "text": "nobody buys anything.",
+     "pause_after": 0.0,
+     "hl_pos": "first",
+     "speed": 0.975,
+     "words": 3,
+     "speech_s": 1.296,
+     "wpm": 139,
+     "rms": 0.0892
+    }
+   ]
+  },
+  {
+   "id": "16",
+   "speaker": "BEN",
+   "voice": {
+    "am_michael": 0.7,
+    "am_fenrir": 0.3
+   },
+   "window": [
+    40.5,
+    42.45
+   ],
+   "text": "Good thing I saved one penny.",
+   "highlights": [
+    {
+     "word": "penny",
+     "occ": 0
+    }
+   ],
+   "gain_class": "payoff",
+   "chunks": [
+    {
+     "file": "16-ben-p0.wav",
+     "text": "Good thing I saved one",
+     "pause_after": 0.165,
+     "hl_pos": null,
+     "speed": 0.996,
+     "words": 5,
+     "speech_s": 1.228,
+     "wpm": 244,
+     "rms": 0.106
+    },
+    {
+     "file": "16-ben-p1.wav",
+     "text": "penny.",
+     "pause_after": 0.0,
+     "hl_pos": "only",
+     "speed": 0.912,
+     "words": 1,
+     "speech_s": 0.546,
+     "wpm": 110,
+     "rms": 0.1164
+    }
+   ]
+  },
+  {
+   "id": "17",
+   "speaker": "MAYA",
+   "voice": {
+    "af_heart": 0.7,
+    "af_bella": 0.3
+   },
+   "window": [
+    44.0,
+    45.45
+   ],
+   "text": "Would you spend it?",
+   "highlights": [
+    {
+     "word": "spend",
+     "occ": 0
+    }
+   ],
+   "gain_class": "payoff",
+   "chunks": [
+    {
+     "file": "17-maya-p0.wav",
+     "text": "Would you",
+     "pause_after": 0.15,
+     "hl_pos": null,
+     "speed": 0.996,
+     "words": 2,
+     "speech_s": 0.604,
+     "wpm": 199,
+     "rms": 0.099
+    },
+    {
+     "file": "17-maya-p1.wav",
+     "text": "spend it?",
+     "pause_after": 0.0,
+     "hl_pos": "first",
+     "speed": 0.933,
+     "words": 2,
+     "speech_s": 0.616,
+     "wpm": 195,
+     "rms": 0.1057
+    }
+   ]
+  }
+ ]
+}

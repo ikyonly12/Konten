@@ -1,0 +1,889 @@
+{
+ "words": [
+  {
+   "line": "01",
+   "speaker": "MAYA",
+   "word": "One",
+   "start": 0.0,
+   "end": 0.32,
+   "prob": 0.867,
+   "highlight": false
+  },
+  {
+   "line": "01",
+   "speaker": "MAYA",
+   "word": "penny",
+   "start": 0.32,
+   "end": 0.52,
+   "prob": 0.986,
+   "highlight": true
+  },
+  {
+   "line": "01",
+   "speaker": "MAYA",
+   "word": "bought",
+   "start": 0.52,
+   "end": 0.78,
+   "prob": 0.987,
+   "highlight": false
+  },
+  {
+   "line": "01",
+   "speaker": "MAYA",
+   "word": "everything",
+   "start": 0.78,
+   "end": 1.2,
+   "prob": 0.997,
+   "highlight": false
+  },
+  {
+   "line": "01",
+   "speaker": "MAYA",
+   "word": "in",
+   "start": 1.2,
+   "end": 1.42,
+   "prob": 0.995,
+   "highlight": false
+  },
+  {
+   "line": "01",
+   "speaker": "MAYA",
+   "word": "this",
+   "start": 1.42,
+   "end": 1.58,
+   "prob": 0.995,
+   "highlight": false
+  },
+  {
+   "line": "01",
+   "speaker": "MAYA",
+   "word": "machine.",
+   "start": 1.58,
+   "end": 2.0,
+   "prob": 0.999,
+   "highlight": false
+  },
+  {
+   "line": "02",
+   "speaker": "BEN",
+   "word": "Even",
+   "start": 2.98,
+   "end": 3.06,
+   "prob": 0.952,
+   "highlight": false
+  },
+  {
+   "line": "02",
+   "speaker": "BEN",
+   "word": "the",
+   "start": 3.06,
+   "end": 3.24,
+   "prob": 0.998,
+   "highlight": false
+  },
+  {
+   "line": "02",
+   "speaker": "BEN",
+   "word": "forty-dollar",
+   "start": 3.24,
+   "end": 3.62,
+   "prob": 0.923,
+   "highlight": true
+  },
+  {
+   "line": "02",
+   "speaker": "BEN",
+   "word": "headphones?",
+   "start": 3.62,
+   "end": 4.24,
+   "prob": 0.93,
+   "highlight": false
+  },
+  {
+   "line": "03",
+   "speaker": "MAYA",
+   "word": "Even",
+   "start": 5.24,
+   "end": 5.44,
+   "prob": 0.994,
+   "highlight": false
+  },
+  {
+   "line": "03",
+   "speaker": "MAYA",
+   "word": "the",
+   "start": 5.44,
+   "end": 5.58,
+   "prob": 0.999,
+   "highlight": false
+  },
+  {
+   "line": "03",
+   "speaker": "MAYA",
+   "word": "headphones.",
+   "start": 5.58,
+   "end": 5.98,
+   "prob": 0.999,
+   "highlight": true
+  },
+  {
+   "line": "03",
+   "speaker": "MAYA",
+   "word": "Watch.",
+   "start": 6.26,
+   "end": 6.52,
+   "prob": 0.995,
+   "highlight": false
+  },
+  {
+   "line": "04",
+   "speaker": "BEN",
+   "word": "Why",
+   "start": 7.48,
+   "end": 7.7,
+   "prob": 0.982,
+   "highlight": false
+  },
+  {
+   "line": "04",
+   "speaker": "BEN",
+   "word": "is",
+   "start": 7.7,
+   "end": 7.88,
+   "prob": 0.995,
+   "highlight": false
+  },
+  {
+   "line": "04",
+   "speaker": "BEN",
+   "word": "everyone",
+   "start": 7.88,
+   "end": 8.16,
+   "prob": 0.997,
+   "highlight": false
+  },
+  {
+   "line": "04",
+   "speaker": "BEN",
+   "word": "lining",
+   "start": 8.16,
+   "end": 8.46,
+   "prob": 0.999,
+   "highlight": true
+  },
+  {
+   "line": "04",
+   "speaker": "BEN",
+   "word": "up?",
+   "start": 8.46,
+   "end": 8.78,
+   "prob": 0.997,
+   "highlight": false
+  },
+  {
+   "line": "05",
+   "speaker": "MAYA",
+   "word": "One",
+   "start": 9.54,
+   "end": 9.72,
+   "prob": 0.993,
+   "highlight": false
+  },
+  {
+   "line": "05",
+   "speaker": "MAYA",
+   "word": "coin,",
+   "start": 9.72,
+   "end": 10.04,
+   "prob": 0.984,
+   "highlight": false
+  },
+  {
+   "line": "05",
+   "speaker": "MAYA",
+   "word": "one",
+   "start": 10.3,
+   "end": 10.42,
+   "prob": 0.994,
+   "highlight": false
+  },
+  {
+   "line": "05",
+   "speaker": "MAYA",
+   "word": "snack.",
+   "start": 10.42,
+   "end": 10.74,
+   "prob": 0.992,
+   "highlight": false
+  },
+  {
+   "line": "05",
+   "speaker": "MAYA",
+   "word": "Then",
+   "start": 11.24,
+   "end": 11.5,
+   "prob": 0.972,
+   "highlight": false
+  },
+  {
+   "line": "05",
+   "speaker": "MAYA",
+   "word": "accounting",
+   "start": 11.5,
+   "end": 11.92,
+   "prob": 0.912,
+   "highlight": false
+  },
+  {
+   "line": "05",
+   "speaker": "MAYA",
+   "word": "read",
+   "start": 11.92,
+   "end": 12.16,
+   "prob": 0.971,
+   "highlight": false
+  },
+  {
+   "line": "05",
+   "speaker": "MAYA",
+   "word": "the",
+   "start": 12.16,
+   "end": 12.32,
+   "prob": 0.998,
+   "highlight": false
+  },
+  {
+   "line": "05",
+   "speaker": "MAYA",
+   "word": "contract.",
+   "start": 12.32,
+   "end": 12.7,
+   "prob": 0.999,
+   "highlight": true
+  },
+  {
+   "line": "06",
+   "speaker": "BEN",
+   "word": "The",
+   "start": 13.08,
+   "end": 13.26,
+   "prob": 0.996,
+   "highlight": false
+  },
+  {
+   "line": "06",
+   "speaker": "BEN",
+   "word": "company",
+   "start": 13.26,
+   "end": 13.44,
+   "prob": 0.999,
+   "highlight": false
+  },
+  {
+   "line": "06",
+   "speaker": "BEN",
+   "word": "pays",
+   "start": 13.44,
+   "end": 13.76,
+   "prob": 0.998,
+   "highlight": false
+  },
+  {
+   "line": "06",
+   "speaker": "BEN",
+   "word": "the",
+   "start": 13.76,
+   "end": 13.96,
+   "prob": 0.999,
+   "highlight": false
+  },
+  {
+   "line": "06",
+   "speaker": "BEN",
+   "word": "vendor",
+   "start": 13.96,
+   "end": 14.16,
+   "prob": 0.996,
+   "highlight": false
+  },
+  {
+   "line": "06",
+   "speaker": "BEN",
+   "word": "for",
+   "start": 14.16,
+   "end": 14.4,
+   "prob": 0.999,
+   "highlight": false
+  },
+  {
+   "line": "06",
+   "speaker": "BEN",
+   "word": "every",
+   "start": 14.4,
+   "end": 14.72,
+   "prob": 0.999,
+   "highlight": true
+  },
+  {
+   "line": "06",
+   "speaker": "BEN",
+   "word": "sale.",
+   "start": 14.72,
+   "end": 14.98,
+   "prob": 0.999,
+   "highlight": false
+  },
+  {
+   "line": "07",
+   "speaker": "MAYA",
+   "word": "So",
+   "start": 15.88,
+   "end": 16.02,
+   "prob": 0.98,
+   "highlight": false
+  },
+  {
+   "line": "07",
+   "speaker": "MAYA",
+   "word": "my",
+   "start": 16.02,
+   "end": 16.14,
+   "prob": 0.842,
+   "highlight": false
+  },
+  {
+   "line": "07",
+   "speaker": "MAYA",
+   "word": "penny",
+   "start": 16.14,
+   "end": 16.32,
+   "prob": 0.974,
+   "highlight": false
+  },
+  {
+   "line": "07",
+   "speaker": "MAYA",
+   "word": "lunch",
+   "start": 16.32,
+   "end": 16.58,
+   "prob": 0.944,
+   "highlight": false
+  },
+  {
+   "line": "07",
+   "speaker": "MAYA",
+   "word": "costs",
+   "start": 16.58,
+   "end": 16.8,
+   "prob": 0.692,
+   "highlight": false
+  },
+  {
+   "line": "07",
+   "speaker": "MAYA",
+   "word": "us",
+   "start": 16.8,
+   "end": 17.02,
+   "prob": 0.993,
+   "highlight": false
+  },
+  {
+   "line": "07",
+   "speaker": "MAYA",
+   "word": "forty",
+   "start": 17.02,
+   "end": 17.32,
+   "prob": 0.993,
+   "highlight": true
+  },
+  {
+   "line": "07",
+   "speaker": "MAYA",
+   "word": "dollars?",
+   "start": 17.608,
+   "end": 17.858,
+   "prob": 0.0,
+   "highlight": false
+  },
+  {
+   "line": "08",
+   "speaker": "CEO",
+   "word": "Stop!",
+   "start": 18.96,
+   "end": 19.48,
+   "prob": 0.949,
+   "highlight": false
+  },
+  {
+   "line": "08",
+   "speaker": "CEO",
+   "word": "That",
+   "start": 19.94,
+   "end": 20.08,
+   "prob": 0.991,
+   "highlight": false
+  },
+  {
+   "line": "08",
+   "speaker": "CEO",
+   "word": "line",
+   "start": 20.08,
+   "end": 20.36,
+   "prob": 0.997,
+   "highlight": false
+  },
+  {
+   "line": "08",
+   "speaker": "CEO",
+   "word": "cost",
+   "start": 20.36,
+   "end": 20.64,
+   "prob": 0.893,
+   "highlight": false
+  },
+  {
+   "line": "08",
+   "speaker": "CEO",
+   "word": "us",
+   "start": 20.64,
+   "end": 20.92,
+   "prob": 0.994,
+   "highlight": false
+  },
+  {
+   "line": "08",
+   "speaker": "CEO",
+   "word": "a",
+   "start": 20.92,
+   "end": 21.08,
+   "prob": 0.848,
+   "highlight": false
+  },
+  {
+   "line": "08",
+   "speaker": "CEO",
+   "word": "million",
+   "start": 21.08,
+   "end": 21.3,
+   "prob": 0.988,
+   "highlight": true
+  },
+  {
+   "line": "08",
+   "speaker": "CEO",
+   "word": "dollars!",
+   "start": 21.3,
+   "end": 21.82,
+   "prob": 0.998,
+   "highlight": false
+  },
+  {
+   "line": "09",
+   "speaker": "BEN",
+   "word": "A",
+   "start": 22.44,
+   "end": 22.54,
+   "prob": 0.993,
+   "highlight": false
+  },
+  {
+   "line": "09",
+   "speaker": "BEN",
+   "word": "million?",
+   "start": 22.54,
+   "end": 22.72,
+   "prob": 0.993,
+   "highlight": true
+  },
+  {
+   "line": "09",
+   "speaker": "BEN",
+   "word": "For",
+   "start": 23.12,
+   "end": 23.32,
+   "prob": 0.98,
+   "highlight": false
+  },
+  {
+   "line": "09",
+   "speaker": "BEN",
+   "word": "snacks?",
+   "start": 23.32,
+   "end": 23.6,
+   "prob": 0.996,
+   "highlight": false
+  },
+  {
+   "line": "10",
+   "speaker": "CEO",
+   "word": "Twenty-five",
+   "start": 24.48,
+   "end": 24.74,
+   "prob": 0.809,
+   "highlight": true
+  },
+  {
+   "line": "10",
+   "speaker": "CEO",
+   "word": "thousand",
+   "start": 24.74,
+   "end": 25.32,
+   "prob": 0.963,
+   "highlight": false
+  },
+  {
+   "line": "10",
+   "speaker": "CEO",
+   "word": "snacks.",
+   "start": 25.32,
+   "end": 25.72,
+   "prob": 0.994,
+   "highlight": false
+  },
+  {
+   "line": "10",
+   "speaker": "CEO",
+   "word": "One",
+   "start": 25.72,
+   "end": 26.06,
+   "prob": 0.55,
+   "highlight": false
+  },
+  {
+   "line": "10",
+   "speaker": "CEO",
+   "word": "morning.",
+   "start": 26.06,
+   "end": 26.38,
+   "prob": 0.999,
+   "highlight": false
+  },
+  {
+   "line": "11",
+   "speaker": "MAYA",
+   "word": "So",
+   "start": 27.32,
+   "end": 27.54,
+   "prob": 0.998,
+   "highlight": false
+  },
+  {
+   "line": "11",
+   "speaker": "MAYA",
+   "word": "we",
+   "start": 27.54,
+   "end": 27.64,
+   "prob": 0.831,
+   "highlight": false
+  },
+  {
+   "line": "11",
+   "speaker": "MAYA",
+   "word": "stop",
+   "start": 27.965,
+   "end": 28.215,
+   "prob": 0.0,
+   "highlight": true
+  },
+  {
+   "line": "11",
+   "speaker": "MAYA",
+   "word": "selling",
+   "start": 27.86,
+   "end": 28.16,
+   "prob": 0.999,
+   "highlight": false
+  },
+  {
+   "line": "11",
+   "speaker": "MAYA",
+   "word": "snacks?",
+   "start": 28.16,
+   "end": 28.56,
+   "prob": 0.999,
+   "highlight": false
+  },
+  {
+   "line": "12",
+   "speaker": "CEO",
+   "word": "No.",
+   "start": 29.48,
+   "end": 30.16,
+   "prob": 0.795,
+   "highlight": false
+  },
+  {
+   "line": "12",
+   "speaker": "CEO",
+   "word": "Everything",
+   "start": 30.68,
+   "end": 31.06,
+   "prob": 0.987,
+   "highlight": false
+  },
+  {
+   "line": "12",
+   "speaker": "CEO",
+   "word": "now",
+   "start": 31.06,
+   "end": 31.42,
+   "prob": 0.984,
+   "highlight": false
+  },
+  {
+   "line": "12",
+   "speaker": "CEO",
+   "word": "costs",
+   "start": 31.42,
+   "end": 31.76,
+   "prob": 0.915,
+   "highlight": false
+  },
+  {
+   "line": "12",
+   "speaker": "CEO",
+   "word": "one",
+   "start": 31.76,
+   "end": 32.1,
+   "prob": 0.788,
+   "highlight": false
+  },
+  {
+   "line": "12",
+   "speaker": "CEO",
+   "word": "thousand",
+   "start": 32.1,
+   "end": 32.52,
+   "prob": 0.993,
+   "highlight": true
+  },
+  {
+   "line": "12",
+   "speaker": "CEO",
+   "word": "dollars.",
+   "start": 32.527,
+   "end": 32.777,
+   "prob": 0.0,
+   "highlight": false
+  },
+  {
+   "line": "13",
+   "speaker": "BEN",
+   "word": "One",
+   "start": 33.42,
+   "end": 33.82,
+   "prob": 0.752,
+   "highlight": false
+  },
+  {
+   "line": "13",
+   "speaker": "BEN",
+   "word": "thousand?",
+   "start": 33.82,
+   "end": 34.18,
+   "prob": 0.999,
+   "highlight": true
+  },
+  {
+   "line": "13",
+   "speaker": "BEN",
+   "word": "For",
+   "start": 34.18,
+   "end": 34.54,
+   "prob": 0.568,
+   "highlight": false
+  },
+  {
+   "line": "13",
+   "speaker": "BEN",
+   "word": "gum?",
+   "start": 34.54,
+   "end": 34.78,
+   "prob": 0.965,
+   "highlight": false
+  },
+  {
+   "line": "14",
+   "speaker": "CEO",
+   "word": "Until",
+   "start": 35.56,
+   "end": 35.92,
+   "prob": 0.984,
+   "highlight": false
+  },
+  {
+   "line": "14",
+   "speaker": "CEO",
+   "word": "the",
+   "start": 35.92,
+   "end": 36.1,
+   "prob": 0.992,
+   "highlight": false
+  },
+  {
+   "line": "14",
+   "speaker": "CEO",
+   "word": "million",
+   "start": 36.1,
+   "end": 36.28,
+   "prob": 0.932,
+   "highlight": true
+  },
+  {
+   "line": "14",
+   "speaker": "CEO",
+   "word": "is",
+   "start": 36.28,
+   "end": 36.52,
+   "prob": 0.828,
+   "highlight": false
+  },
+  {
+   "line": "14",
+   "speaker": "CEO",
+   "word": "paid",
+   "start": 36.52,
+   "end": 36.68,
+   "prob": 0.992,
+   "highlight": false
+  },
+  {
+   "line": "14",
+   "speaker": "CEO",
+   "word": "back.",
+   "start": 36.68,
+   "end": 37.02,
+   "prob": 0.999,
+   "highlight": false
+  },
+  {
+   "line": "15",
+   "speaker": "MAYA",
+   "word": "Then",
+   "start": 37.94,
+   "end": 38.28,
+   "prob": 0.989,
+   "highlight": false
+  },
+  {
+   "line": "15",
+   "speaker": "MAYA",
+   "word": "nobody",
+   "start": 38.28,
+   "end": 38.54,
+   "prob": 0.985,
+   "highlight": true
+  },
+  {
+   "line": "15",
+   "speaker": "MAYA",
+   "word": "buys",
+   "start": 38.54,
+   "end": 38.84,
+   "prob": 0.999,
+   "highlight": false
+  },
+  {
+   "line": "15",
+   "speaker": "MAYA",
+   "word": "anything.",
+   "start": 38.84,
+   "end": 39.34,
+   "prob": 0.999,
+   "highlight": false
+  },
+  {
+   "line": "16",
+   "speaker": "BEN",
+   "word": "Good",
+   "start": 40.34,
+   "end": 40.62,
+   "prob": 0.997,
+   "highlight": false
+  },
+  {
+   "line": "16",
+   "speaker": "BEN",
+   "word": "thing",
+   "start": 40.62,
+   "end": 40.82,
+   "prob": 0.998,
+   "highlight": false
+  },
+  {
+   "line": "16",
+   "speaker": "BEN",
+   "word": "I",
+   "start": 40.82,
+   "end": 40.98,
+   "prob": 0.991,
+   "highlight": false
+  },
+  {
+   "line": "16",
+   "speaker": "BEN",
+   "word": "saved",
+   "start": 40.98,
+   "end": 41.28,
+   "prob": 0.998,
+   "highlight": false
+  },
+  {
+   "line": "16",
+   "speaker": "BEN",
+   "word": "one",
+   "start": 41.28,
+   "end": 41.52,
+   "prob": 0.975,
+   "highlight": false
+  },
+  {
+   "line": "16",
+   "speaker": "BEN",
+   "word": "penny.",
+   "start": 41.52,
+   "end": 41.78,
+   "prob": 0.998,
+   "highlight": true
+  },
+  {
+   "line": "17",
+   "speaker": "MAYA",
+   "word": "Would",
+   "start": 43.7,
+   "end": 44.1,
+   "prob": 0.99,
+   "highlight": false
+  },
+  {
+   "line": "17",
+   "speaker": "MAYA",
+   "word": "you",
+   "start": 44.1,
+   "end": 44.26,
+   "prob": 0.998,
+   "highlight": false
+  },
+  {
+   "line": "17",
+   "speaker": "MAYA",
+   "word": "spend",
+   "start": 44.26,
+   "end": 44.5,
+   "prob": 0.998,
+   "highlight": true
+  },
+  {
+   "line": "17",
+   "speaker": "MAYA",
+   "word": "it?",
+   "start": 44.5,
+   "end": 44.74,
+   "prob": 1.0,
+   "highlight": false
+  }
+ ],
+ "verbatim_tokens": 96,
+ "script_tokens": 100,
+ "heard": "One penny bought everything in this machine. Even the $40 headphones? Even the headphones, watch. Why is everyone lining up? One coin, one snack, then accounting read the contract. The company pays the vendor for every sale. So my penny lunch costs us $40? Stop! That line cost us a million dollars. A million? For snacks? 25 ,000 snacks one morning. So we stopped selling snacks? No. Everything now costs $1 ,000. $1 ,000 for gum? Until the million is paid back. Then nobody buys anything. Good thing I saved one penny. Would you spend it?"
+}

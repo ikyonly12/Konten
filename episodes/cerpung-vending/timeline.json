@@ -1,0 +1,393 @@
+[
+ {
+  "id": "01",
+  "speaker": "MAYA",
+  "start": 0.15,
+  "end": 2.195,
+  "window": [
+   0.15,
+   2.6
+  ],
+  "text": "One penny bought everything in this machine.",
+  "highlights": [
+   {
+    "word": "penny",
+    "occ": 0
+   }
+  ],
+  "gain_class": "hook",
+  "speech_s": 2.045,
+  "pauses_s": [
+   0
+  ],
+  "fit_tempo": 1.0
+ },
+ {
+  "id": "02",
+  "speaker": "BEN",
+  "start": 2.85,
+  "end": 4.544,
+  "window": [
+   2.85,
+   4.95
+  ],
+  "text": "Even the forty-dollar headphones?",
+  "highlights": [
+   {
+    "word": "forty-dollar",
+    "occ": 0
+   }
+  ],
+  "gain_class": "excited",
+  "speech_s": 1.694,
+  "pauses_s": [
+   0
+  ],
+  "fit_tempo": 1.0
+ },
+ {
+  "id": "03",
+  "speaker": "MAYA",
+  "start": 5.25,
+  "end": 6.744,
+  "window": [
+   5.25,
+   7.25
+  ],
+  "text": "Even the headphones. Watch.",
+  "highlights": [
+   {
+    "word": "headphones",
+    "occ": 0
+   }
+  ],
+  "gain_class": "excited",
+  "speech_s": 1.494,
+  "pauses_s": [
+   0
+  ],
+  "fit_tempo": 1.0
+ },
+ {
+  "id": "04",
+  "speaker": "BEN",
+  "start": 7.5,
+  "end": 8.802,
+  "window": [
+   7.5,
+   9.35
+  ],
+  "text": "Why is everyone lining up?",
+  "highlights": [
+   {
+    "word": "lining",
+    "occ": 0
+   }
+  ],
+  "gain_class": "neutral",
+  "speech_s": 1.302,
+  "pauses_s": [
+   0
+  ],
+  "fit_tempo": 1.0
+ },
+ {
+  "id": "05",
+  "speaker": "MAYA",
+  "start": 9.6,
+  "end": 12.932,
+  "window": [
+   9.6,
+   12.9
+  ],
+  "text": "One coin, one snack. Then accounting read the contract.",
+  "highlights": [
+   {
+    "word": "contract",
+    "occ": 0
+   }
+  ],
+  "gain_class": "neutral",
+  "speech_s": 3.368,
+  "pauses_s": [
+   0
+  ],
+  "fit_tempo": 1.011
+ },
+ {
+  "id": "06",
+  "speaker": "BEN",
+  "start": 13.15,
+  "end": 15.058,
+  "window": [
+   13.15,
+   15.65
+  ],
+  "text": "The company pays the vendor for every sale.",
+  "highlights": [
+   {
+    "word": "every",
+    "occ": 0
+   }
+  ],
+  "gain_class": "neutral",
+  "speech_s": 1.908,
+  "pauses_s": [
+   0
+  ],
+  "fit_tempo": 1.0
+ },
+ {
+  "id": "07",
+  "speaker": "MAYA",
+  "start": 15.9,
+  "end": 17.852,
+  "window": [
+   15.9,
+   18.45
+  ],
+  "text": "So my penny lunch costs us forty dollars?",
+  "highlights": [
+   {
+    "word": "forty",
+    "occ": 0
+   }
+  ],
+  "gain_class": "excited",
+  "speech_s": 1.952,
+  "pauses_s": [
+   0
+  ],
+  "fit_tempo": 1.0
+ },
+ {
+  "id": "08",
+  "speaker": "CEO",
+  "start": 19.05,
+  "end": 21.977,
+  "window": [
+   19.05,
+   22.2
+  ],
+  "text": "Stop! That line cost us a million dollars!",
+  "highlights": [
+   {
+    "word": "million",
+    "occ": 0
+   }
+  ],
+  "gain_class": "payoff",
+  "speech_s": 2.927,
+  "pauses_s": [
+   0
+  ],
+  "fit_tempo": 1.0
+ },
+ {
+  "id": "09",
+  "speaker": "BEN",
+  "start": 22.45,
+  "end": 23.844,
+  "window": [
+   22.45,
+   24.2
+  ],
+  "text": "A million? For snacks?",
+  "highlights": [
+   {
+    "word": "million",
+    "occ": 0
+   }
+  ],
+  "gain_class": "excited",
+  "speech_s": 1.394,
+  "pauses_s": [
+   0
+  ],
+  "fit_tempo": 1.0
+ },
+ {
+  "id": "10",
+  "speaker": "CEO",
+  "start": 24.45,
+  "end": 26.468,
+  "window": [
+   24.45,
+   27.15
+  ],
+  "text": "Twenty-five thousand snacks. One morning.",
+  "highlights": [
+   {
+    "word": "Twenty-five",
+    "occ": 0
+   }
+  ],
+  "gain_class": "neutral",
+  "speech_s": 2.018,
+  "pauses_s": [
+   0
+  ],
+  "fit_tempo": 1.0
+ },
+ {
+  "id": "11",
+  "speaker": "MAYA",
+  "start": 27.4,
+  "end": 28.812,
+  "window": [
+   27.4,
+   29.3
+  ],
+  "text": "So we stop selling snacks?",
+  "highlights": [
+   {
+    "word": "stop",
+    "occ": 0
+   }
+  ],
+  "gain_class": "neutral",
+  "speech_s": 1.412,
+  "pauses_s": [
+   0
+  ],
+  "fit_tempo": 1.0
+ },
+ {
+  "id": "12",
+  "speaker": "CEO",
+  "start": 29.95,
+  "end": 32.956,
+  "window": [
+   29.95,
+   33.35
+  ],
+  "text": "No. Everything now costs one thousand dollars.",
+  "highlights": [
+   {
+    "word": "thousand",
+    "occ": 0
+   }
+  ],
+  "gain_class": "payoff",
+  "speech_s": 3.006,
+  "pauses_s": [
+   0
+  ],
+  "fit_tempo": 1.0
+ },
+ {
+  "id": "13",
+  "speaker": "BEN",
+  "start": 33.6,
+  "end": 34.887,
+  "window": [
+   33.6,
+   35.35
+  ],
+  "text": "One thousand? For gum?",
+  "highlights": [
+   {
+    "word": "thousand",
+    "occ": 0
+   }
+  ],
+  "gain_class": "excited",
+  "speech_s": 1.287,
+  "pauses_s": [
+   0
+  ],
+  "fit_tempo": 1.0
+ },
+ {
+  "id": "14",
+  "speaker": "CEO",
+  "start": 35.6,
+  "end": 37.072,
+  "window": [
+   35.6,
+   37.9
+  ],
+  "text": "Until the million is paid back.",
+  "highlights": [
+   {
+    "word": "million",
+    "occ": 0
+   }
+  ],
+  "gain_class": "neutral",
+  "speech_s": 1.472,
+  "pauses_s": [
+   0
+  ],
+  "fit_tempo": 1.0
+ },
+ {
+  "id": "15",
+  "speaker": "MAYA",
+  "start": 38.15,
+  "end": 39.548,
+  "window": [
+   38.15,
+   39.95
+  ],
+  "text": "Then nobody buys anything.",
+  "highlights": [
+   {
+    "word": "nobody",
+    "occ": 0
+   }
+  ],
+  "gain_class": "warm",
+  "speech_s": 1.398,
+  "pauses_s": [
+   0
+  ],
+  "fit_tempo": 1.0
+ },
+ {
+  "id": "16",
+  "speaker": "BEN",
+  "start": 40.5,
+  "end": 41.943,
+  "window": [
+   40.5,
+   42.45
+  ],
+  "text": "Good thing I saved one penny.",
+  "highlights": [
+   {
+    "word": "penny",
+    "occ": 0
+   }
+  ],
+  "gain_class": "payoff",
+  "speech_s": 1.443,
+  "pauses_s": [
+   0
+  ],
+  "fit_tempo": 1.0
+ },
+ {
+  "id": "17",
+  "speaker": "MAYA",
+  "start": 44.0,
+  "end": 44.795,
+  "window": [
+   44.0,
+   45.45
+  ],
+  "text": "Would you spend it?",
+  "highlights": [
+   {
+    "word": "spend",
+    "occ": 0
+   }
+  ],
+  "gain_class": "payoff",
+  "speech_s": 0.795,
+  "pauses_s": [
+   0
+  ],
+  "fit_tempo": 1.0
+ }
+]
