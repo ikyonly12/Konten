@@ -1,0 +1,23 @@
+# Dependensi & cache
+node_modules/
+.cache/
+.remotion/
+
+# Hasil render — TIDAK di-commit; lewat artifact GitHub Actions (kedaluwarsa otomatis)
+out/
+segments/
+shards/
+*.mp4
+*.mov
+*.webm
+episode-final.mp4
+list.txt
+
+# Audio hasil decode dari .b64 (source .b64 tetap di repo)
+public/*.m4a
+public/*.wav
+master-audio.m4a
+
+# Sistem
+.DS_Store
+*.log

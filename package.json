@@ -1,0 +1,26 @@
+{
+  "name": "production-3d-pipeline",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "render:test": "remotion render src/index.ts TestScene out/test-3s.mp4 --gl=angle --concurrency=2 --overwrite",
+    "still": "remotion still src/index.ts TestScene out/still.png --frame=45 --gl=angle --overwrite",
+    "gate": "python3 scripts/gate.py",
+    "gate:test": "bash scripts/gate-test.sh"
+  },
+  "dependencies": {
+    "@react-three/fiber": "9.8.2",
+    "@remotion/cli": "4.0.550",
+    "@remotion/three": "4.0.550",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.550",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.1",
+    "@types/three": "0.187.0",
+    "typescript": "5.9.3"
+  }
+}
