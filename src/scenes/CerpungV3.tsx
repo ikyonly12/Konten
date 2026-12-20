@@ -415,12 +415,22 @@ export const plasterTex = () => canvasTex('plaster', 512, 512, (c) => {
   grainOver(c, 3502, 512, 512, 2200, 'rgba(120,95,60,0.10)', 'rgba(255,252,240,0.12)');
 }, [1, 1]);
 
-function charTexture(s: CharV3, lit: boolean, frame: number, blur: number): THREE.CanvasTexture {
+export function charTexture(s: CharV3, lit: boolean, frame: number, blur: number): THREE.CanvasTexture {
   const q = (v: number) => Math.round(v * 20) / 20;
   const key = ['v3', s.who, q(s.turn), q(s.armL.shoulder), q(s.armL.elbow), q(s.armR.shoulder),
     q(s.armR.elbow), s.eyes, s.browsUp, s.mouth.toFixed(2), s.walkAmt > 0.25
       ? Math.floor(s.walkPhase * 2) % 2 : 0, lit, blur, Math.round(frame / 6)].join('|');
-  return canvasTex(key, W, H, (c) => drawCharacter(c, s, lit, frame));
+  return canvasTex(key, W, H, (c) => {
+    if (blur > 0) {
+      const tmp = document.createElement('canvas');
+      tmp.width = W; tmp.height = H;
+      drawCharacter(tmp.getContext('2d')!, s, lit, frame);
+      c.filter = `blur(${blur * 5}px)`;
+      c.drawImage(tmp, 0, 0);
+    } else {
+      drawCharacter(c, s, lit, frame);
+    }
+  });
 }
 
 /* ---------------- character in world ---------------- */

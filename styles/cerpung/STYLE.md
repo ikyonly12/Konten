@@ -336,3 +336,29 @@ scene (`src/scenes/cerpungV3Data.ts`: `V3_FRAMES`, `V3_FPS`, `poseV3At(frame)`).
   dan kembali jadi set hanya setelah dilepas dan tidak lagi disentuh.
   Prop 3D di tangan karakter 2D — beda outline, beda cahaya, beda dunia —
   adalah cacat, bukan variasi gaya.
+
+### Anti-regresi visual (post-mortem v2→v3, WAJIB)
+- Basis visual yang sudah disetujui user DIKUNCI. Perbaikan terarah
+  (karakter/kamera/shadow/prop/dll) diterapkan DI ATAS basis itu;
+  menulis ulang scene dari nol untuk perbaikan terarah = dilarang.
+  Regresi visual adalah kegagalan gate, setara cacat lain.
+- Sebelum render: diff inventaris lapisan visual lama vs baru (partikel,
+  glow praktis, shaft, mist, sparkle, refleksi, bokeh FG, grade,
+  tekstur, set dressing, gerakan ambient). Lapisan yang hilang/melemah
+  tanpa persetujuan user = render ditolak.
+- Ambang hidup/immersive (gate `scripts/cerpung-v4-gate.mjs`):
+  partikel salju bg≥650 mid≥600 FG-bokeh≥120, debu cahaya≥170,
+  sparkle≥240 (atau padanan kondisi lain setara); frame-diff mean ≥5,0
+  (basis disetujui 6,32; v3 flat 2,94); near-static <1%; 5 dtk terakhir
+  diff ≥4,0; master 1080×1920 ≥16 Mbps; WhatsApp encode CRF ≤17.
+- Checklist immersive per shot: partikel depan+belakang subjek terbaca
+  di ponsel, cahaya praktis berpendar + bounce, shaft termotivasi,
+  fog/mist kedalaman, refleksi permukaan basah/berkilau, foreground
+  bokeh, set dressing bercerita, secondary motion (kain/prop/rambut),
+  napas/ambient hidup, grade+vignette. Video harus sangat terasa hidup;
+  mood saja tidak cukup.
+- Teknik dari referensi savana (tanpa meniru IP): detail instancing
+  terukur sebagai gate, freeze-frame ≤1 dtk + narator untuk punchline
+  (dunia tetap bernapas), morph/transformasi sebagai payoff cerita,
+  karaoke kata-per-kata mengikuti VO. Orbit lebar dan top-down tetap
+  dilarang (yaw budget anti-gepeng).

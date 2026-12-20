@@ -5,6 +5,7 @@ import {InvisibleRiver, FPS, DURATION_S} from './scenes/InvisibleRiver';
 import {CerpungStoryTest, CERPS_FPS, CERPS_FRAMES} from './scenes/CerpungStoryTest';
 import {CerpungMotionTest, MOTION_FPS, MOTION_FRAMES} from './scenes/CerpungMotionTest';
 import {CerpungV3, V3_FPS, V3_FRAMES} from './scenes/CerpungV3';
+import {CerpungV4, V4_FPS, V4_FRAMES} from './scenes/CerpungV4';
 export const Root: React.FC = () => (
   <>
     <Composition id="TestScene" component={TestScene}
@@ -17,6 +18,8 @@ export const Root: React.FC = () => (
       width={1080} height={1920} fps={MOTION_FPS} durationInFrames={MOTION_FRAMES} />
     <Composition id="CerpungV3" component={CerpungV3}
       width={1080} height={1920} fps={V3_FPS} durationInFrames={V3_FRAMES} />
+    <Composition id="CerpungV4" component={CerpungV4}
+      width={1080} height={1920} fps={V4_FPS} durationInFrames={V4_FRAMES} />
     <Composition id="CerpungV3Day" component={CerpungV3}
       width={1080} height={1920} fps={V3_FPS} durationInFrames={V3_FRAMES}
       defaultProps={{condition: 'day' as const}} />
