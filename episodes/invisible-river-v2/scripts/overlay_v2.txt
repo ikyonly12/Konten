@@ -1,0 +1,269 @@
+// ---------- captions + living infographic overlay (DOM, safe margins) ----------
+// Beats from audio/timing.json (Kokoro am_michael). Labels live here, never as
+// 3D sprites: left/top safe zone, subtitle capsule pinned low, no overlap.
+const BEATS: {start: number; end: number; text: string}[] = __BEATS__;
+type Chunk = {start: number; end: number; text: string};
+const CHUNKS: Chunk[] = (() => {
+  // clause-first balanced chunking: never end a chunk on your/the/a/of
+  const out: Chunk[] = [];
+  for (const beat of BEATS) {
+    const raw = beat.text.match(/[^,.;?!—]+[,.;?!—]?/g)!.map((c) => c.trim()).filter(Boolean);
+    const clauses: string[] = [];
+    for (const c of raw) {  // merge 1-2 word list fragments into next clause
+      if (clauses.length && clauses[clauses.length - 1].split(' ').length < 3) {
+        clauses[clauses.length - 1] += ' ' + c;
+      } else clauses.push(c);
+    }
+    const groups: string[][] = [];
+    for (const clause of clauses) {
+      const words = clause.split(' ');
+      const n = Math.max(1, Math.ceil(words.length / 3));
+      let at = 0;
+      for (let k = 0; k < n; k++) {
+        const size = Math.floor(words.length / n) + (k < words.length % n ? 1 : 0);
+        groups.push(words.slice(at, at + size)); at += size;
+      }
+    }
+    // fixups: no chunk ends on a function word; merge tiny/fast chunks
+    const FUNC = new Set(['a','an','the','at','on','in','of','to','your','that','with','and','or','is','are','its','it','this','down','up','for','from','by','as']);
+    for (let i = 0; i < groups.length; i++) {
+      groups[i] = groups[i].filter((w) => w !== '—');
+      if (groups[i].length === 0) { groups.splice(i, 1); i--; }
+    }
+    for (let i = 0; i < groups.length - 1; i++) {
+      const last = groups[i][groups[i].length - 1].toLowerCase().replace(/[^a-z']/g, '');
+      if (FUNC.has(last) && groups[i].length > 2 && groups[i + 1].length < 5) {
+        groups[i + 1].unshift(groups[i].pop()!);
+      }
+    }
+    for (let i = groups.length - 1; i > 0; i--) {
+      const last = groups[i][groups[i].length - 1].toLowerCase().replace(/[^a-z']/g, '');
+      if ((groups[i].length <= 2 && groups[i - 1].length + groups[i].length <= 4)
+          || (FUNC.has(last) && groups[i - 1].length + groups[i].length <= 5)) {
+        groups[i - 1] = groups[i - 1].concat(groups[i]); groups.splice(i, 1);
+      }
+    }
+    const weights = groups.map((g) => g.join(' ').length + 3);
+    const total = weights.reduce((a, b) => a + b, 0);
+    let acc = beat.start;
+    groups.forEach((g, i) => {
+      const dur = (beat.end - beat.start) * (weights[i] / total);
+      out.push({start: acc, end: acc + dur, text: g.join(' ')});
+      acc += dur;
+    });
+  }
+  return out;
+})();
+const ACCENT = '#2fd2f7'; // the ONE accent colour of v2
+const KEYWORDS = new Set(['river', 'drain', 'creek', 'sewer', 'treatment', 'raindrop',
+  'rain', 'pipe', 'pipes', 'filter', 'forty', 'million', 'separate', 'combine']);
+const FONT = '"Noto Sans", Arial, sans-serif';
+const Caption: React.FC<{t: number}> = ({t}) => {
+  if (t < __HOOK_END__) return null; // hook text alone first: never doubled
+  const chunk = CHUNKS.find((c) => t >= c.start && t < c.end + 0.12);
+  if (!chunk) return null;
+  const pop = ss(chunk.start, chunk.start + 0.16, t);
+  const words = chunk.text.split(' ');
+  return (
+    <div style={{position: 'absolute', top: 1146, left: 0, right: 0, display: 'flex',
+      justifyContent: 'center', pointerEvents: 'none'}}>
+      <div style={{
+        maxWidth: 720, padding: '14px 36px 17px', borderRadius: 999,
+        background: 'rgba(9,34,46,0.82)', border: `2px solid ${ACCENT}55`,
+        boxShadow: '0 10px 34px rgba(10,40,55,0.35)', textAlign: 'center',
+        fontFamily: FONT, fontWeight: 800, fontSize: 56, lineHeight: 1.16,
+        color: '#fffaf0', letterSpacing: 0.2,
+        opacity: pop, transform: `translateY(${(1 - pop) * 14}px) scale(${0.97 + pop * 0.03})`,
+      }}>
+        {words.map((w, i) => {
+          const clean = w.toLowerCase().replace(/[^a-z]/g, '');
+          return <span key={i} style={{color: KEYWORDS.has(clean) ? ACCENT : '#fffaf0'}}>
+            {w}{i < words.length - 1 ? ' ' : ''}</span>;
+        })}
+      </div>
+    </div>
+  );
+};
+const BigText: React.FC<{t: number; a: number; b: number; c: number; d: number;
+  lines: [string, string]; accent: string; compact?: boolean}> =
+  ({t, a, b, c, d, lines, accent, compact = false}) => {
+  const o = fadeIO(t, a, b, c, d);
+  if (o <= 0.01) return null;
+  return (
+    <div style={{position: 'absolute', top: compact ? 360 : 342, left: 0, right: 0, display: 'flex',
+      justifyContent: 'center', pointerEvents: 'none'}}>
+      <div style={{
+        padding: compact ? '16px 36px 19px' : '24px 46px 28px', borderRadius: 32, textAlign: 'center',
+        background: 'rgba(9,34,46,0.62)', border: '2px solid rgba(255,250,240,0.35)',
+        boxShadow: '0 12px 38px rgba(10,40,55,0.35)',
+        fontFamily: FONT, fontWeight: 900, fontSize: compact ? 56 : 104, lineHeight: 1.07,
+        color: '#fffaf0', letterSpacing: 0.5, opacity: o,
+        transform: `translateY(${(1 - o) * -16}px)`,
+        textShadow: '0 4px 22px rgba(10,40,55,0.5)',
+      }}>
+        {(compact ? lines.join(' ') : lines[0]).split(' ').map((w, i) => (
+          <span key={i} style={{color: w.toUpperCase() === accent ? ACCENT : '#fffaf0'}}>{w} </span>
+        ))}
+        {!compact && <><br />{lines[1]}</>}
+      </div>
+    </div>
+  );
+};
+// info chip: safe-margin left column, counting numbers, drawn accent bar
+const Chip: React.FC<{t: number; a: number; b: number; c: number; d: number; top: number;
+  children: React.ReactNode}> = ({t, a, b, c, d, top, children}) => {
+  const o = fadeIO(t, a, b, c, d);
+  if (o <= 0.01) return null;
+  return (
+    <div style={{position: 'absolute', left: 80, top, opacity: o,
+      transform: `translateX(${(1 - o) * -26}px)`, pointerEvents: 'none',
+      padding: '16px 26px 18px 22px', borderRadius: 22, maxWidth: 620,
+      background: 'rgba(255,250,240,0.92)', borderLeft: `10px solid ${ACCENT}`,
+      boxShadow: '0 10px 30px rgba(10,40,55,0.28)',
+      fontFamily: FONT, color: '#17384a'}}>
+      {children}
+    </div>
+  );
+};
+const BigNum: React.FC<{children: React.ReactNode}> = ({children}) => (
+  <span style={{fontSize: 76, fontWeight: 900, color: '#0e8fc4', lineHeight: 1}}>{children}</span>
+);
+const ChipLabel: React.FC<{children: React.ReactNode}> = ({children}) => (
+  <span style={{fontSize: 37, fontWeight: 800, letterSpacing: 1.2}}>{children}</span>
+);
+const countTo = (t: number, a: number, b: number, target: number) =>
+  Math.round(target * ss(a, b, t));
+// depth ruler: dot travels surface -> storm pipe -> sewer -> creek -> surface
+const DEPTH_KEYS: [number, number][] = __DEPTH_KEYS__;
+const depthAt = (t: number) => {
+  for (let i = 0; i < DEPTH_KEYS.length - 1; i++) {
+    const [t0, d0] = DEPTH_KEYS[i], [t1, d1] = DEPTH_KEYS[i + 1];
+    if (t <= t1) return lerp(d0, d1, ss(t0, t1, t));
+  }
+  return 0;
+};
+const DepthRuler: React.FC<{t: number}> = ({t}) => {
+  const o = fadeIO(t, __RULER_A__, __RULER_A__ + 0.6, __RULER_C__, __RULER_C__ + 0.8);
+  if (o <= 0.01) return null;
+  const depth = depthAt(t); // 0..-10 ft
+  const H = 410;
+  return (
+    <div style={{position: 'absolute', right: 190, top: 620, width: 96, height: H + 70,
+      opacity: o, pointerEvents: 'none', fontFamily: FONT}}>
+      <div style={{fontSize: 27, fontWeight: 900, letterSpacing: 2.5, color: '#17384a',
+        textAlign: 'center', textShadow: '0 1px 8px rgba(255,250,240,0.9)'}}>DEPTH</div>
+      <div style={{position: 'absolute', left: 46, top: 44, width: 5, height: H,
+        background: 'rgba(23,56,74,0.45)', borderRadius: 3}} />
+      {[0, -3, -6, -10].map((d) => (
+        <div key={d} style={{position: 'absolute', left: 0, top: 44 + (-d / 10) * H - 15,
+          width: 40, textAlign: 'right', fontSize: 27, fontWeight: 800, color: '#17384a',
+          textShadow: '0 1px 8px rgba(255,250,240,0.9)'}}>{d === 0 ? '0' : d}ft</div>
+      ))}
+      <div style={{position: 'absolute', left: 34, top: 44 + (-depth / 10) * H - 15,
+        width: 30, height: 30, borderRadius: 999, background: ACCENT,
+        border: '4px solid #fffaf0', boxShadow: '0 4px 14px rgba(10,40,55,0.4)'}} />
+    </div>
+  );
+};
+// route line drawn as the drop travels: HOUSE -> DRAIN -> PIPE -> CREEK
+const RouteLine: React.FC<{t: number}> = ({t}) => {
+  const o = fadeIO(t, __ROUTE_A__, __ROUTE_A__ + 0.6, __ROUTE_C__, __ROUTE_C__ + 0.8);
+  if (o <= 0.01) return null;
+  const p = ss(__ROUTE_A__, __ROUTE_C__ - 1.2, t);
+  const stops = ['HOUSE', 'DRAIN', 'PIPE', 'CREEK'];
+  return (
+    <div style={{position: 'absolute', left: 150, right: 250, top: 1046, opacity: o,
+      pointerEvents: 'none', fontFamily: FONT}}>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 13, height: 7,
+        background: 'rgba(255,250,240,0.55)', borderRadius: 4}} />
+      <div style={{position: 'absolute', left: 0, top: 13, height: 7, width: `${p * 100}%`,
+        background: ACCENT, borderRadius: 4, boxShadow: '0 2px 12px rgba(18,168,221,0.6)'}} />
+      {stops.map((s, i) => {
+        const at = i / (stops.length - 1);
+        const on = p >= at - 0.02;
+        return (
+          <div key={s} style={{position: 'absolute', left: `${at * 100}%`, top: 0,
+            transform: 'translateX(-50%)', textAlign: 'center'}}>
+            <div style={{width: 32, height: 32, margin: '0 auto', borderRadius: 999,
+              background: on ? ACCENT : 'rgba(255,250,240,0.85)',
+              border: '4px solid #17384a', boxSizing: 'border-box'}} />
+            <div style={{marginTop: 8, fontSize: 29, fontWeight: 900, letterSpacing: 1.6,
+              color: '#17384a', textShadow: '0 1px 8px rgba(255,250,240,0.95)'}}>{s}</div>
+          </div>);
+      })}
+    </div>
+  );
+};
+const Overlay: React.FC<{t: number}> = ({t}) => (
+  <>
+    <div style={{
+      position: 'absolute', top: 300, left: 80, padding: '10px 20px', borderRadius: 999,
+      background: 'rgba(9,34,46,0.55)', color: '#fffaf0',
+      fontFamily: FONT, fontWeight: 800, fontSize: 31, letterSpacing: 4,
+    }}>UNDER AMERICA</div>
+    <BigText t={t} a={-0.5} b={0} c={__HOOK_C__} d={__HOOK_END__}
+      lines={['A RIVER', 'UNDERFOOT']} accent="RIVER" compact />
+    <BigText t={t} a={__MEM_A__} b={__MEM_A__ + 0.45} c={__MEM_C__} d={__MEM_C__ + 0.8}
+      lines={['ONLY RAIN', 'down the drain']} accent="RAIN" />
+    <Chip t={t} top={580} a={__CHIP2_A__} b={__CHIP2_A__ + 0.4} c={__CHIP2_C__} d={__CHIP2_C__ + 0.5}>
+      <BigNum>{countTo(t, __CHIP2_A__, __CHIP2_A__ + 0.9, 2)}</BigNum>{' '}
+      <ChipLabel>EXITS<br />ONE HOUSE</ChipLabel>
+    </Chip>
+    <Chip t={t} top={580} a={__CHIP0_A__} b={__CHIP0_A__ + 0.4} c={__CHIP0_C__} d={__CHIP0_C__ + 0.5}>
+      <BigNum>{0}</BigNum>{' '}
+      <ChipLabel>FILTERS · {0} TREATMENT<br />ON THE RAIN PIPE</ChipLabel>
+    </Chip>
+    <Chip t={t} top={580} a={__LEGEND_A__} b={__LEGEND_A__ + 0.5} c={__LEGEND_C__} d={__LEGEND_C__ + 0.6}>
+      <ChipLabel><span style={{color: '#0e8fc4'}}>━ STORM → CREEK</span><br />
+      <span style={{color: '#9a5f36'}}>━ SEWER → TREATMENT</span></ChipLabel>
+    </Chip>
+    <Chip t={t} top={580} a={__EPA_A__} b={__EPA_A__ + 0.5} c={__EPA_C__} d={__EPA_C__ + 0.6}>
+      <ChipLabel>SEPARATE PIPES<br />STORMWATER → WATERWAY</ChipLabel>
+      <div style={{fontSize: 28, fontWeight: 700, color: '#5a7a8a', marginTop: 6}}>Source: U.S. EPA</div>
+    </Chip>
+    <Chip t={t} top={580} a={__COMB_A__} b={__COMB_A__ + 0.5} c={__COMB_C__} d={__COMB_C__ + 0.6}>
+      <BigNum>{countTo(t, __COMB_A__, __COMB_A__ + 1.6, 40)}M</BigNum>{' '}
+      <ChipLabel>PEOPLE · {countTo(t, __COMB_A__, __COMB_A__ + 1.6, 772)}<br />
+      COMBINED-SEWER TOWNS</ChipLabel>
+      <div style={{fontSize: 28, fontWeight: 700, color: '#5a7a8a', marginTop: 6}}>Source: U.S. EPA</div>
+    </Chip>
+    <DepthRuler t={t} />
+    <RouteLine t={t} />
+    <Caption t={t} />
+  </>
+);
+const Layer: React.FC<{t: number; opacity?: number}> = ({t, opacity = 1}) => {
+  const {width, height} = useVideoConfig();
+  return (
+    <AbsoluteFill style={{opacity}}>
+      <ThreeCanvas width={width} height={height}
+        gl={{antialias: false, powerPreference: 'high-performance'}}
+        camera={{fov: 44, near: 0.1, far: 140, position: [-2.2, 2.6, 16.5]}}
+        onCreated={({gl, scene}) => {
+          gl.toneMapping = THREE.ACESFilmicToneMapping;
+          gl.toneMappingExposure = 1.1;
+          gl.shadowMap.enabled = false; // perf: fake contact shadows instead of shadow map
+          scene.background = new THREE.Color('#f2ddc0');
+          scene.fog = new THREE.Fog('#f2ddc0', 36, 95);
+        }}>
+        <Scene t={t} />
+      </ThreeCanvas>
+      <Overlay t={t} />
+    </AbsoluteFill>
+  );
+};
+export const InvisibleRiver: React.FC = () => {
+  const frame = useCurrentFrame();
+  const t = frame / FPS;
+  // periodic loop: final 0.9s crossfades to the scene at t-DURATION (which is
+  // frame 0, still moving) — motion never freezes, first/last frames match.
+  const loopO = ss(DURATION_S - 0.9, DURATION_S - 0.04, t);
+  return (
+    <AbsoluteFill style={{backgroundColor: '#cfe9f4'}}>
+      <Audio src={staticFile('invisible-river-v2-master.m4a')} />
+      <Layer t={t} />
+      {loopO > 0.001 && <Layer t={t - DURATION_S} opacity={loopO} />}
+    </AbsoluteFill>
+  );
+};
+export {CHUNKS as CAPTION_CHUNKS};

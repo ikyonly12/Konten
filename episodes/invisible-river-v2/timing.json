@@ -1,0 +1,69 @@
+{
+ "duration": 44.5,
+ "words": 112,
+ "pace_wpm": 158.5,
+ "beats": [
+  {
+   "start": 0.27,
+   "end": 3.632,
+   "text": "There's a river under your street, and it's not the sewer."
+  },
+  {
+   "start": 3.805,
+   "end": 5.381,
+   "text": "Follow one raindrop."
+  },
+  {
+   "start": 5.553,
+   "end": 7.262,
+   "text": "Your house has two exits."
+  },
+  {
+   "start": 7.435,
+   "end": 9.885,
+   "text": "Toilet and sink water goes to treatment."
+  },
+  {
+   "start": 10.058,
+   "end": 14.673,
+   "text": "But rain on your driveway? Different pipe. No filter. No treatment."
+  },
+  {
+   "start": 14.846,
+   "end": 17.554,
+   "text": "Leaves, oil, and fertilizer ride along."
+  },
+  {
+   "start": 17.727,
+   "end": 22.938,
+   "text": "In most towns with separate pipes, it runs straight to a creek, river, or lake."
+  },
+  {
+   "start": 23.111,
+   "end": 28.57,
+   "text": "Some older cities combine both pipes. About forty million people live there."
+  },
+  {
+   "start": 28.743,
+   "end": 31.179,
+   "text": "So your curb drain isn't a trash can."
+  },
+  {
+   "start": 31.351,
+   "end": 34.443,
+   "text": "It's the front door \u2014 of the water your kids play in."
+  },
+  {
+   "start": 34.94,
+   "end": 39.267,
+   "text": "Only rain down the drain, because that drain is already a river."
+  },
+  {
+   "start": 39.439,
+   "end": 42.671,
+   "text": "Does your street flood when it rains? Tell me your city."
+  }
+ ],
+ "voice": "Kokoro am_michael speed 0.98, atempo x1.08",
+ "music_amb_foley": "procedural original (numpy), no samples"
+}

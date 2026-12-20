@@ -70,7 +70,7 @@ jobs:
           mkdir -p out
           npx remotion render src/index.ts "${{ inputs.composition }}" "out/shard-${{ matrix.shard }}.mp4" \
             --frames=${{ steps.range.outputs.start }}-${{ steps.range.outputs.end }} \
-            --gl=angle --concurrency=2 --muted --overwrite
+            --gl=angle --concurrency=2 --muted --crf=13 --overwrite
       - uses: actions/upload-artifact@v4
         if: steps.range.outputs.skip == 'false'
         with:

@@ -1,4 +1,7 @@
-// "The Invisible River Under Your Street" — Under America Ep.1
+// "The Invisible River Under Your Street" v2 — Under America Ep.1
+// v2 fixes (audit 2026-12-20): surface ~60% frame, thin pastel strata, one cyan
+// accent, DOM safe-margin labels + living infographic, no stiff humans, moving
+// end + periodic loop crossfade, Kokoro voice, EPA-qualified script.
 // Deterministic Three.js diorama: every visual state is a pure function of frame.
 // No Math.random / Date.now / performance.now / clock deltas anywhere in render path.
 // Perf (measured, SwiftShader no GPU): JPEG frames, Lambert materials, 2-light rig,
@@ -12,7 +15,7 @@ import * as THREE from 'three';
 import {clamp01, lerp, mulberry32} from '../lib/rng';
 
 export const FPS = 30;
-export const DURATION_S = 60.8;
+export const DURATION_S = 44.5;
 const SEED = 20261220;
 const ss = (a: number, b: number, t: number) => { const u = clamp01((t - a) / (b - a)); return u * u * (3 - 2 * u); };
 const fadeIO = (t: number, a: number, b: number, c: number, d: number) => ss(a, b, t) * (1 - ss(c, d, t));
@@ -51,15 +54,18 @@ const speckle = (g: CanvasRenderingContext2D, w: number, h: number, rng: () => n
 };
 const useTextures = () => useMemo(() => ({
   soil: makeTex(1024, 512, SEED + 1, (g, w, h, rng) => {
-    const bands: [number, string][] = [[0, '#4a3421'], [0.10, '#5d4028'], [0.30, '#77522f'], [0.52, '#8a6136'], [0.72, '#6e4f33'], [0.88, '#54402e'], [1, '#3d2f24']];
+    const bands: [number, string][] = [[0, '#b98f63'], [0.10, '#cda878'], [0.30, '#dec09a'], [0.52, '#e9d3ae'], [0.72, '#d8ba90'], [0.88, '#c4a37c'], [1, '#a98a68']];
     for (let i = 0; i < bands.length - 1; i++) {
       g.fillStyle = bands[i][1]; g.beginPath(); g.moveTo(0, bands[i][0] * h);
       for (let x = 0; x <= w; x += 32) g.lineTo(x, bands[i][0] * h + Math.sin(x * 0.011 + i * 2.1) * 7 + (rng() - 0.5) * 5);
       g.lineTo(w, h); g.lineTo(0, h); g.closePath(); g.fill();
     }
-    g.fillStyle = '#2f4423'; g.fillRect(0, 0, w, 12); // topsoil / root mat
-    speckle(g, w, h, rng, 2600, ['#2e2015', '#97744a', '#b08b57', '#6b4a2c', '#c2a173'], 1, 4.5, 0.55);
-    speckle(g, w, h, rng, 260, ['#8d8578', '#a39a89', '#6f675c'], 2.5, 7, 0.8); // stones
+    g.fillStyle = '#5d8a52'; g.fillRect(0, 0, w, 12); // topsoil / root mat
+    speckle(g, w, h, rng, 3400, ['#9a7a52', '#e8d5b2', '#c9a87c', '#b08e6b', '#f2e4c4'], 1, 4.5, 0.55);
+    speckle(g, w, h, rng, 420, ['#b8ae9c', '#cbc2ae', '#9a8f7c'], 2.5, 7, 0.8); // stones
+    g.strokeStyle = 'rgba(122,92,58,0.5)'; g.lineWidth = 3; // strata seams (detail, not empty dirt)
+    for (let i = 0; i < 26; i++) { const y = rng() * h; g.beginPath(); g.moveTo(0, y);
+      for (let x = 0; x <= w; x += 64) g.lineTo(x, y + Math.sin(x * 0.02 + i) * 4); g.stroke(); }
     g.strokeStyle = 'rgba(46,32,20,0.55)'; g.lineWidth = 2; // root hairs
     for (let i = 0; i < 90; i++) {
       let x = rng() * w, y = rng() * h * 0.35; g.beginPath(); g.moveTo(x, y);
@@ -68,13 +74,13 @@ const useTextures = () => useMemo(() => ({
     }
   }),
   grass: makeTex(512, 512, SEED + 2, (g, w, h, rng) => {
-    g.fillStyle = '#4d7c3a'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#7fae6a'; g.fillRect(0, 0, w, h);
     for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? 'rgba(255,255,220,0.07)' : 'rgba(0,40,0,0.08)'; g.fillRect((w / 8) * i, 0, w / 8, h); }
-    speckle(g, w, h, rng, 3200, ['#3c662c', '#63934a', '#7fae56', '#2f5524'], 1, 3.4, 0.6);
+    speckle(g, w, h, rng, 3200, ['#63934a', '#93c07c', '#a8cc8e', '#548244'], 1, 3.4, 0.6);
   }, 10, 2),
   asphalt: makeTex(512, 256, SEED + 3, (g, w, h, rng) => {
-    g.fillStyle = '#33373d'; g.fillRect(0, 0, w, h);
-    speckle(g, w, h, rng, 2400, ['#24282e', '#454b53', '#565e68', '#1d2025'], 0.8, 2.6, 0.6);
+    g.fillStyle = '#6b7280'; g.fillRect(0, 0, w, h);
+    speckle(g, w, h, rng, 2400, ['#565e68', '#7d8590', '#8d95a0', '#4a5058'], 0.8, 2.6, 0.6);
     g.strokeStyle = 'rgba(15,16,18,0.6)'; g.lineWidth = 2;
     for (let i = 0; i < 7; i++) { let x = rng() * w, y = rng() * h; g.beginPath(); g.moveTo(x, y);
       for (let s = 0; s < 4; s++) { x += (rng() - 0.3) * 60; y += (rng() - 0.5) * 30; g.lineTo(x, y); } g.stroke(); }
@@ -96,11 +102,11 @@ const useTextures = () => useMemo(() => ({
     speckle(g, w, h, rng, 260, ['#d8d0be', '#c9c0aa'], 1, 3, 0.35);
   }, 2, 2),
   shingle: makeTex(256, 256, SEED + 6, (g, w, h, rng) => {
-    g.fillStyle = '#8a7668'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#c9b096'; g.fillRect(0, 0, w, h);
     for (let y = 0, row = 0; y < h; y += 30, row++) {
       for (let x = -32; x < w; x += 42) {
         const ox = x + (row % 2) * 21;
-        g.fillStyle = ['#9a8474', '#7d6a5c', '#a8907c', '#6e5c50'][Math.floor(rng() * 4)];
+        g.fillStyle = ['#d8c2a8', '#bfa586', '#e2cdb2', '#b1987a'][Math.floor(rng() * 4)];
         g.fillRect(ox + 2, y + 2, 38, 27);
         g.fillStyle = 'rgba(0,0,0,0.35)'; g.fillRect(ox + 2, y + 24, 38, 5);
       }
@@ -111,13 +117,13 @@ const useTextures = () => useMemo(() => ({
     g.fillStyle = '#cbb9a4'; g.fillRect(0, 0, w, h);
     for (let y = 0, row = 0; y < h; y += 26, row++)
       for (let x = -40; x < w; x += 62) {
-        g.fillStyle = ['#9c5540', '#a86248', '#8d4b38', '#b06a4e'][Math.floor(rng() * 4)];
+        g.fillStyle = ['#c98a72', '#d29a80', '#bd7f66', '#daa88c'][Math.floor(rng() * 4)];
         g.fillRect(x + (row % 2) * 31 + 3, y + 3, 56, 20);
       }
   }, 2, 1),
   water: makeTex(512, 256, SEED + 8, (g, w, h, rng) => {
     const grad = g.createLinearGradient(0, 0, 0, h);
-    grad.addColorStop(0, '#2e7fa8'); grad.addColorStop(0.5, '#1d6a94'); grad.addColorStop(1, '#155a80');
+    grad.addColorStop(0, '#35c4ee'); grad.addColorStop(0.5, '#12a8dd'); grad.addColorStop(1, '#0e8fc4');
     g.fillStyle = grad; g.fillRect(0, 0, w, h);
     g.strokeStyle = 'rgba(210,240,255,0.5)'; g.lineWidth = 3;
     for (let i = 0; i < 46; i++) {
@@ -129,8 +135,8 @@ const useTextures = () => useMemo(() => ({
   }, 3, 1),
   sky: makeTex(512, 512, SEED + 9, (g, w, h) => {
     const grad = g.createLinearGradient(0, 0, 0, h);
-    grad.addColorStop(0, '#7fb2d9'); grad.addColorStop(0.42, '#a8cbe4');
-    grad.addColorStop(0.72, '#f2d9a8'); grad.addColorStop(1, '#f7c98b');
+    grad.addColorStop(0, '#7fc0e6'); grad.addColorStop(0.42, '#cfe9f4');
+    grad.addColorStop(0.72, '#fdeeda'); grad.addColorStop(1, '#ffd9b8');
     g.fillStyle = grad; g.fillRect(0, 0, w, h);
   }),
   glow: makeTex(128, 128, SEED + 10, (g, w, h) => {
@@ -161,30 +167,6 @@ const useTextures = () => useMemo(() => ({
   }),
 }), []);
 
-const labelTex = (text: string, bg: string, fg = '#fff8ea', sub = '') => {
-  const c = document.createElement('canvas'); c.width = 640; c.height = sub ? 220 : 170;
-  const g = c.getContext('2d')!;
-  g.fillStyle = bg; g.beginPath(); g.roundRect(6, 6, 628, c.height - 12, 34); g.fill();
-  g.strokeStyle = 'rgba(255,248,234,0.9)'; g.lineWidth = 7; g.stroke();
-  g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.font = `800 ${text.length > 14 ? 62 : 78}px "Noto Sans", sans-serif`;
-  g.fillText(text, 320, sub ? 78 : c.height / 2 + 4);
-  if (sub) { g.font = '700 46px "Noto Sans", sans-serif'; g.globalAlpha = 0.92; g.fillText(sub, 320, 162); }
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
-  return t;
-};
-const LabelBase: React.FC<{text: string; sub?: string; bg: string; pos: [number, number, number];
-  scale?: number; opacity?: number}> = ({text, sub = '', bg, pos, scale = 1, opacity = 1}) => {
-  const tex = useMemo(() => labelTex(text, bg, '#fff8ea', sub), [text, sub, bg]);
-  if (opacity <= 0.01) return null;
-  const hgt = (sub ? 1.06 : 0.82) * scale;
-  return (
-    <sprite position={pos} scale={[3.1 * scale, hgt, 1]}>
-      <spriteMaterial map={tex} color="#ddd6c8" transparent opacity={opacity} depthWrite={false} />
-    </sprite>
-  );
-};
-const Label = memoEq(LabelBase);
 const GlowBase: React.FC<{tex: THREE.Texture; pos: [number, number, number]; scale: number;
   color: string; opacity: number}> = ({tex, pos, scale, color, opacity}) => (
   <sprite position={pos} scale={[scale, scale, 1]}>
@@ -292,16 +274,15 @@ const seededItems = (seed: number, n: number, fn: (rng: () => number, i: number)
 };
 
 // ---------- pipe curves (shared by tubes, particles, hero drop) ----------
-const STORM_PTS: P3[] = [[-0.4, -0.15, 2.3], [-0.4, -1.7, 2.35], [-0.15, -2.85, 2.4], [1.6, -3.25, 2.4],
-  [4.5, -3.35, 2.4], [7.5, -3.3, 2.4], [10.5, -3.15, 2.35], [13, -2.75, 2.25], [14.6, -2.15, 2.1], [15.35, -1.75, 1.9]];
-const SEWER_PTS: P3[] = [[-1.55, -0.35, 2.3], [-1.55, -3.4, 2.32], [-1.2, -5.15, 2.35], [1.5, -5.5, 2.35],
-  [4.5, -5.55, 2.35], [7.5, -5.5, 2.35], [9.6, -5.2, 2.3], [10.35, -3.2, 2.1], [10.7, -0.9, 1.6]];
+const STORM_PTS: P3[] = [[-0.4, -0.12, 2.3], [-0.4, -1.05, 2.35], [-0.1, -1.55, 2.4], [1.6, -1.75, 2.4],
+  [4.5, -1.82, 2.4], [7.5, -1.8, 2.4], [10.5, -1.7, 2.35], [13, -1.45, 2.25], [14.6, -1.15, 2.1], [15.35, -0.92, 1.9]];
+const SEWER_PTS: P3[] = [[-1.55, -0.3, 2.3], [-1.55, -2.15, 2.32], [-1.2, -2.85, 2.35], [1.5, -3.05, 2.35],
+  [4.5, -3.08, 2.35], [7.5, -3.05, 2.35], [9.6, -2.85, 2.3], [10.35, -1.8, 2.1], [10.7, -0.55, 1.6]];
 const stormCurve = new THREE.CatmullRomCurve3(STORM_PTS.map((p) => V(...p)));
 const sewerCurve = new THREE.CatmullRomCurve3(SEWER_PTS.map((p) => V(...p)));
 
 // rain intensity over story time (0..1); returns to hook level at the end for the loop
-const rainAt = (t: number) =>
-  0.45 + 0.55 * ss(5.5, 9, t) - 0.35 * ss(26, 34, t) - 0.65 * ss(46, 52, t) + 0.45 * ss(57.5, 60.8, t);
+const rainAt = (t: number) => 0.45 + 0.55 * ss(10.06, 14.85, t) - 0.3 * ss(23.11, 28.74, t) - 0.55 * ss(34.94, 39.44, t) + 0.3 * ss(42.0, 44.5, t);
 
 // ---------- set pieces ----------
 type Tex = ReturnType<typeof useTextures>;
@@ -328,7 +309,7 @@ const HouseBase: React.FC<{tex: Tex; x: number; wall: string; roof: string; door
   if (hero) {
     const pos = smoke.geo.attributes.position as THREE.BufferAttribute;
     for (let i = 0; i < smoke.N; i++) {
-      const u = fract(smoke.base[i * 3] + t * 0.055);
+      const u = fract(smoke.base[i * 3] + t * (3 / DURATION_S));
       pos.setXYZ(i, x - 1.25 + u * 1.5 + Math.sin(u * 9 + i) * 0.14, h + 1.85 + u * 1.7, z - 0.3 + (smoke.base[i * 3 + 1] - 0.5) * 0.3);
     }
     pos.needsUpdate = true;
@@ -381,25 +362,24 @@ const HouseBase: React.FC<{tex: Tex; x: number; wall: string; roof: string; door
       <Sph pos={[x - (hero ? 0.35 : 0) + 0.62, 1.95, z + d / 2 + 0.14]} r={0.09} color="#ffe2ae" emissive="#ffc978" ei={2.4} />
       <Glow tex={tex.glow} pos={[x - (hero ? 0.35 : 0) + 0.62, 1.95, z + d / 2 + 0.3]} scale={0.95} color="#ffb45e" opacity={0.4} />
       {/* foundation into the cutaway */}
-      <Box pos={[x, -0.55, 2.24]} size={[w - 0.3, 1.1, 0.1]} color="#7d766c" />
-      <Box pos={[x - 0.9, -0.55, 2.31]} size={[0.7, 0.42, 0.05]} color="#3d4a4a" emissive="#7fa8b8" ei={0.35} />
+      <Box pos={[x, -0.42, 2.24]} size={[w - 0.3, 0.84, 0.1]} color="#a89c8c" />
     </group>
   );
 };
 const House = HouseBase; // smoke animates with t
-const TreeBase: React.FC<{x: number; z?: number; s?: number; t: number; hue?: string; roots?: boolean}> =
-  ({x, z = -0.25, s = 1, t, hue = '#3f6e35', roots = false}) => {
-  const sway = Math.sin(t * 0.9 + x * 1.7) * 0.012 * (0.4 + rainAt(t));
+const TreeBase: React.FC<{x: number; y?: number; z?: number; s?: number; t: number; hue?: string; roots?: boolean}> =
+  ({x, y = 0, z = -0.25, s = 1, t, hue = '#5d8a52', roots = false}) => {
+  const sway = Math.sin(t * 0.8472 + x * 1.7) * 0.012 * (0.4 + rainAt(t));
   return (
-    <group position={[x, 0, z]} rotation={[0, 0, sway]}>
+    <group position={[x, y, z]} rotation={[0, 0, sway]}>
       <Cyl pos={[0, 0.85 * s, 0]} r={[0.13 * s, 0.22 * s, 1.7 * s, 8]} color="#5d4230" cast />
       <Sph pos={[0, 2.35 * s, 0]} r={1.15 * s} color={hue} scale={[1, 1.12, 1]} flat cast />
       <Sph pos={[-0.72 * s, 1.85 * s, 0.18]} r={0.78 * s} color={hue} flat cast />
       <Sph pos={[0.7 * s, 1.95 * s, -0.15]} r={0.84 * s} color={hue} flat cast />
       <Sph pos={[0.12 * s, 3.05 * s, 0.1]} r={0.72 * s} color={hue} flat cast />
       {roots && [-0.9, -0.35, 0.3, 0.95].map((dx, i) => (
-        <Tube key={i} points={[[dx * 0.25, -0.05, 2.28 - z], [dx * 0.7, -0.95 - i * 0.14, 2.3 - z],
-          [dx * 1.25, -1.9 - (i % 2) * 0.55, 2.3 - z]]} radius={0.034} color="#3d2a18" seg={14} opacity={0.85} />
+        <Tube key={i} points={[[dx * 0.25, -0.05, 2.28 - z], [dx * 0.7, -0.62 - i * 0.1, 2.3 - z],
+          [dx * 1.25, -1.25 - (i % 2) * 0.35, 2.3 - z]]} radius={0.034} color="#3d2a18" seg={14} opacity={0.85} />
       ))}
     </group>
   );
@@ -432,29 +412,6 @@ const CarBase: React.FC<{x: number; z?: number; color: string; t: number; parked
   );
 };
 const Car = memoEq(CarBase);
-const PersonBase: React.FC<{pos: P3; s?: number; skin: string; shirt: string; pants: string;
-  armL?: number; armR?: number; lean?: number; hair?: string}> =
-  ({pos, s = 1, skin, shirt, pants, armL = 0.25, armR = -0.25, lean = 0, hair = '#3a2a1c'}) => (
-  <group position={pos} scale={[s, s, s]} rotation={[lean, 0, 0]}>
-    <Cyl pos={[-0.13, 0.42, 0]} r={[0.1, 0.12, 0.84, 8]} color={pants} />
-    <Cyl pos={[0.13, 0.42, 0]} r={[0.1, 0.12, 0.84, 8]} color={pants} />
-    <mesh position={[0, 1.18, 0]} castShadow>
-      <capsuleGeometry args={[0.27, 0.52, 4, 10]} />
-      <meshLambertMaterial color={shirt} />
-    </mesh>
-    <group position={[-0.32, 1.42, 0]} rotation={[0, 0, armL]}>
-      <Cyl pos={[0, -0.34, 0]} r={[0.085, 0.075, 0.68, 8]} color={shirt} />
-      <Sph pos={[0, -0.72, 0]} r={0.09} color={skin} />
-    </group>
-    <group position={[0.32, 1.42, 0]} rotation={[0, 0, armR]}>
-      <Cyl pos={[0, -0.34, 0]} r={[0.085, 0.075, 0.68, 8]} color={shirt} />
-      <Sph pos={[0, -0.72, 0]} r={0.09} color={skin} />
-    </group>
-    <Sph pos={[0, 1.82, 0]} r={0.24} color={skin} cast />
-    <Sph pos={[0, 1.93, -0.03]} r={0.245} color={hair} scale={[1, 0.72, 1]} />
-  </group>
-);
-const Person = memoEq(PersonBase);
 
 // flow particles along a pipe curve — positions are a pure function of t
 const Flow: React.FC<{curve: THREE.CatmullRomCurve3; n: number; t: number; speed: number;
@@ -496,7 +453,7 @@ const Rain: React.FC<{t: number; tex: THREE.Texture}> = ({t, tex}) => {
   }, []);
   const pos = geo.attributes.position as THREE.BufferAttribute;
   for (let i = 0; i < N; i++) {
-    const y = fract((base[i * 4 + 1] - t * 6.4 * base[i * 4 + 3]) / 11) * 11 - 0.4;
+    const y = fract((base[i * 4 + 1] - t * 6.427 * base[i * 4 + 3]) / 11) * 11 - 0.4;
     pos.setXYZ(i, base[i * 4] + y * 0.06, y, base[i * 4 + 2]);
   }
   pos.needsUpdate = true;
@@ -512,15 +469,15 @@ const Rain: React.FC<{t: number; tex: THREE.Texture}> = ({t, tex}) => {
 
 // ---------- hero raindrop + fellow travellers ----------
 const DROP_KEYS: [number, P3][] = [
-  [0, [-3.0, 3.42, -0.9]], [6, [-3.0, 3.42, -0.9]], [8.2, [-0.3, 2.68, -0.35]],
-  [10.6, [-0.3, 0.32, -0.35]], [13.2, [-0.38, 0.2, 0.95]], [15.6, [-0.4, 0.14, 2.0]],
-  [17.6, [-0.4, -1.7, 2.62]],
+  [0, [-3.0, 3.42, -0.9]], [3.81, [-3.0, 3.42, -0.9]], [4.91, [-0.3, 2.68, -0.35]],
+  [6.15, [-0.3, 0.32, -0.35]], [10.46, [-0.38, 0.2, 0.95]], [14.45, [-0.4, 0.14, 2.0]],
+  [15.75, [-0.4, -1.0, 2.62]],
 ];
-const heroU = (t: number) => t < 17.6 ? -1 : lerp(0.035, 0.985, ss(17.6, 39.6, t));
+const heroU = (t: number) => t < 15.75 ? -1 : lerp(0.035, 0.985, ss(15.75, 30.95, t));
 const dropPos = (t: number): P3 => {
-  if (t >= 56) return DROP_KEYS[0][1];
-  if (t > 39.6) return [15.75, -1.32, 1.75];
-  if (t >= 17.6) { const p = stormCurve.getPointAt(heroU(t)); return [p.x, p.y + 0.05, p.z + 0.24]; }
+  if (t >= 42.9) return DROP_KEYS[0][1];
+  if (t > 30.95) return [15.75, -0.72, 1.75];
+  if (t >= 15.75) { const p = stormCurve.getPointAt(heroU(t)); return [p.x, p.y + 0.05, p.z + 0.24]; }
   for (let i = 0; i < DROP_KEYS.length - 1; i++) {
     const [t0, p0] = DROP_KEYS[i], [t1, p1] = DROP_KEYS[i + 1];
     if (t <= t1) { const u = ss(t0, t1, t); return [lerp(p0[0], p1[0], u), lerp(p0[1], p1[1], u), lerp(p0[2], p1[2], u)]; }
@@ -529,9 +486,9 @@ const dropPos = (t: number): P3 => {
 };
 const HeroDrop: React.FC<{t: number; tex: Tex}> = ({t, tex}) => {
   const pos = dropPos(t);
-  const grow = t >= 56 ? ss(56, 59.5, t) : 1;
-  const merge = 1 - ss(40.2, 43, t) * (t < 56 ? 1 : 0);
-  const s = Math.max(0.001, grow * merge) * (1 + Math.sin(t * 5.2) * 0.05);
+  const grow = t >= 42.9 ? ss(42.9, 44.5, t) : 1;
+  const merge = 1 - ss(30.95 + 0.6, 30.95 + 3, t) * (t < 42.9 ? 1 : 0);
+  const s = Math.max(0.001, grow * merge) * (1 + Math.sin(t * 5.2242) * 0.05);
   return (
     <group>
       {[0.14, 0.28].map((lag, i) => {
@@ -549,10 +506,10 @@ const HeroDrop: React.FC<{t: number; tex: Tex}> = ({t, tex}) => {
       <Glow tex={tex.glow} pos={pos} scale={1.15 * s + 0.15} color="#4fc3ee" opacity={0.42 * s} />
       {/* splash ripples where the drop becomes the creek */}
       {[0, 1, 2].map((i) => {
-        const u = fract((t - 39.8) / 2.6 + i / 3);
-        const on = t > 39.8 && t < 49 ? (1 - u) * 0.75 : 0;
+        const u = fract((t - 30.95) / 2.6 + i / 3);
+        const on = t > 30.95 && t < 30.95 + 9 ? (1 - u) * 0.75 : 0;
         return on > 0.01 ? (
-          <mesh key={i} position={[15.75, -1.44, 1.75]} rotation={[-Math.PI / 2, 0, 0]} scale={[1, 0.62, 1]}>
+          <mesh key={i} position={[15.75, -0.86, 1.75]} rotation={[-Math.PI / 2, 0, 0]} scale={[1, 0.62, 1]}>
             <ringGeometry args={[0.24 + u * 1.15, 0.3 + u * 1.15, 36]} />
             <meshBasicMaterial color="#dff4ff" transparent opacity={on} depthWrite={false} side={THREE.DoubleSide} />
           </mesh>) : null;
@@ -586,19 +543,19 @@ const Leaf = memoEq(LeafBase);
 // ---------- the world ----------
 const World: React.FC<{t: number; tex: Tex}> = ({t, tex}) => {
   const rain = clamp01(rainAt(t));
-  tex.water.offset.x = -t * 0.028; // pure function of t
-  const soilRocks = useMemo(() => seededItems(SEED + 21, 80, (rng) => {
-    const x = -10.6 + rng() * 25.2, y = -8.7 + rng() * 8.2;
-    if (Math.abs(y + 3.32) < 0.95 || Math.abs(y + 5.52) < 0.75) return null;
+  tex.water.offset.x = -t * (2 / DURATION_S); // pure function of t
+  const soilRocks = useMemo(() => seededItems(SEED + 21, 130, (rng) => {
+    const x = -10.6 + rng() * 25.2, y = -4.35 + rng() * 4.05;
+    if (Math.abs(y + 1.8) < 0.78 || Math.abs(y + 3.06) < 0.62) return null;
     const s = 0.06 + rng() * 0.15;
     return {p: [x, y, 2.24] as P3, s: [s, s * 0.75, s * 0.45] as P3, r: [0, 0, rng() * 3] as P3,
-      c: ['#6e6255', '#7d7264', '#5d5044', '#75614c'][Math.floor(rng() * 4)]};
+      c: ['#b8a88e', '#c9b898', '#a08a6e', '#d3c0a0'][Math.floor(rng() * 4)]};
   }), []);
   const tufts = useMemo(() => seededItems(SEED + 22, 240, (rng) => {
     const creek = rng() > 0.82;
     const x = creek ? 15.2 + rng() * 7.4 : -10.8 + rng() * 25.4;
     const z = creek ? 1.9 + rng() * 0.5 : -0.48 + rng() * 0.72;
-    const y = creek ? -1.42 : 0.02;
+    const y = creek ? -0.88 : 0.02;
     const s = 0.07 + rng() * 0.11;
     return {p: [x, y + s * 0.8, z] as P3, s: [s, s * 1.9, s] as P3, r: [(rng() - 0.5) * 0.5, rng() * 3, (rng() - 0.5) * 0.5] as P3,
       c: ['#3c662c', '#63934a', '#7fae56', '#4d7c3a'][Math.floor(rng() * 4)]};
@@ -612,23 +569,21 @@ const World: React.FC<{t: number; tex: Tex}> = ({t, tex}) => {
     p: [-10.8 + i * 0.44, 0.42, -2.95] as P3, s: [0.09, 0.84, 0.05] as P3, c: '#e6ddc9'})), []);
   const reeds = useMemo(() => seededItems(SEED + 25, 70, (rng) => {
     const x = 15.5 + rng() * 7.2, hgt = 0.55 + rng() * 0.6;
-    return {p: [x, -1.5 + hgt / 2, 2.18 + rng() * 0.3] as P3, s: [0.035, hgt, 0.035] as P3,
+    return {p: [x, -0.92 + hgt / 2, 2.18 + rng() * 0.3] as P3, s: [0.035, hgt, 0.035] as P3,
       r: [(rng() - 0.5) * 0.24, 0, (rng() - 0.5) * 0.24] as P3,
       c: ['#4d7c3a', '#63934a', '#7a8c4a'][Math.floor(rng() * 3)]};
   }), []);
   const creekRocks = useMemo(() => seededItems(SEED + 26, 46, (rng) => {
     const s = 0.12 + rng() * 0.28;
-    return {p: [15 + rng() * 7.8, -1.58 + rng() * 0.24, 2.28 + rng() * 0.3] as P3,
+    return {p: [15 + rng() * 7.8, -1.02 + rng() * 0.2, 2.28 + rng() * 0.3] as P3,
       s: [s, s * 0.7, s * 0.8] as P3, r: [rng(), rng() * 3, rng()] as P3,
       c: ['#8d8578', '#a39a89', '#6f7a76'][Math.floor(rng() * 3)]};
   }), []);
   const carX = -13 + fract(t / (DURATION_S / 4) + 0.24) * 34; // same place at t=0 and t=end: loop
-  const sweep = ss(47, 49.5, t);
-  const broomSwing = Math.sin(t * 3.4) * 0.34 * sweep;
-  const leafPile = 1 - ss(48, 57, t) * 0.75;
-  const sheenS = ss(42.5, 50, t);
-  const fishU = fract((t - 39) / 3.9);
-  const fishOn = t > 39.5 && t < 54;
+  const leafPile = 1;
+  const sheenS = ss(31.35, 34.94, t) * (1 - ss(42.5, 44.5, t));
+  const fishU = fract(t / 3.71);
+  const fishOn = t > 31.35;
   return (
     <group>
       {/* sky, sun, hills, clouds */}
@@ -638,11 +593,11 @@ const World: React.FC<{t: number; tex: Tex}> = ({t, tex}) => {
       </mesh>
       <Glow tex={tex.glow} pos={[-8.2, 9.0, -13]} scale={11} color="#ffd9a0" opacity={0.75} />
       <Sph pos={[-8.2, 9.0, -13]} r={1.15} color="#fff3d6" emissive="#ffe3b3" ei={1.8} />
-      {[[-13, -12, 15, '#7a9a8a'], [2, -13, 19, '#6a8c7c'], [18, -12, 16, '#7a9a8a'], [30, -13, 18, '#6a8c7c']].map(([x, z, r, c], i) => (
+      {[[-13, -12, 15, '#a8c4ae'], [2, -13, 19, '#93b89e'], [18, -12, 16, '#a8c4ae'], [30, -13, 18, '#93b89e']].map(([x, z, r, c], i) => (
         <Sph key={i} pos={[x as number, -2.6, z as number]} r={r as number} color={c as string} scale={[1, 0.34, 0.5]} flat />
       ))}
       {[[-9, 8.6, 1.15], [1.5, 9.6, 1.45], [11, 8.4, 1.0], [19, 9.8, 1.3]].map(([cx, cy, s], i) => {
-        const x = -16 + fract((cx + 16) / 42 + t * 0.0022) * 42;
+        const x = -16 + fract((cx + 16) / 42 + t / DURATION_S) * 42;
         return (
           <group key={i} position={[x, cy, -11.5]} scale={[s, s, s]}>
             <Sph pos={[0, 0, 0]} r={1.15} color="#fdf6e9" scale={[1.5, 0.52, 0.7]} opacity={0.94} emissive="#fff2dd" ei={0.5} flat />
@@ -650,33 +605,24 @@ const World: React.FC<{t: number; tex: Tex}> = ({t, tex}) => {
             <Sph pos={[1.1, -0.1, 0]} r={0.85} color="#fdf6e9" scale={[1.3, 0.5, 0.7]} opacity={0.94} emissive="#fff2dd" ei={0.5} flat />
           </group>);
       })}
-      {[0, 1, 2].map((i) => {
-        const bx = -15 + fract(t / 34 + i * 0.06) * 44, by = 7.6 + i * 0.55 + Math.sin(t * 1.3 + i * 2) * 0.22;
-        const flap = Math.sin(t * 9 + i * 1.8) * 0.55;
-        return (
-          <group key={i} position={[bx, by, -9.5]}>
-            <Box pos={[-0.3, 0, 0]} size={[0.62, 0.05, 0.14]} color="#2e3a42" rot={[0, 0, flap]} />
-            <Box pos={[0.3, 0, 0]} size={[0.62, 0.05, 0.14]} color="#2e3a42" rot={[0, 0, -flap]} />
-          </group>);
-      })}
       {/* earth slab: the cutaway */}
-      <mesh position={[2, -6.2, -0.4]} receiveShadow>
-        <boxGeometry args={[26, 12.4, 5.2]} />
-        <meshLambertMaterial attach="material-0" color="#5d4630" map={tex.soil} />
-        <meshLambertMaterial attach="material-1" color="#5d4630" map={tex.soil} />
+      <mesh position={[2, -2.75, -0.4]} receiveShadow>
+        <boxGeometry args={[26, 5.5, 5.2]} />
+        <meshLambertMaterial attach="material-0" color="#c9a87c" map={tex.soil} />
+        <meshLambertMaterial attach="material-1" color="#c9a87c" map={tex.soil} />
         <meshLambertMaterial attach="material-2" color="#ffffff" map={tex.grass} />
-        <meshLambertMaterial attach="material-3" color="#2e2118" />
+        <meshLambertMaterial attach="material-3" color="#8a7358" />
         <meshLambertMaterial attach="material-4" color="#ffffff" map={tex.soil} />
-        <meshLambertMaterial attach="material-5" color="#4a3826" />
+        <meshLambertMaterial attach="material-5" color="#a98a68" />
       </mesh>
-      <mesh position={[19, -7.1, -0.4]}>
-        <boxGeometry args={[8.4, 10.4, 5.2]} />
-        <meshLambertMaterial attach="material-0" color="#5d4630" map={tex.soil} />
-        <meshLambertMaterial attach="material-1" color="#5d4630" map={tex.soil} />
+      <mesh position={[19, -3.6, -0.4]}>
+        <boxGeometry args={[8.4, 5.4, 5.2]} />
+        <meshLambertMaterial attach="material-0" color="#c9a87c" map={tex.soil} />
+        <meshLambertMaterial attach="material-1" color="#c9a87c" map={tex.soil} />
         <meshLambertMaterial attach="material-2" color="#c9b489" map={tex.concrete} />
-        <meshLambertMaterial attach="material-3" color="#2e2118" />
+        <meshLambertMaterial attach="material-3" color="#8a7358" />
         <meshLambertMaterial attach="material-4" color="#e8dcc8" map={tex.soil} />
-        <meshLambertMaterial attach="material-5" color="#4a3826" />
+        <meshLambertMaterial attach="material-5" color="#a98a68" />
       </mesh>
       <Inst items={soilRocks}><dodecahedronGeometry args={[1, 0]} /><meshLambertMaterial flatShading /></Inst>
       {/* surface: lawn, sidewalk, road, driveways */}
@@ -723,7 +669,7 @@ const World: React.FC<{t: number; tex: Tex}> = ({t, tex}) => {
         <meshLambertMaterial color="#c25a3a" />
       </mesh>
       <Cyl pos={[-4.15, 1.6, -0.15]} r={[0.035, 0.045, 3.2, 8]} color="#8d949c" />
-      <mesh position={[-3.66, 2.92, -0.15]} rotation={[0, Math.sin(t * 2.4) * 0.16, Math.sin(t * 3.1) * 0.05]}>
+      <mesh position={[-3.66, 2.92, -0.15]} rotation={[0, Math.sin(t * 2.4003) * 0.16, Math.sin(t * 3.1063) * 0.05]}>
         <planeGeometry args={[0.98, 0.55]} />
         <meshLambertMaterial map={tex.flag} side={THREE.DoubleSide} />
       </mesh>
@@ -747,7 +693,7 @@ const World: React.FC<{t: number; tex: Tex}> = ({t, tex}) => {
       ))}
       <group position={[-6.95, 0, 0.48]}>
         <Cyl pos={[0, 1.05, 0]} r={[0.04, 0.04, 2.1, 8]} color="#6a7278" />
-        <Label text="MAPLE ST" bg="#1e5a52" pos={[0, 2.05, 0.12]} scale={0.52} />
+        <Box pos={[0, 2.05, 0.1]} size={[1.15, 0.34, 0.06]} color="#7fae9a" />
       </group>
       {/* streetlamps + utility poles + wires */}
       {[-7.6, 4.4].map((x, i) => (
@@ -768,10 +714,10 @@ const World: React.FC<{t: number; tex: Tex}> = ({t, tex}) => {
       <Tube points={[[-9.6, 4.62, -2.75], [1.5, 3.95, -2.75], [12.6, 4.62, -2.75]]} radius={0.018} color="#22282e" seg={32} />
       {/* trees, bushes, planting */}
       <Tree x={-8.9} s={1.12} t={t} roots />
-      <Tree x={5.05} s={0.84} t={t} hue="#3f6e35" roots />
+      <Tree x={5.05} s={0.84} t={t} hue="#5d8a52" roots />
       <Tree x={8.55} z={-0.5} s={0.78} t={t} hue="#5d8a44" />
-      <Tree x={20.9} z={-1.6} s={1.18} t={t} hue="#4d7c3a" />
-      <Tree x={17.7} z={-2.1} s={1.02} t={t} hue="#4d7c3a" />
+      <Tree x={20.9} y={-0.85} z={-1.6} s={1.0} t={t} hue="#6a9a58" />
+      <Tree x={17.7} y={-0.85} z={-2.1} s={0.88} t={t} hue="#6a9a58" />
       {[-7.9, -5.4, -3.9, 0.9, 1.5, 3.3, 5.9, 7.8].map((x, i) => (
         <Sph key={i} pos={[x, 0.34, -0.42]} r={0.42 + (i % 3) * 0.09} color={i % 2 ? '#3f6e35' : '#4d7c3a'}
           scale={[1.25, 0.78, 1]} flat cast />
@@ -815,12 +761,12 @@ const World: React.FC<{t: number; tex: Tex}> = ({t, tex}) => {
         </group>
       ))}
       {/* pipes: dark trench halo, translucent wall, glowing core, joint rings */}
-      <Tube points={STORM_PTS.map(([x, y, z]) => [x, y, z - 0.42] as P3)} radius={0.7} color="#2a1d12" opacity={0.62} seg={72} rough={1} />
-      <Tube points={STORM_PTS} radius={0.5} color="#1d7fb8" opacity={0.4} emissive="#0e5a8a" ei={0.75} seg={72} rough={0.25} />
-      <Tube points={STORM_PTS} radius={0.29} color="#35b6e8" emissive="#1493d6" ei={1.45} seg={72} rough={0.2} />
-      <Tube points={SEWER_PTS.map(([x, y, z]) => [x, y, z - 0.36] as P3)} radius={0.56} color="#2a1d12" opacity={0.6} seg={72} rough={1} />
-      <Tube points={SEWER_PTS} radius={0.37} color="#c96a24" emissive="#8a3d0e" ei={0.6} seg={72} rough={0.45} />
-      <Tube points={SEWER_PTS} radius={0.18} color="#e8933c" emissive="#c96a24" ei={0.85} seg={72} rough={0.4} />
+      <Tube points={STORM_PTS.map(([x, y, z]) => [x, y, z - 0.42] as P3)} radius={0.7} color="#8a7358" opacity={0.45} seg={72} rough={1} />
+      <Tube points={STORM_PTS} radius={0.5} color="#35c4ee" opacity={0.38} emissive="#0e8fc4" ei={0.8} seg={72} rough={0.25} />
+      <Tube points={STORM_PTS} radius={0.29} color="#4fd2f7" emissive="#12a8dd" ei={1.6} seg={72} rough={0.2} />
+      <Tube points={SEWER_PTS.map(([x, y, z]) => [x, y, z - 0.36] as P3)} radius={0.56} color="#8a7358" opacity={0.42} seg={72} rough={1} />
+      <Tube points={SEWER_PTS} radius={0.37} color="#d3a276" emissive="#a97a4e" ei={0.6} seg={72} rough={0.45} />
+      <Tube points={SEWER_PTS} radius={0.18} color="#dda06e" emissive="#c98a5e" ei={0.85} seg={72} rough={0.4} />
       {[0.16, 0.32, 0.48, 0.64, 0.8].map((u, i) => {
         const p = stormCurve.getPointAt(u);
         return (
@@ -839,24 +785,16 @@ const World: React.FC<{t: number; tex: Tex}> = ({t, tex}) => {
       })}
       {/* laterals from the other houses / inlets */}
       {[-6.6, 2.2, 6.6].map((x, i) => (
-        <Tube key={`sl${i}`} points={[[x, -0.5, 2.28], [x, -3.2, 2.3], [x + 0.15, -5.45, 2.33]]}
-          radius={0.14} color="#c96a24" emissive="#8a3d0e" ei={0.45} seg={20} />
+        <Tube key={`sl${i}`} points={[[x, -0.5, 2.28], [x, -1.9, 2.3], [x + 0.15, -3.02, 2.33]]}
+          radius={0.14} color="#d3a276" emissive="#a97a4e" ei={0.45} seg={20} />
       ))}
       {[-6, 3.8].map((x, i) => (
-        <Tube key={`dl${i}`} points={[[x, -0.55, 2.3], [x, -2.2, 2.34], [x + 0.1, -3.3, 2.38]]}
-          radius={0.17} color="#1d7fb8" emissive="#0e5a8a" ei={0.7} seg={20} />
+        <Tube key={`dl${i}`} points={[[x, -0.55, 2.3], [x, -1.35, 2.34], [x + 0.1, -1.8, 2.38]]}
+          radius={0.17} color="#35c4ee" emissive="#0e8fc4" ei={0.7} seg={20} />
       ))}
-      <Flow curve={stormCurve} n={240} t={t} speed={0.042} color="#bfeaff" size={0.17} tex={tex.glow} opacity={0.85} spread={0.24} />
-      <Flow curve={sewerCurve} n={150} t={t} speed={0.026} color="#ffcf96" size={0.15} tex={tex.glow} opacity={0.8} spread={0.17} />
-      {/* labels */}
-      <Label text="STORM" sub="straight to the creek" bg="#0e5a8a" pos={[3.55, -1.92, 2.85]} scale={0.92}
-        opacity={1 - ss(25.5, 29.5, t) * (1 - ss(51, 55, t)) * 0.92} />
-      <Label text="SEWER" sub="to treatment" bg="#9a4a16" pos={[3.55, -4.32, 2.85]} scale={0.92}
-        opacity={1 - ss(25.5, 29.5, t) * (1 - ss(51, 55, t)) * 0.92} />
-      <Label text="TOILET + SINK" bg="#9a4a16" pos={[-0.85, 3.5, 0.7]} scale={0.6} opacity={fadeIO(t, 11, 13.5, 20, 23.5)} />
-      <Label text="STORM DRAIN" bg="#0e5a8a" pos={[-0.4, 0.92, 2.7]} scale={0.6} opacity={fadeIO(t, 8, 10.5, 23, 27)} />
-      <Label text="TREATMENT PLANT" bg="#9a4a16" pos={[10.45, 2.75, 0.5]} scale={0.82} opacity={fadeIO(t, 23, 27, 43, 47)} />
-      <Label text="MAPLE CREEK" bg="#1e5a52" pos={[18.35, 0.5, 1.95]} scale={0.62} opacity={fadeIO(t, 38, 41, 50, 54)} />
+      <Flow curve={stormCurve} n={240} t={t} speed={2 / DURATION_S} color="#bfeaff" size={0.17} tex={tex.glow} opacity={0.85} spread={0.24} />
+      <Flow curve={sewerCurve} n={150} t={t} speed={1 / DURATION_S} color="#ffcf96" size={0.15} tex={tex.glow} opacity={0.8} spread={0.17} />
+      {/* labels: DOM safe-margin chips (overlay), never 3D sprites */}
       {/* treatment plant */}
       <group position={[9.55, 0, -1.85]}>
         <Box pos={[0, 0.95, 0]} size={[1.9, 1.9, 1.9]} color="#e0cdb2" map={tex.brick} cast />
@@ -868,7 +806,7 @@ const World: React.FC<{t: number; tex: Tex}> = ({t, tex}) => {
       <group position={[11.55, 0, -1.35]}>
         <Cyl pos={[0, 0.45, 0]} r={[1.3, 1.38, 0.9, 22]} color="#a9a49a" map={tex.concrete} cast />
         <Cyl pos={[0, 0.92, 0]} r={[1.16, 1.16, 0.06, 22]} color="#2e8a7a" rough={0.15} emissive="#1e5a52" ei={0.35} />
-        <group position={[0, 1.06, 0]} rotation={[0, t * 0.3, 0]}>
+        <group position={[0, 1.06, 0]} rotation={[0, t * (4 * Math.PI / DURATION_S), 0]}>
           <Box pos={[0, 0, 0]} size={[2.45, 0.09, 0.2]} color="#6a7278" rough={0.4} />
           <Box pos={[0, -0.12, 0]} size={[0.16, 0.22, 0.16]} color="#6a7278" />
         </group>
@@ -880,44 +818,44 @@ const World: React.FC<{t: number; tex: Tex}> = ({t, tex}) => {
         <meshLambertMaterial attach="material-0" color="#8a6136" map={tex.soil} />
         <meshLambertMaterial attach="material-1" color="#8a6136" map={tex.soil} />
         <meshLambertMaterial attach="material-2" map={tex.grass} />
-        <meshLambertMaterial attach="material-3" color="#4a3826" />
+        <meshLambertMaterial attach="material-3" color="#a98a68" />
         <meshLambertMaterial attach="material-4" color="#a87a4a" map={tex.soil} />
-        <meshLambertMaterial attach="material-5" color="#4a3826" />
+        <meshLambertMaterial attach="material-5" color="#a98a68" />
       </mesh>
-      <Box pos={[18.9, -1.62, 0.7]} size={[8.6, 0.18, 3.6]} color="#3d5a4a" />
-      <mesh position={[18.9, -1.5, 1.0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+      <Box pos={[18.9, -1.04, 0.7]} size={[8.6, 0.18, 3.6]} color="#6a8a72" />
+      <mesh position={[18.9, -0.92, 1.0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
         <planeGeometry args={[8.6, 4.1]} />
         <meshLambertMaterial map={tex.water} color="#bfe4f2"
-          emissive="#155a80" emissiveIntensity={0.32} />
+          emissive="#0e8fc4" emissiveIntensity={0.32} />
       </mesh>
       {/* outfall waterfall */}
-      <Box pos={[15.42, -1.72, 1.9]} size={[0.34, 0.62, 0.5]} color="#7fd4f2" map={tex.water}
-        emissive="#25a9e0" ei={0.9} opacity={0.75} rough={0.15} />
-      <Glow tex={tex.glow} pos={[15.5, -1.7, 2.15]} scale={1.6} color="#4fc3ee" opacity={0.5} />
+      <Box pos={[15.42, -1.0, 1.9]} size={[0.34, 0.5, 0.5]} color="#7fe0fa" map={tex.water}
+        emissive="#12a8dd" ei={0.9} opacity={0.8} rough={0.15} />
+      <Glow tex={tex.glow} pos={[15.5, -0.95, 2.15]} scale={1.6} color="#4fd2f7" opacity={0.5} />
       <Inst items={reeds}><cylinderGeometry args={[1, 1.4, 1, 5]} /><meshLambertMaterial flatShading /></Inst>
       {[16.3, 18.1, 19.9, 21.6].map((x, i) => (
-        <group key={i} position={[x, -1.05, 2.32]}>
+        <group key={i} position={[x, -0.48, 2.32]}>
           <Cyl pos={[0, 0, 0]} r={[0.045, 0.045, 0.85, 6]} color="#4d7c3a" />
           <Cyl pos={[0, 0.5, 0]} r={[0.075, 0.075, 0.34, 8]} color="#6e4a2a" />
         </group>
       ))}
       <Inst items={creekRocks}><dodecahedronGeometry args={[1, 0]} /><meshLambertMaterial flatShading /></Inst>
       {[[17.3, 0.1], [19.6, 1.25], [21.2, -0.15]].map(([x, z], i) => (
-        <mesh key={i} position={[x, -1.46, z]} rotation={[-Math.PI / 2, 0, i * 1.3]} scale={[1, 0.78, 1]}>
+        <mesh key={i} position={[x, -0.88, z]} rotation={[-Math.PI / 2, 0, i * 1.3]} scale={[1, 0.78, 1]}>
           <circleGeometry args={[0.34, 14]} />
           <meshLambertMaterial color="#4d8a4a" />
         </mesh>
       ))}
       {/* oil sheen spreading on the creek */}
       {sheenS > 0.01 && (
-        <mesh position={[17.15, -1.44, 1.55]} rotation={[-Math.PI / 2, 0, 0.3]}
+        <mesh position={[17.15, -0.86, 1.55]} rotation={[-Math.PI / 2, 0, 0.3]}
           scale={[0.4 + sheenS * 2.1, 0.3 + sheenS * 1.25, 1]}>
           <circleGeometry args={[0.72, 26]} />
           <meshBasicMaterial map={tex.sheen} transparent opacity={sheenS * 0.85} depthWrite={false} />
         </mesh>
       )}
       {/* duck + fish */}
-      <group position={[19.9 + Math.sin(t * 0.32) * 0.7, -1.38 + Math.sin(t * 2.3) * 0.035, 0.35]} rotation={[0, Math.cos(t * 0.32) * 0.7, 0]}>
+      <group position={[18.6 + Math.sin(t * 0.2824 ) * 0.7, -0.8 + Math.sin(t * 2.2591) * 0.035, 1.3]} rotation={[0, Math.cos(t * 0.2824) * 0.7, 0]}>
         <Sph pos={[0, 0, 0]} r={0.3} color="#f4f1e8" scale={[1.25, 0.82, 0.9]} cast />
         <Sph pos={[0.34, 0.28, 0]} r={0.18} color="#f4f1e8" />
         <mesh position={[0.55, 0.26, 0]} rotation={[0, 0, -Math.PI / 2]}>
@@ -927,7 +865,7 @@ const World: React.FC<{t: number; tex: Tex}> = ({t, tex}) => {
         <Sph pos={[-0.36, 0.14, 0]} r={0.16} color="#e6ddc9" scale={[1.1, 0.6, 0.7]} />
       </group>
       {fishOn && (
-        <group position={[17.9 + fishU * 1.1, -1.5 + Math.sin(fishU * Math.PI) * 0.85, 1.15]}
+        <group position={[17.9 + fishU * 1.1, -0.92 + Math.sin(fishU * Math.PI) * 0.85, 1.15]}
           rotation={[0, 0, lerp(0.85, -0.85, fishU)]}>
           <Sph pos={[0, 0, 0]} r={0.21} color="#e8933c" scale={[1.5, 0.72, 0.42]} flat />
           <mesh position={[-0.36, 0, 0]} rotation={[0, 0, Math.PI / 2]}>
@@ -936,51 +874,44 @@ const World: React.FC<{t: number; tex: Tex}> = ({t, tex}) => {
           </mesh>
         </group>
       )}
-      {/* people: kids at the creek, sweeper at the inlet */}
-      <Person pos={[16.05, 0.02, 1.55]} s={0.88} skin="#8a5a3b" shirt="#e9a13b" pants="#2e5a8c" armR={-1.15} armL={0.5} hair="#1c1410" />
-      <group position={[16.55, 1.28, 1.15]} rotation={[0, 0, -0.72]}>
-        <Cyl pos={[0.85, 0, 0]} r={[0.018, 0.028, 1.9, 6]} color="#5d4230" rot={[0, 0, Math.PI / 2]} />
-      </group>
-      <Tube points={[[17.75, 2.32, 1.15], [17.95, 1.1, 1.15], [17.95, -1.42, 1.15]]} radius={0.008} color="#e8f2f4" seg={16} />
-      <Sph pos={[17.95, -1.4, 1.15]} r={0.055} color="#c23b2e" emissive="#c23b2e" ei={0.5} />
-      <Person pos={[15.35, 0.02, 0.75]} s={0.78} skin="#e8b48c" shirt="#3a8a7a" pants="#7a4a6e" armR={-2.5 + Math.sin(t * 2.6) * 0.3} armL={0.4} hair="#4a2e18" />
-      <group position={[1.05, 0.08, 1.62]} scale={[Math.max(0.001, sweep), Math.max(0.001, sweep), Math.max(0.001, sweep)]}>
-        <Person pos={[0, 0, 0]} s={0.98} skin="#6e4526" shirt="#2e5a52" pants="#4a4f5a"
-          armL={0.85 + broomSwing} armR={0.55 + broomSwing} lean={0.16} hair="#14100c" />
-        <group position={[-0.42, 0.95, 0.22]} rotation={[0.35, 0, 0.62 + broomSwing]}>
-          <Cyl pos={[0, -0.55, 0]} r={[0.03, 0.03, 1.35, 7]} color="#a87a4a" />
-          <Box pos={[0, -1.28, 0]} size={[0.52, 0.3, 0.1]} color="#d9b46a" />
-        </group>
-      </group>
-      {/* dog watching the sweeper */}
-      <group position={[2.05, 0.1, 1.15]} scale={[Math.max(0.001, sweep), Math.max(0.001, sweep), Math.max(0.001, sweep)]}>
-        <Sph pos={[0, 0.34, 0]} r={0.3} color="#c9a06a" scale={[1.35, 0.85, 0.8]} cast />
-        <Sph pos={[-0.42, 0.52, 0]} r={0.21} color="#c9a06a" />
-        <Sph pos={[-0.5, 0.66, 0.13]} r={0.1} color="#8a6a42" scale={[0.7, 1.15, 0.45]} />
-        <Sph pos={[-0.5, 0.66, -0.13]} r={0.1} color="#8a6a42" scale={[0.7, 1.15, 0.45]} />
-        <Cyl pos={[0.44, 0.52, 0]} r={[0.04, 0.055, 0.42, 7]} color="#c9a06a" rot={[0, 0, -0.8 + Math.sin(t * 7) * 0.35]} />
+      {/* no humans (v1 stiff); dog by the drain, tail wag = readable action */}
+      <group position={[2.2, 0.08, 1.22]} rotation={[0, 0.45, 0]}>
+        <Sph pos={[0, 0.34, 0]} r={0.3} color="#d9b47e" scale={[1.35, 0.85, 0.8]} cast />
+        <Sph pos={[-0.42, 0.52, 0]} r={0.21} color="#d9b47e" />
+        <Sph pos={[-0.5, 0.66, 0.13]} r={0.1} color="#a87f4e" scale={[0.7, 1.15, 0.45]} />
+        <Sph pos={[-0.5, 0.66, -0.13]} r={0.1} color="#a87f4e" scale={[0.7, 1.15, 0.45]} />
+        <Cyl pos={[0.44, 0.52, 0]} r={[0.04, 0.055, 0.42, 7]} color="#d9b47e" rot={[0, 0, -0.8 + Math.sin(t * 7.0598) * 0.35]} />
         {[[-0.26, 0.14], [0.26, 0.14], [-0.26, -0.14], [0.26, -0.14]].map(([lx, lz], i) => (
-          <Cyl key={i} pos={[lx, 0.13, lz]} r={[0.055, 0.05, 0.3, 7]} color="#b8905a" />
+          <Cyl key={i} pos={[lx, 0.13, lz]} r={[0.055, 0.05, 0.3, 7]} color="#c9a06a" />
         ))}
       </group>
       {/* hero drop + what rides along */}
       <HeroDrop t={t} tex={tex} />
-      <Follower t={t} start={[0.72, 0.24, 1.98]} joinT={21.5} lag={0.028} floatPos={[16.7, -1.4, 1.85]}>
+      <Follower t={t} start={[0.72, 0.24, 1.98]} joinT={15.55} lag={0.028} floatPos={[16.7, -0.82, 1.85]}>
         <Leaf color="#c96a24" />
       </Follower>
-      <Follower t={t} start={[0.3, 0.2, 1.9]} joinT={23} lag={0.045} floatPos={[17.4, -1.4, 1.2]} spin={-0.8}>
+      <Follower t={t} start={[0.3, 0.2, 1.9]} joinT={16.35} lag={0.045} floatPos={[17.4, -0.82, 1.2]} spin={-0.8}>
         <Leaf color="#7a9a3a" />
       </Follower>
-      <Follower t={t} start={[-0.55, 0.16, 0.3]} joinT={24.5} lag={0.062} floatPos={[17.15, -1.42, 1.55]} spin={0.5}>
+      <Follower t={t} start={[-0.55, 0.16, 0.3]} joinT={17.15} lag={0.062} floatPos={[17.15, -0.84, 1.55]} spin={0.5}>
         <Sph pos={[0, 0, 0]} r={0.19} color="#14161c" scale={[1.25, 0.55, 1]} rough={0.12} emissive="#2a2a4a" ei={0.5} />
       </Follower>
-      <Follower t={t} start={[0.98, 0.14, 0.42]} joinT={26} lag={0.08} floatPos={[18.1, -1.44, 1.7]} spin={1.4}>
+      <Follower t={t} start={[0.98, 0.14, 0.42]} joinT={18.33} lag={0.08} floatPos={[18.1, -0.86, 1.7]} spin={1.4}>
         <group>
           {[[0, 0, 0], [0.14, 0.05, 0.06], [-0.12, 0.04, -0.05], [0.05, -0.06, 0.1]].map((p, i) => (
             <Sph key={i} pos={p as P3} r={0.065} color="#f4f1e8" rough={0.6} />
           ))}
         </group>
       </Follower>
+      {[0, 1, 2, 3, 4, 5].map((i) => {
+        const u = fract(t * (2 / DURATION_S) + i / 6);
+        const p = stormCurve.getPointAt(0.06 + u * 0.88);
+        return (
+          <mesh key={`chev${i}`} position={[p.x, p.y, p.z + 0.58]} rotation={[0, 0, -Math.PI / 2]}>
+            <coneGeometry args={[0.17, 0.42, 4]} />
+            <meshBasicMaterial color="#eafaff" transparent opacity={0.85} depthWrite={false} />
+          </mesh>);
+      })}
       <Rain t={t} tex={tex.streak} />
     </group>
   );
@@ -988,25 +919,24 @@ const World: React.FC<{t: number; tex: Tex}> = ({t, tex}) => {
 
 // ---------- camera + lighting phases (look bible: A indah -> B mencekam -> C fajar -> A) ----------
 const CAM_KEYS: {t: number; pos: P3; tgt: P3; fov: number}[] = [
-  {t: 0, pos: [-2.7, 3.4, 23.5], tgt: [0.4, -1.35, 0], fov: 46},
-  {t: 5.7, pos: [-2.4, 3.1, 21.8], tgt: [0.3, -1.2, 0], fov: 46},
-  {t: 8.6, pos: [-4.9, 3.7, 13.2], tgt: [-2.0, 2.75, -0.5], fov: 44},
-  {t: 12.2, pos: [-3.6, 2.1, 16.2], tgt: [-1.2, 0.7, 0.3], fov: 45},
-  {t: 16.5, pos: [-0.2, 0.7, 19.6], tgt: [2.1, -1.55, 0.6], fov: 46},
-  {t: 21.5, pos: [0.3, -0.5, 14.6], tgt: [1.5, -2.75, 1.0], fov: 45},
-  {t: 26.5, pos: [1.9, -1.25, 13.6], tgt: [3.9, -3.1, 1.0], fov: 45},
-  {t: 32.5, pos: [5.9, -1.45, 13.6], tgt: [7.9, -3.15, 1.0], fov: 45},
-  {t: 38, pos: [9.8, 0.2, 14.8], tgt: [12.6, -1.9, 0.8], fov: 45},
-  {t: 42.5, pos: [13.2, 3.5, 13.8], tgt: [16.7, -0.55, 0.8], fov: 46},
-  {t: 47.6, pos: [13.5, 3.7, 14.6], tgt: [16.8, -0.45, 0.7], fov: 46},
-  {t: 51.5, pos: [5.5, 3.2, 22.5], tgt: [3.4, -1.1, 0], fov: 46},
-  {t: 55, pos: [-2.7, 3.4, 23.5], tgt: [0.4, -1.35, 0], fov: 46},
-  {t: DURATION_S, pos: [-2.7, 3.4, 23.5], tgt: [0.4, -1.35, 0], fov: 46},
+  {t: 0, pos: [-2.2, 2.6, 16.5], tgt: [0.2, 1.15, 0], fov: 44},
+  {t: 0.7, pos: [-2.35, 2.65, 14.9], tgt: [-0.1, 1.25, 0], fov: 44},
+  {t: 3.81, pos: [-2.6, 2.7, 14.5], tgt: [-0.6, 1.3, 0], fov: 44},
+  {t: 6.55, pos: [-3.6, 3.0, 10.8], tgt: [-1.7, 2.0, -0.3], fov: 43},
+  {t: 10.06, pos: [-1.4, 1.7, 11.5], tgt: [-0.7, 0.8, 0.4], fov: 44},
+  {t: 15.65, pos: [0.4, 0.1, 12.8], tgt: [2.0, -0.85, 0.8], fov: 44},
+  {t: 20.33, pos: [4.8, -0.3, 12.2], tgt: [6.6, -1.0, 0.8], fov: 44},
+  {t: 25.84, pos: [7.6, 1.6, 14.8], tgt: [9.2, -0.1, 0.5], fov: 44},
+  {t: 31.35, pos: [13.2, 2.8, 15.0], tgt: [16.8, -0.6, 0.7], fov: 44},
+  {t: 34.24, pos: [13.5, 3.0, 15.3], tgt: [16.8, -0.55, 0.7], fov: 44},
+  {t: 39.44, pos: [6.5, 2.8, 17.5], tgt: [6.0, 0.8, 0], fov: 45},
+  {t: 40.44, pos: [1.5, 2.7, 16.8], tgt: [1.2, 1.05, 0], fov: 44},
+  {t: 44.5, pos: [-2.2, 2.6, 16.5], tgt: [0.2, 1.15, 0], fov: 44},
 ];
 const camPosCurve = new THREE.CatmullRomCurve3(CAM_KEYS.map((k) => V(...k.pos)), false, 'catmullrom', 0.32);
 const camTgtCurve = new THREE.CatmullRomCurve3(CAM_KEYS.map((k) => V(...k.tgt)), false, 'catmullrom', 0.32);
 const sampleCam = (t: number) => {
-  if (t >= 55 || t <= 0.001) return {pos: V(...CAM_KEYS[0].pos), tgt: V(...CAM_KEYS[0].tgt), fov: CAM_KEYS[0].fov};
+  if (t <= 0.001) return {pos: V(...CAM_KEYS[0].pos), tgt: V(...CAM_KEYS[0].tgt), fov: CAM_KEYS[0].fov};
   let i = 0;
   while (i < CAM_KEYS.length - 2 && t > CAM_KEYS[i + 1].t) i++;
   const a = CAM_KEYS[i], b = CAM_KEYS[i + 1];
@@ -1016,12 +946,12 @@ const sampleCam = (t: number) => {
 };
 type Phase = {t: number; key: string; keyI: number; keyPos: P3; hemiI: number; fog: string; expo: number};
 const PHASES: Phase[] = [
-  {t: 0, key: '#ffd9a0', keyI: 3.0, keyPos: [-14, 16, 12], hemiI: 0.78, fog: '#dcc7a2', expo: 1.08},
-  {t: 12, key: '#ffe0b8', keyI: 2.9, keyPos: [-13, 15, 12], hemiI: 0.72, fog: '#cfc4a8', expo: 1.05},
-  {t: 27, key: '#ffe6c4', keyI: 2.25, keyPos: [-10, 13, 13], hemiI: 0.54, fog: '#aebfae', expo: 0.98},
-  {t: 40, key: '#ffc98a', keyI: 3.45, keyPos: [-19, 7.5, 10], hemiI: 0.82, fog: '#f2cf9e', expo: 1.17},
-  {t: 52, key: '#ffd9a0', keyI: 3.0, keyPos: [-14, 16, 12], hemiI: 0.78, fog: '#dcc7a2', expo: 1.08},
-  {t: DURATION_S, key: '#ffd9a0', keyI: 3.0, keyPos: [-14, 16, 12], hemiI: 0.78, fog: '#dcc7a2', expo: 1.08},
+  {t: 0, key: '#ffe2b8', keyI: 2.7, keyPos: [-14, 16, 12], hemiI: 0.95, fog: '#f2ddc0', expo: 1.1},
+  {t: 10.06, key: '#ffe6c4', keyI: 2.6, keyPos: [-13, 15, 12], hemiI: 0.9, fog: '#ecdcc4', expo: 1.08},
+  {t: 23.11, key: '#ffe9cc', keyI: 2.35, keyPos: [-10, 13, 13], hemiI: 0.78, fog: '#dfe4cc', expo: 1.03},
+  {t: 31.35, key: '#ffd9a0', keyI: 3.0, keyPos: [-19, 8, 10], hemiI: 0.98, fog: '#f6d9ae', expo: 1.14},
+  {t: 39.44, key: '#ffe2b8', keyI: 2.7, keyPos: [-14, 16, 12], hemiI: 0.95, fog: '#f2ddc0', expo: 1.1},
+  {t: 44.5, key: '#ffe2b8', keyI: 2.7, keyPos: [-14, 16, 12], hemiI: 0.95, fog: '#f2ddc0', expo: 1.1},
 ];
 const phaseAt = (t: number) => {
   let i = 0;
@@ -1069,29 +999,50 @@ const Scene: React.FC<{t: number}> = ({t}) => {
   );
 };
 
-// ---------- captions (from audio-foundation/docs/narration-timing.json) ----------
-const BEATS: {start: number; end: number; text: string}[] = [
-  {start: 0.25, end: 5.742, text: "There's a river running under your street right now, and it's not the sewer."},
-  {start: 6.092, end: 11.956, text: 'Follow one raindrop. Where it ends up will change what you pour down that drain.'},
-  {start: 12.306, end: 25.711, text: 'Your house has two exits. Toilet and sink water goes to a treatment plant. But rain on your driveway? Different pipe. No filter. No treatment.'},
-  {start: 26.061, end: 39.541, text: 'Everything the rain touches on the way — leaves, oil, fertilizer — rides along. In most American towns, this pipe goes straight to the nearest creek.'},
-  {start: 39.891, end: 47.532, text: "So the drain at your curb isn't a trash can with a lid. It's the front door of the creek your kids play in."},
-  {start: 47.982, end: 59.966, text: "Only rain down the drain, because that drain is already a river. Does your street flood when it rains? Tell me your city, and I'll map what's under it next."},
-];
+// ---------- captions + living infographic overlay (DOM, safe margins) ----------
+// Beats from audio/timing.json (Kokoro am_michael). Labels live here, never as
+// 3D sprites: left/top safe zone, subtitle capsule pinned low, no overlap.
+const BEATS: {start: number; end: number; text: string}[] = [{"start": 0.27, "end": 3.632, "text": "There's a river under your street, and it's not the sewer."}, {"start": 3.805, "end": 5.381, "text": "Follow one raindrop."}, {"start": 5.553, "end": 7.262, "text": "Your house has two exits."}, {"start": 7.435, "end": 9.885, "text": "Toilet and sink water goes to treatment."}, {"start": 10.058, "end": 14.673, "text": "But rain on your driveway? Different pipe. No filter. No treatment."}, {"start": 14.846, "end": 17.554, "text": "Leaves, oil, and fertilizer ride along."}, {"start": 17.727, "end": 22.938, "text": "In most towns with separate pipes, it runs straight to a creek, river, or lake."}, {"start": 23.111, "end": 28.57, "text": "Some older cities combine both pipes. About forty million people live there."}, {"start": 28.743, "end": 31.179, "text": "So your curb drain isn't a trash can."}, {"start": 31.351, "end": 34.443, "text": "It's the front door \u2014 of the water your kids play in."}, {"start": 34.94, "end": 39.267, "text": "Only rain down the drain, because that drain is already a river."}, {"start": 39.439, "end": 42.671, "text": "Does your street flood when it rains? Tell me your city."}];
 type Chunk = {start: number; end: number; text: string};
 const CHUNKS: Chunk[] = (() => {
+  // clause-first balanced chunking: never end a chunk on your/the/a/of
   const out: Chunk[] = [];
   for (const beat of BEATS) {
-    const words = beat.text.split(' ');
-    const groups: string[][] = [];
-    let cur: string[] = [];
-    for (const w of words) {
-      cur.push(w);
-      if (cur.length >= 4 || (cur.length >= 2 && /[.,?!]$/.test(w))) { groups.push(cur); cur = []; }
+    const raw = beat.text.match(/[^,.;?!—]+[,.;?!—]?/g)!.map((c) => c.trim()).filter(Boolean);
+    const clauses: string[] = [];
+    for (const c of raw) {  // merge 1-2 word list fragments into next clause
+      if (clauses.length && clauses[clauses.length - 1].split(' ').length < 3) {
+        clauses[clauses.length - 1] += ' ' + c;
+      } else clauses.push(c);
     }
-    if (cur.length) {
-      if (cur.length === 1 && groups.length) groups[groups.length - 1].push(cur[0]);
-      else groups.push(cur);
+    const groups: string[][] = [];
+    for (const clause of clauses) {
+      const words = clause.split(' ');
+      const n = Math.max(1, Math.ceil(words.length / 3));
+      let at = 0;
+      for (let k = 0; k < n; k++) {
+        const size = Math.floor(words.length / n) + (k < words.length % n ? 1 : 0);
+        groups.push(words.slice(at, at + size)); at += size;
+      }
+    }
+    // fixups: no chunk ends on a function word; merge tiny/fast chunks
+    const FUNC = new Set(['a','an','the','at','on','in','of','to','your','that','with','and','or','is','are','its','it','this','down','up','for','from','by','as']);
+    for (let i = 0; i < groups.length; i++) {
+      groups[i] = groups[i].filter((w) => w !== '—');
+      if (groups[i].length === 0) { groups.splice(i, 1); i--; }
+    }
+    for (let i = 0; i < groups.length - 1; i++) {
+      const last = groups[i][groups[i].length - 1].toLowerCase().replace(/[^a-z']/g, '');
+      if (FUNC.has(last) && groups[i].length > 2 && groups[i + 1].length < 5) {
+        groups[i + 1].unshift(groups[i].pop()!);
+      }
+    }
+    for (let i = groups.length - 1; i > 0; i--) {
+      const last = groups[i][groups[i].length - 1].toLowerCase().replace(/[^a-z']/g, '');
+      if ((groups[i].length <= 2 && groups[i - 1].length + groups[i].length <= 4)
+          || (FUNC.has(last) && groups[i - 1].length + groups[i].length <= 5)) {
+        groups[i - 1] = groups[i - 1].concat(groups[i]); groups.splice(i, 1);
+      }
     }
     const weights = groups.map((g) => g.join(' ').length + 3);
     const total = weights.reduce((a, b) => a + b, 0);
@@ -1104,85 +1055,215 @@ const CHUNKS: Chunk[] = (() => {
   }
   return out;
 })();
-const ACCENT = new Set(['river', 'drain', 'creek', 'sewer', 'treatment', 'raindrop', 'rain', 'pipe']);
+const ACCENT = '#2fd2f7'; // the ONE accent colour of v2
+const KEYWORDS = new Set(['river', 'drain', 'creek', 'sewer', 'treatment', 'raindrop',
+  'rain', 'pipe', 'pipes', 'filter', 'forty', 'million', 'separate', 'combine']);
+const FONT = '"Noto Sans", Arial, sans-serif';
 const Caption: React.FC<{t: number}> = ({t}) => {
+  if (t < 2.5) return null; // hook text alone first: never doubled
   const chunk = CHUNKS.find((c) => t >= c.start && t < c.end + 0.12);
   if (!chunk) return null;
   const pop = ss(chunk.start, chunk.start + 0.16, t);
+  const words = chunk.text.split(' ');
   return (
-    <div style={{
-      position: 'absolute', top: 1312, left: 0, right: 0, display: 'flex', justifyContent: 'center',
-      pointerEvents: 'none',
-    }}>
+    <div style={{position: 'absolute', top: 1146, left: 0, right: 0, display: 'flex',
+      justifyContent: 'center', pointerEvents: 'none'}}>
       <div style={{
-        maxWidth: 884, padding: '20px 36px 24px', borderRadius: 28,
-        background: 'rgba(7,20,24,0.76)', border: '2px solid rgba(255,246,232,0.28)',
-        boxShadow: '0 10px 34px rgba(0,0,0,0.45)', textAlign: 'center',
-        fontFamily: '"Noto Sans", Arial, sans-serif', fontWeight: 800, fontSize: 73, lineHeight: 1.14,
-        color: '#fff6e8', letterSpacing: 0.2,
-        opacity: pop, transform: `translateY(${(1 - pop) * 16}px) scale(${0.965 + pop * 0.035})`,
+        maxWidth: 720, padding: '14px 36px 17px', borderRadius: 999,
+        background: 'rgba(9,34,46,0.82)', border: `2px solid ${ACCENT}55`,
+        boxShadow: '0 10px 34px rgba(10,40,55,0.35)', textAlign: 'center',
+        fontFamily: FONT, fontWeight: 800, fontSize: 56, lineHeight: 1.16,
+        color: '#fffaf0', letterSpacing: 0.2,
+        opacity: pop, transform: `translateY(${(1 - pop) * 14}px) scale(${0.97 + pop * 0.03})`,
       }}>
-        {chunk.text.split(' ').map((w, i) => {
+        {words.map((w, i) => {
           const clean = w.toLowerCase().replace(/[^a-z]/g, '');
-          return <span key={i} style={{color: ACCENT.has(clean) ? '#f2b25c' : '#fff6e8'}}>{w}{i < chunk.text.split(' ').length - 1 ? ' ' : ''}</span>;
+          return <span key={i} style={{color: KEYWORDS.has(clean) ? ACCENT : '#fffaf0'}}>
+            {w}{i < words.length - 1 ? ' ' : ''}</span>;
         })}
       </div>
     </div>
   );
 };
 const BigText: React.FC<{t: number; a: number; b: number; c: number; d: number;
-  lines: [string, string]; accent: string}> = ({t, a, b, c, d, lines, accent}) => {
+  lines: [string, string]; accent: string; compact?: boolean}> =
+  ({t, a, b, c, d, lines, accent, compact = false}) => {
   const o = fadeIO(t, a, b, c, d);
   if (o <= 0.01) return null;
   return (
-    <div style={{
-      position: 'absolute', top: 104, left: 0, right: 0, display: 'flex', justifyContent: 'center', pointerEvents: 'none',
-    }}>
+    <div style={{position: 'absolute', top: compact ? 360 : 342, left: 0, right: 0, display: 'flex',
+      justifyContent: 'center', pointerEvents: 'none'}}>
       <div style={{
-        padding: '26px 44px 30px', borderRadius: 30, textAlign: 'center',
-        background: 'rgba(8,32,44,0.58)', border: '2px solid rgba(255,246,232,0.3)',
-        boxShadow: '0 12px 38px rgba(0,0,0,0.4)',
-        fontFamily: '"Noto Sans", Arial, sans-serif', fontWeight: 900, fontSize: 97, lineHeight: 1.08,
-        color: '#fff6e8', letterSpacing: 0.5, opacity: o,
-        transform: `translateY(${(1 - o) * -18}px)`,
-        textShadow: '0 4px 22px rgba(0,0,0,0.55)',
+        padding: compact ? '16px 36px 19px' : '24px 46px 28px', borderRadius: 32, textAlign: 'center',
+        background: 'rgba(9,34,46,0.62)', border: '2px solid rgba(255,250,240,0.35)',
+        boxShadow: '0 12px 38px rgba(10,40,55,0.35)',
+        fontFamily: FONT, fontWeight: 900, fontSize: compact ? 56 : 104, lineHeight: 1.07,
+        color: '#fffaf0', letterSpacing: 0.5, opacity: o,
+        transform: `translateY(${(1 - o) * -16}px)`,
+        textShadow: '0 4px 22px rgba(10,40,55,0.5)',
       }}>
-        {lines[0].split(' ').map((w, i) => (
-          <span key={i} style={{color: w.toUpperCase() === accent ? '#5ec8f2' : '#fff6e8'}}>{w} </span>
+        {(compact ? lines.join(' ') : lines[0]).split(' ').map((w, i) => (
+          <span key={i} style={{color: w.toUpperCase() === accent ? ACCENT : '#fffaf0'}}>{w} </span>
         ))}
-        <br />{lines[1]}
+        {!compact && <><br />{lines[1]}</>}
       </div>
     </div>
   );
 };
-
-export const InvisibleRiver: React.FC = () => {
-  const frame = useCurrentFrame();
-  const {width, height} = useVideoConfig();
-  const t = frame / FPS;
+// info chip: safe-margin left column, counting numbers, drawn accent bar
+const Chip: React.FC<{t: number; a: number; b: number; c: number; d: number; top: number;
+  children: React.ReactNode}> = ({t, a, b, c, d, top, children}) => {
+  const o = fadeIO(t, a, b, c, d);
+  if (o <= 0.01) return null;
   return (
-    <AbsoluteFill style={{backgroundColor: '#87b5d6'}}>
-      <Audio src={staticFile('invisible-river-master.m4a')} />
+    <div style={{position: 'absolute', left: 80, top, opacity: o,
+      transform: `translateX(${(1 - o) * -26}px)`, pointerEvents: 'none',
+      padding: '16px 26px 18px 22px', borderRadius: 22, maxWidth: 620,
+      background: 'rgba(255,250,240,0.92)', borderLeft: `10px solid ${ACCENT}`,
+      boxShadow: '0 10px 30px rgba(10,40,55,0.28)',
+      fontFamily: FONT, color: '#17384a'}}>
+      {children}
+    </div>
+  );
+};
+const BigNum: React.FC<{children: React.ReactNode}> = ({children}) => (
+  <span style={{fontSize: 76, fontWeight: 900, color: '#0e8fc4', lineHeight: 1}}>{children}</span>
+);
+const ChipLabel: React.FC<{children: React.ReactNode}> = ({children}) => (
+  <span style={{fontSize: 37, fontWeight: 800, letterSpacing: 1.2}}>{children}</span>
+);
+const countTo = (t: number, a: number, b: number, target: number) =>
+  Math.round(target * ss(a, b, t));
+// depth ruler: dot travels surface -> storm pipe -> sewer -> creek -> surface
+const DEPTH_KEYS: [number, number][] = [[0, 0], [10.06, 0], [14.85, -4], [17.55, -6], [25.84, -10], [31.35, -3], [34.94, 0], [44.5, 0]];
+const depthAt = (t: number) => {
+  for (let i = 0; i < DEPTH_KEYS.length - 1; i++) {
+    const [t0, d0] = DEPTH_KEYS[i], [t1, d1] = DEPTH_KEYS[i + 1];
+    if (t <= t1) return lerp(d0, d1, ss(t0, t1, t));
+  }
+  return 0;
+};
+const DepthRuler: React.FC<{t: number}> = ({t}) => {
+  const o = fadeIO(t, 10.06, 10.06 + 0.6, 31.35, 31.35 + 0.8);
+  if (o <= 0.01) return null;
+  const depth = depthAt(t); // 0..-10 ft
+  const H = 410;
+  return (
+    <div style={{position: 'absolute', right: 190, top: 620, width: 96, height: H + 70,
+      opacity: o, pointerEvents: 'none', fontFamily: FONT}}>
+      <div style={{fontSize: 27, fontWeight: 900, letterSpacing: 2.5, color: '#17384a',
+        textAlign: 'center', textShadow: '0 1px 8px rgba(255,250,240,0.9)'}}>DEPTH</div>
+      <div style={{position: 'absolute', left: 46, top: 44, width: 5, height: H,
+        background: 'rgba(23,56,74,0.45)', borderRadius: 3}} />
+      {[0, -3, -6, -10].map((d) => (
+        <div key={d} style={{position: 'absolute', left: 0, top: 44 + (-d / 10) * H - 15,
+          width: 40, textAlign: 'right', fontSize: 27, fontWeight: 800, color: '#17384a',
+          textShadow: '0 1px 8px rgba(255,250,240,0.9)'}}>{d === 0 ? '0' : d}ft</div>
+      ))}
+      <div style={{position: 'absolute', left: 34, top: 44 + (-depth / 10) * H - 15,
+        width: 30, height: 30, borderRadius: 999, background: ACCENT,
+        border: '4px solid #fffaf0', boxShadow: '0 4px 14px rgba(10,40,55,0.4)'}} />
+    </div>
+  );
+};
+// route line drawn as the drop travels: HOUSE -> DRAIN -> PIPE -> CREEK
+const RouteLine: React.FC<{t: number}> = ({t}) => {
+  const o = fadeIO(t, 3.81, 3.81 + 0.6, 32.55, 32.55 + 0.8);
+  if (o <= 0.01) return null;
+  const p = ss(3.81, 32.55 - 1.2, t);
+  const stops = ['HOUSE', 'DRAIN', 'PIPE', 'CREEK'];
+  return (
+    <div style={{position: 'absolute', left: 150, right: 250, top: 1046, opacity: o,
+      pointerEvents: 'none', fontFamily: FONT}}>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 13, height: 7,
+        background: 'rgba(255,250,240,0.55)', borderRadius: 4}} />
+      <div style={{position: 'absolute', left: 0, top: 13, height: 7, width: `${p * 100}%`,
+        background: ACCENT, borderRadius: 4, boxShadow: '0 2px 12px rgba(18,168,221,0.6)'}} />
+      {stops.map((s, i) => {
+        const at = i / (stops.length - 1);
+        const on = p >= at - 0.02;
+        return (
+          <div key={s} style={{position: 'absolute', left: `${at * 100}%`, top: 0,
+            transform: 'translateX(-50%)', textAlign: 'center'}}>
+            <div style={{width: 32, height: 32, margin: '0 auto', borderRadius: 999,
+              background: on ? ACCENT : 'rgba(255,250,240,0.85)',
+              border: '4px solid #17384a', boxSizing: 'border-box'}} />
+            <div style={{marginTop: 8, fontSize: 29, fontWeight: 900, letterSpacing: 1.6,
+              color: '#17384a', textShadow: '0 1px 8px rgba(255,250,240,0.95)'}}>{s}</div>
+          </div>);
+      })}
+    </div>
+  );
+};
+const Overlay: React.FC<{t: number}> = ({t}) => (
+  <>
+    <div style={{
+      position: 'absolute', top: 300, left: 80, padding: '10px 20px', borderRadius: 999,
+      background: 'rgba(9,34,46,0.55)', color: '#fffaf0',
+      fontFamily: FONT, fontWeight: 800, fontSize: 31, letterSpacing: 4,
+    }}>UNDER AMERICA</div>
+    <BigText t={t} a={-0.5} b={0} c={2.0} d={2.5}
+      lines={['A RIVER', 'UNDERFOOT']} accent="RIVER" compact />
+    <BigText t={t} a={34.94} b={34.94 + 0.45} c={40.64} d={40.64 + 0.8}
+      lines={['ONLY RAIN', 'down the drain']} accent="RAIN" />
+    <Chip t={t} top={580} a={5.55} b={5.55 + 0.4} c={9.88} d={9.88 + 0.5}>
+      <BigNum>{countTo(t, 5.55, 5.55 + 0.9, 2)}</BigNum>{' '}
+      <ChipLabel>EXITS<br />ONE HOUSE</ChipLabel>
+    </Chip>
+    <Chip t={t} top={580} a={12.6} b={12.6 + 0.4} c={14.95} d={14.95 + 0.5}>
+      <BigNum>{0}</BigNum>{' '}
+      <ChipLabel>FILTERS · {0} TREATMENT<br />ON THE RAIN PIPE</ChipLabel>
+    </Chip>
+    <Chip t={t} top={580} a={15.65} b={15.65 + 0.5} c={17.03} d={17.03 + 0.6}>
+      <ChipLabel><span style={{color: '#0e8fc4'}}>━ STORM → CREEK</span><br />
+      <span style={{color: '#9a5f36'}}>━ SEWER → TREATMENT</span></ChipLabel>
+    </Chip>
+    <Chip t={t} top={580} a={17.73} b={17.73 + 0.5} c={22.51} d={22.51 + 0.6}>
+      <ChipLabel>SEPARATE PIPES<br />STORMWATER → WATERWAY</ChipLabel>
+      <div style={{fontSize: 28, fontWeight: 700, color: '#5a7a8a', marginTop: 6}}>Source: U.S. EPA</div>
+    </Chip>
+    <Chip t={t} top={580} a={23.51} b={23.51 + 0.5} c={31.18} d={31.18 + 0.6}>
+      <BigNum>{countTo(t, 23.51, 23.51 + 1.6, 40)}M</BigNum>{' '}
+      <ChipLabel>PEOPLE · {countTo(t, 23.51, 23.51 + 1.6, 772)}<br />
+      COMBINED-SEWER TOWNS</ChipLabel>
+      <div style={{fontSize: 28, fontWeight: 700, color: '#5a7a8a', marginTop: 6}}>Source: U.S. EPA</div>
+    </Chip>
+    <DepthRuler t={t} />
+    <RouteLine t={t} />
+    <Caption t={t} />
+  </>
+);
+const Layer: React.FC<{t: number; opacity?: number}> = ({t, opacity = 1}) => {
+  const {width, height} = useVideoConfig();
+  return (
+    <AbsoluteFill style={{opacity}}>
       <ThreeCanvas width={width} height={height}
         gl={{antialias: false, powerPreference: 'high-performance'}}
-        camera={{fov: 46, near: 0.1, far: 140, position: [-2.7, 3.4, 23.5]}}
+        camera={{fov: 44, near: 0.1, far: 140, position: [-2.2, 2.6, 16.5]}}
         onCreated={({gl, scene}) => {
-          gl.toneMapping = THREE.ACESFilmicToneMapping;
-          gl.toneMappingExposure = 1.08;
+          gl.toneMapping = THREE.NeutralToneMapping; // research §7.4: pastel/aksen hue terjaga
+          gl.toneMappingExposure = 1.1;
           gl.shadowMap.enabled = false; // perf: fake contact shadows instead of shadow map
-          scene.background = new THREE.Color('#dcc7a2');
-          scene.fog = new THREE.Fog('#dcc7a2', 34, 95);
+          scene.background = new THREE.Color('#f2ddc0');
+          scene.fog = new THREE.Fog('#f2ddc0', 36, 95);
         }}>
         <Scene t={t} />
       </ThreeCanvas>
-      <div style={{
-        position: 'absolute', top: 42, left: 44, padding: '10px 20px', borderRadius: 999,
-        background: 'rgba(8,32,44,0.5)', color: '#fff6e8',
-        fontFamily: '"Noto Sans", Arial, sans-serif', fontWeight: 800, fontSize: 31, letterSpacing: 4,
-      }}>UNDER AMERICA</div>
-      <BigText t={t} a={-0.5} b={0} c={4.4} d={5.3} lines={["There's a RIVER", 'under your street.']} accent="RIVER" />
-      <BigText t={t} a={52.6} b={53.6} c={59.9} d={60.8} lines={['ONLY RAIN', 'down the drain.']} accent="RAIN" />
-      <Caption t={t} />
+      <Overlay t={t} />
+    </AbsoluteFill>
+  );
+};
+export const InvisibleRiver: React.FC = () => {
+  const frame = useCurrentFrame();
+  const t = frame / FPS;
+  // periodic loop: final 0.9s crossfades to the scene at t-DURATION (which is
+  // frame 0, still moving) — motion never freezes, first/last frames match.
+  const loopO = ss(DURATION_S - 0.9, DURATION_S - 0.04, t);
+  return (
+    <AbsoluteFill style={{backgroundColor: '#cfe9f4'}}>
+      <Audio src={staticFile('invisible-river-v2-master.m4a')} />
+      <Layer t={t} />
+      {loopO > 0.001 && <Layer t={t - DURATION_S} opacity={loopO} />}
     </AbsoluteFill>
   );
 };

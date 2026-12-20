@@ -1,0 +1,8 @@
+[
+ {"label":"UNDER AMERICA","kind":"label","x":80,"y":300,"w":370,"h":52,"fg":"#fffaf0","bg":"#09222e"},
+ {"label":"A RIVER UNDERFOOT","kind":"hook","x":194,"y":360,"w":692,"h":88,"fg":"#fffaf0","bg":"#09222e"},
+ {"label":"info chip","kind":"number","x":80,"y":580,"w":620,"h":160,"fg":"#17384a","bg":"#fffaf0"},
+ {"label":"depth ruler","kind":"label","x":760,"y":620,"w":130,"h":480,"fg":"#17384a","bg":"#f2ddc0"},
+ {"label":"route line","kind":"label","x":150,"y":1046,"w":680,"h":84,"fg":"#17384a","bg":"#f2ddc0"},
+ {"label":"subtitle capsule","kind":"subtitle","x":180,"y":1146,"w":720,"h":92,"fg":"#fffaf0","bg":"#09222e"}
+]
