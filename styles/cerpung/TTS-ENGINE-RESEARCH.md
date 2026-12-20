@@ -109,3 +109,24 @@ Kualitas natural tidak bisa dinilai dari angka — dengarkan MP3 sampel.
 - https://quantacloud.net/guides/open-source-tts-models
 
 Ringkasan lisensi bukan nasihat hukum; cek ulang model card sebelum produksi.
+
+## Addendum riset kelompok kedua (2026-12-20)
+
+- MaskGCT weights terkonfirmasi CC-BY-NC-4.0 — gugur komersial.
+- Orpheus/Sesame/TADA mewarisi syarat Llama 3.2 Community (atribusi
+  "Built with Llama") di balik klaim Apache — bukan Apache murni.
+- Qwen3-TTS benar ada (rilis 22 Jan 2026, Apache-2.0, cloning 3 dtk);
+  RTF CPU pihak ketiga 3,07 di 4 vCPU untuk 0,6B int8; instruksi emosi
+  hanya varian 1,7B. Di VM ini batch lambat.
+- VoxCPM2 (2B, Apache-2.0) satu-satunya Apache bersih yang mendukung
+  Bahasa Indonesia, tetapi kelas GPU (~8 GB VRAM).
+- GPT-SoVITS v2ProPlus MIT, cloning 5 dtk/fine-tune 1 menit per karakter,
+  RTF 0,526 di CPU M4 (pihak resmi); dependensi WebUI berat, belum teruji VM.
+- OpenVoice V2 + MeloTTS MIT: preset style cheerful/sad/angry/whispering/
+  shouting/terrified + cloning timbre; dependensi beku lama, kualitas
+  di bawah model 2025.
+- ZONOS3-Mini (800M total/100M aktif MoE, Apache-2.0, rilis Nov 2026)
+  klaim realtime CPU + steering emosi; sangat baru, belum terverifikasi.
+- CosyVoice3 CPU 6-core RTF ~4,3 (pihak ketiga) — terlalu lambat di sini.
+- Dialog satu-pass hanya Dia/Dia2 (GPU) di kelas lisensi bersih;
+  praktik VM: sintesis per baris per karakter, susun di mixing.
