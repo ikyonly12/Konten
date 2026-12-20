@@ -151,3 +151,8 @@ terjustifikasi; tahap rumus di atas diskalakan proporsional. Fakta
 terverifikasi berkualifikasi (≥2 sumber, 1 primer; angka hero + konteks
 skala + tahun sumber) terpisah dari dramatisasi, satu sistem tersembunyi
 per episode, tidak mengulang sistem episode lalu.
+
+## Status: DIPARKIR (verdict user 2026-12-20)
+User menilai v2 jelek, kaku, lambat, dan masih banyak masalah lain.
+Gaya Under America disimpan dulu; jangan produksi episode baru atau revisi
+tanpa perintah user. Temuan 48 item + gate v2 tetap jadi aset perpustakaan.
