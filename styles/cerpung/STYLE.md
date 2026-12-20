@@ -155,3 +155,86 @@ sumbu, eyeline ≤5%, rim hue ≤10°, blink ada, lip-sync CU viseme,
 jeda dialog, ducking, loop echo ≤5% beda, glow hanya termotivasi,
 partikel sesuai kondisi, frame-diff akhir >2. Belum terbukti = belum
 produksi.
+
+## Kamera, staging, motion — aturan keras anti-gepeng
+Riset: `core/dissection/cerpung-camera-motion-research.md` (466 baris).
+Gepeng = selisih yaw Δ normal kartu vs kamera; lebar tampak = cos Δ.
+Karakter yang DIGAMBAR profil/3/4 tidak gepeng selama bidang kartu
+sejajar layar. Bukti klip uji 15 dtk: yaw sisa maks 4,9°, lebar ≥0,996×.
+
+### Yaw budget (Δ maks, gate per frame dari data pose)
+CU ≤10° (riset ≤15) · medium ≤15° (riset ≤20) · wide ≤20° (riset ≤30)
+· hard cap 25° tidak pernah dilewati · pitch kamera 20-35°, billboard
+pitch parsial maks miring 6-12°. Orbit total ≤2× budget shot,
+2-5°/dtk dialog, 6-12°/dtk reveal. Default gerak kamera:
+truck/pedestal/push-in/pull-back (Δ hampir tetap), BUKAN orbit.
+
+### Staging menghadirkan karakter ke kamera
+- Cheat angle wajib: kartu yaw 55-85% ke arah kamera (k=0,55-0,7
+  default, CU emosi 0,75-0,85, wide jalan 0,35-0,5) pada pivot tanah —
+  kaki/contact shadow tetap menapak. Lag 80-150 ms, maks 60-90°/dtk,
+  di-bake deterministik fungsi frame.
+- Arah jalan/perhatian DIGAMBAR sebagai varian 3/4 (wajah bergeser,
+  mata jauh terkompresi, kaki melangkah menyamping); kartu tidak
+  pernah diputar menyamping jadi profil. Varian wajib: 3/4-depan,
+  profil, 3/4-belakang, belakang (+mirror = 8 arah), histeresis swap
+  7-10°, swap disembunyikan putaran kepala/occluder/cut, crossfade
+  maks 3 frame, putaran badan 90° dalam 10-16 frame.
+- Tiga lapis kedalaman wajib: foreground 0,3-0,6× jarak (blur
+  12-30 px, occluder menutup 10-25% kartu menyembunyikan tepi),
+  subjek 1× (wajah blur 0-2 px), background 2-4× (blur 6-18 px).
+  Parallax truck: FG 40-140 px vs BG 10-50 px.
+- OTS = varian belakang-3/4, 15-30% lebar frame, blur 10-28 px.
+  Sumbu 180°/eyeline dijaga; konflik aturan 30° diselesaikan ganti
+  ukuran shot, bukan orbit. Rack focus 12-24 frame, DOF berbasis
+  kedalaman (bukan band tilt-shift layar).
+- Rim 2-8 px per shot size; contact shadow elips 0,9-1,3× tapak,
+  alpha inti 0,35-0,55 — penempel kartu ke dunia.
+
+### Larangan shot
+Kamera orbit melewati budget · karakter berjalan profil murni tanpa
+varian gambar · wide statis karakter kecil nyerong · CU dari samping
+· foreground tajam menutup wajah · swap varian terlihat di tengah
+dialog tanpa occluder/cut · kartu meluncur tanpa pose kaki.
+
+### Motion direction (keyframe jelas, disutradarai)
+Pose karakter hold 2 frame @30fps (15 pose/dtk, on-twos ala
+Guilty Gear/Spider-Verse), kamera+partikel kontinu. Durasi aksi:
+kedip 6-8f, menoleh 8-14f, langkah 12-16f, lompat 22-34f.
+Anticipation 3-8% tinggi, squash scaleY 0,88-0,97 volume terjaga
+(scaleX=1/√scaleY), overshoot 4-10% teredam, bounce terukur per
+aksi, easing cubic-bezier baku per emosi/aksi (tabel di riset).
+Secondary motion delay 2-5f (rambut/syal/baju/prop). Idle: napas
+2,4-4 dtk amplitudo 2-6 px, blink terseed. Kamera spline + spring
+lookAt ζ=0,85-1,0. Cut on action pada 60-80% gerak; J/L-cut dialog
+6-14 frame. Checklist sutradara per shot: yaw dalam budget? staging
+cheat? varian benar? key pose terbaca bisu? anticipation+overshoot?
+secondary hidup? kamera termotivasi? transisi cut on action?
+
+## Visual hidup — daftar periksa + gate keterbacaan ponsel
+Mood saja tidak cukup; "something" yang hilang = lapisan atmosfer
+terbaca. Wajib per shot sesuai kondisi: partikel 3 lapis kedalaman
+(depan blur besar, tengah terbaca, belakang kecil; salju total
+~90-140 hidup riset, bukti klip 230 flake terbaca/frame median:
+bg 6,7px, mid 13,9px, bokeh depan 86px; debu cahaya, sparkle),
+light shaft/god ray termotivasi alpha 0,05-0,13, glow praktis
+lampu/jendela/api halo 60-180 px, fog kedalaman (subjek ≤8%,
+BG 25-50%), vignette sudut −12-25% + grade per fase, bokeh
+foreground 30-120 px, refleksi basah/salju berkilau, asap/steam
+tumbuh 2-3× alpha 0,35→0, bintang/bulan, tekstur permukaan,
+set dressing bercerita. Gate: lulus perkecil 360×640 & 270×480 —
+mata/gestur/outline ≥3px sumber terbaca, partikel terbaca bukan
+noise, freeze test, audit Δ. Partikel ada di kode tapi tak terbaca
+di ponsel = cacat.
+
+## Anti-repetisi & monetisasi
+Detail: `UPGRADE-LANJUTAN.md`. Ledger anti-repetisi wajib: tiap
+episode dicatat 6 sumbu (struktur, kondisi cahaya, lokasi/material,
+kombinasi karakter, jenis payoff, grading); 2 episode berurutan
+berbagi >2 sumbu sama = gagal sebelum produksi. Rotasi ≥4 struktur
+cerita. Disclosure AI per episode diputuskan via pohon keputusan
+(visual stilisasi aman; voice realistis wilayah abu-abu Meta —
+bila ragu pasang label). Lisensi musik tercatat per trek di ledger;
+trek tanpa baris lisensi tidak masuk render. Ekonomi Shorts/FB
+realistis dicatat di dokumen; angka pihak ketiga wajib verifikasi
+resmi sebelum keputusan bisnis.

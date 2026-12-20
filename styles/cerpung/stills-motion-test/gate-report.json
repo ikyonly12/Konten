@@ -1,0 +1,100 @@
+{
+ "clip": "CerpungMotionTest",
+ "frames": 450,
+ "fps": 30,
+ "yaw": {
+  "wide/keeper": {
+   "maxResidualYawDeg": 3.51,
+   "maxResidualFrame": 104,
+   "maxCameraAzimuthDeg": 12.55,
+   "maxAzimuthFrame": 104,
+   "frames": 165
+  },
+  "wide/kid": {
+   "maxResidualYawDeg": 4.93,
+   "maxResidualFrame": 0,
+   "maxCameraAzimuthDeg": 17.6,
+   "maxAzimuthFrame": 0,
+   "frames": 165
+  },
+  "medium/keeper": {
+   "maxResidualYawDeg": 3.81,
+   "maxResidualFrame": 209,
+   "maxCameraAzimuthDeg": 13.6,
+   "maxAzimuthFrame": 209,
+   "frames": 195
+  },
+  "medium/kid": {
+   "maxResidualYawDeg": 3.98,
+   "maxResidualFrame": 105,
+   "maxCameraAzimuthDeg": 14.23,
+   "maxAzimuthFrame": 105,
+   "frames": 195
+  },
+  "cu/kid": {
+   "maxResidualYawDeg": 1.18,
+   "maxResidualFrame": 210,
+   "maxCameraAzimuthDeg": 4.2,
+   "maxAzimuthFrame": 210,
+   "frames": 90
+  }
+ },
+ "particles": {
+  "snow-bg": {
+   "particles": 650,
+   "inFrameMedian": 186,
+   "readableMedian": 124,
+   "sizePxMedian": 6.65,
+   "sizePxP90": 9.63,
+   "alphaMedian": 0.48
+  },
+  "snow-mid": {
+   "particles": 600,
+   "inFrameMedian": 99,
+   "readableMedian": 99,
+   "sizePxMedian": 13.94,
+   "sizePxP90": 22.25,
+   "alphaMedian": 0.88
+  },
+  "snow-fg-bokeh": {
+   "particles": 120,
+   "inFrameMedian": 7,
+   "readableMedian": 7,
+   "sizePxMedian": 86.26,
+   "sizePxP90": 158.24,
+   "alphaMedian": 0.19
+  },
+  "light-dust": {
+   "particles": 170,
+   "inFrameMedian": 54,
+   "readableMedian": 26,
+   "sizePxMedian": 6.8,
+   "sizePxP90": 12.19,
+   "alphaMedian": 0.31
+  },
+  "deck-sparkle": {
+   "particles": 240,
+   "inFrameMedian": 151,
+   "readableMedian": 81,
+   "sizePxMedian": 7.88,
+   "sizePxP90": 13.55,
+   "alphaMedian": 0.35
+  }
+ },
+ "snowReadablePerFrame": 230,
+ "motion": {
+  "frames": 450,
+  "meanDiff": 5.95,
+  "medianDiff": 5.26,
+  "nearStaticShare": 0,
+  "lastSecondMeanDiff": 5.05,
+  "cutDiffs": [
+   42.14,
+   56.2,
+   46.85,
+   44.85
+  ]
+ },
+ "failures": [],
+ "pass": true
+}
