@@ -29,7 +29,7 @@ type Palette = {
   fill: number; exposure: number; bloom: number; bloomThresh: number;
   streakWarm: string; streakCool: string; streakOpacity: number;
 };
-const PALETTES: Record<Exclude<Condition, 'interior'>, Palette> = {
+export const PALETTES: Record<Exclude<Condition, 'interior'>, Palette> = {
   night: {
     skyTop: '#090e2a', skyMid: '#18224e', skyHor: '#252e5e', warmGlow: 0.13,
     hill: '#2a3560', hillSnow: '#93aed6', sea: '#12224a', snow: '#b4c9e6', shore: '#9db6da',
@@ -429,7 +429,7 @@ function charTexture(spec: CharSpec): THREE.CanvasTexture {
   return tex;
 }
 
-function radialTexture(inner: string, outer: string): THREE.CanvasTexture {
+export function radialTexture(inner: string, outer: string): THREE.CanvasTexture {
   const canvas = document.createElement('canvas');
   canvas.width = canvas.height = 256;
   const ctx = canvas.getContext('2d')!;
@@ -447,7 +447,7 @@ function radialTexture(inner: string, outer: string): THREE.CanvasTexture {
 }
 
 let softDot: THREE.CanvasTexture | null = null;
-function dotTexture(): THREE.CanvasTexture {
+export function dotTexture(): THREE.CanvasTexture {
   if (!softDot) softDot = radialTexture('rgba(255,255,255,1)', 'rgba(255,255,255,0)');
   return softDot;
 }
@@ -544,7 +544,7 @@ const Card: React.FC<{
 /* ------------------------------------------------------------------ */
 /* World: snowy night pier, lighthouse, moon, lamp, boat               */
 /* ------------------------------------------------------------------ */
-const Halo: React.FC<{position: [number, number, number]; scale: number; color: string; opacity?: number}> = ({
+export const Halo: React.FC<{position: [number, number, number]; scale: number; color: string; opacity?: number}> = ({
   position, scale, color, opacity = 0.55,
 }) => {
   const tex = useMemo(() => radialTexture('rgba(255,255,255,1)', 'rgba(255,255,255,0)'), []);
@@ -556,7 +556,7 @@ const Halo: React.FC<{position: [number, number, number]; scale: number; color: 
   );
 };
 
-const Sky: React.FC<{condition: Exclude<Condition, 'interior'>}> = ({condition}) => {
+export const Sky: React.FC<{condition: Exclude<Condition, 'interior'>}> = ({condition}) => {
   const pal = PALETTES[condition];
   const stars = useMemo(() => {
     const rng = mulberry32(SEED + 5);
@@ -669,7 +669,7 @@ const Sky: React.FC<{condition: Exclude<Condition, 'interior'>}> = ({condition})
   );
 };
 
-const Lighthouse: React.FC<{frame: number; lit: boolean; snow: string}> = ({frame, lit, snow}) => {
+export const Lighthouse: React.FC<{frame: number; lit: boolean; snow: string}> = ({frame, lit, snow}) => {
   const beamAng = Math.sin(frame * 0.011) * 0.16; // slow sweep, pure frame function
   const stripes = ['#e8e2d2', '#b83a44', '#e8e2d2', '#b83a44', '#e8e2d2'];
   return (
@@ -738,7 +738,7 @@ const Lighthouse: React.FC<{frame: number; lit: boolean; snow: string}> = ({fram
   );
 };
 
-const SeaAndShore: React.FC<{frame: number; condition: Exclude<Condition, 'interior'>}> = ({frame, condition}) => {
+export const SeaAndShore: React.FC<{frame: number; condition: Exclude<Condition, 'interior'>}> = ({frame, condition}) => {
   const pal = PALETTES[condition];
   const lit = condition !== 'day';
   const streaks = useMemo(() => {
@@ -850,7 +850,7 @@ const SeaAndShore: React.FC<{frame: number; condition: Exclude<Condition, 'inter
   );
 };
 
-const Pier: React.FC<{snow: string}> = ({snow}) => {
+export const Pier: React.FC<{snow: string}> = ({snow}) => {
   const planks = useMemo(() => {
     const rng = mulberry32(SEED + 41);
     return Array.from({length: 20}, (_, i) => ({
@@ -941,7 +941,7 @@ const Pier: React.FC<{snow: string}> = ({snow}) => {
   );
 };
 
-const LampPost: React.FC<{frame: number; on: boolean; snow: string}> = ({frame, on, snow}) => {
+export const LampPost: React.FC<{frame: number; on: boolean; snow: string}> = ({frame, on, snow}) => {
   const flicker = 0.94 + 0.06 * Math.sin(frame * 0.7) * Math.sin(frame * 0.23 + 2);
   return (
     <group position={[3.65, 0, -2.6]}>
@@ -977,7 +977,7 @@ const LampPost: React.FC<{frame: number; on: boolean; snow: string}> = ({frame, 
   );
 };
 
-const Lantern: React.FC<{position: [number, number, number]; frame: number; lit?: boolean}> = ({position, frame, lit = true}) => {
+export const Lantern: React.FC<{position: [number, number, number]; frame: number; lit?: boolean}> = ({position, frame, lit = true}) => {
   const flicker = 0.92 + 0.08 * Math.sin(frame * 0.9 + 1.3);
   return (
     <group position={position}>
@@ -1005,7 +1005,7 @@ const Lantern: React.FC<{position: [number, number, number]; frame: number; lit?
   );
 };
 
-const Snowfall: React.FC<{frame: number; opacity?: number}> = ({frame, opacity = 0.92}) => {
+export const Snowfall: React.FC<{frame: number; opacity?: number}> = ({frame, opacity = 0.92}) => {
   const {base, geo} = useMemo(() => {
     const N = 850;
     const rng = mulberry32(SEED + 77);
@@ -1050,7 +1050,7 @@ const GradeShader = {
       c.rgb = (c.rgb - 0.5) * 1.07 + 0.5;
       gl_FragColor = c; }`,
 };
-const Post: React.FC<{strength?: number; threshold?: number; vignette?: number}> = ({strength = 0.45, threshold = 0.8, vignette = 0.3}) => {
+export const Post: React.FC<{strength?: number; threshold?: number; vignette?: number}> = ({strength = 0.45, threshold = 0.8, vignette = 0.3}) => {
   const {gl, scene, camera, size} = useThree();
   const composer = useMemo(() => {
     const c = new EffectComposer(gl);
