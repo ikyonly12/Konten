@@ -1,0 +1,393 @@
+[
+ {
+  "id": "01",
+  "speaker": "MAYA",
+  "start": 0.15,
+  "end": 2.63,
+  "window": [
+   0.15,
+   2.6
+  ],
+  "text": "Forty thousand dollars. From our own police car.",
+  "highlights": [
+   {
+    "word": "Forty",
+    "occ": 0
+   }
+  ],
+  "gain_class": "hook",
+  "speech_s": 2.648,
+  "pauses_s": [
+   0
+  ],
+  "fit_tempo": 1.068
+ },
+ {
+  "id": "02",
+  "speaker": "BEN",
+  "start": 2.85,
+  "end": 4.396,
+  "window": [
+   2.85,
+   4.95
+  ],
+  "text": "You ticketed... the police?",
+  "highlights": [
+   {
+    "word": "police",
+    "occ": 0
+   }
+  ],
+  "gain_class": "excited",
+  "speech_s": 1.546,
+  "pauses_s": [
+   0
+  ],
+  "fit_tempo": 1.0
+ },
+ {
+  "id": "03",
+  "speaker": "MAYA",
+  "start": 5.25,
+  "end": 6.927,
+  "window": [
+   5.25,
+   7.25
+  ],
+  "text": "Quota is quota. Watch.",
+  "highlights": [
+   {
+    "word": "Quota",
+    "occ": 0
+   }
+  ],
+  "gain_class": "excited",
+  "speech_s": 1.677,
+  "pauses_s": [
+   0
+  ],
+  "fit_tempo": 1.0
+ },
+ {
+  "id": "04",
+  "speaker": "BEN",
+  "start": 7.5,
+  "end": 8.888,
+  "window": [
+   7.5,
+   9.35
+  ],
+  "text": "Why is every windshield pink?",
+  "highlights": [
+   {
+    "word": "pink",
+    "occ": 0
+   }
+  ],
+  "gain_class": "neutral",
+  "speech_s": 1.388,
+  "pauses_s": [
+   0
+  ],
+  "fit_tempo": 1.0
+ },
+ {
+  "id": "05",
+  "speaker": "MAYA",
+  "start": 9.6,
+  "end": 12.383,
+  "window": [
+   9.6,
+   12.9
+  ],
+  "text": "One hundred tickets a day. Twelve cars in town.",
+  "highlights": [
+   {
+    "word": "hundred",
+    "occ": 0
+   }
+  ],
+  "gain_class": "neutral",
+  "speech_s": 2.783,
+  "pauses_s": [
+   0
+  ],
+  "fit_tempo": 1.0
+ },
+ {
+  "id": "06",
+  "speaker": "BEN",
+  "start": 13.15,
+  "end": 15.71,
+  "window": [
+   13.15,
+   15.65
+  ],
+  "text": "The processor takes forty percent of every payment.",
+  "highlights": [
+   {
+    "word": "forty",
+    "occ": 0
+   }
+  ],
+  "gain_class": "neutral",
+  "speech_s": 2.868,
+  "pauses_s": [
+   0
+  ],
+  "fit_tempo": 1.12
+ },
+ {
+  "id": "07",
+  "speaker": "MAYA",
+  "start": 15.9,
+  "end": 17.755,
+  "window": [
+   15.9,
+   18.45
+  ],
+  "text": "So paying ourselves still costs us money?",
+  "highlights": [
+   {
+    "word": "ourselves",
+    "occ": 0
+   }
+  ],
+  "gain_class": "excited",
+  "speech_s": 1.855,
+  "pauses_s": [
+   0
+  ],
+  "fit_tempo": 1.0
+ },
+ {
+  "id": "08",
+  "speaker": "CEO",
+  "start": 19.05,
+  "end": 21.011,
+  "window": [
+   19.05,
+   22.2
+  ],
+  "text": "Stop! I just paid us a million dollars!",
+  "highlights": [
+   {
+    "word": "million",
+    "occ": 0
+   }
+  ],
+  "gain_class": "payoff",
+  "speech_s": 1.961,
+  "pauses_s": [
+   0
+  ],
+  "fit_tempo": 1.0
+ },
+ {
+  "id": "09",
+  "speaker": "BEN",
+  "start": 22.45,
+  "end": 24.135,
+  "window": [
+   22.45,
+   24.2
+  ],
+  "text": "A million? To ourselves?",
+  "highlights": [
+   {
+    "word": "million",
+    "occ": 0
+   }
+  ],
+  "gain_class": "excited",
+  "speech_s": 1.685,
+  "pauses_s": [
+   0
+  ],
+  "fit_tempo": 1.0
+ },
+ {
+  "id": "10",
+  "speaker": "CEO",
+  "start": 24.45,
+  "end": 26.178,
+  "window": [
+   24.45,
+   27.15
+  ],
+  "text": "Ten thousand tickets. One month.",
+  "highlights": [
+   {
+    "word": "Ten",
+    "occ": 0
+   }
+  ],
+  "gain_class": "neutral",
+  "speech_s": 1.728,
+  "pauses_s": [
+   0
+  ],
+  "fit_tempo": 1.0
+ },
+ {
+  "id": "11",
+  "speaker": "MAYA",
+  "start": 27.4,
+  "end": 28.688,
+  "window": [
+   27.4,
+   29.3
+  ],
+  "text": "So we stop writing tickets?",
+  "highlights": [
+   {
+    "word": "stop",
+    "occ": 0
+   }
+  ],
+  "gain_class": "neutral",
+  "speech_s": 1.288,
+  "pauses_s": [
+   0
+  ],
+  "fit_tempo": 1.0
+ },
+ {
+  "id": "12",
+  "speaker": "CEO",
+  "start": 29.95,
+  "end": 32.672,
+  "window": [
+   29.95,
+   33.35
+  ],
+  "text": "No. Every fine now costs one thousand dollars.",
+  "highlights": [
+   {
+    "word": "thousand",
+    "occ": 0
+   }
+  ],
+  "gain_class": "payoff",
+  "speech_s": 2.722,
+  "pauses_s": [
+   0
+  ],
+  "fit_tempo": 1.0
+ },
+ {
+  "id": "13",
+  "speaker": "BEN",
+  "start": 33.6,
+  "end": 34.97,
+  "window": [
+   33.6,
+   35.35
+  ],
+  "text": "One thousand? For parking?",
+  "highlights": [
+   {
+    "word": "thousand",
+    "occ": 0
+   }
+  ],
+  "gain_class": "excited",
+  "speech_s": 1.37,
+  "pauses_s": [
+   0
+  ],
+  "fit_tempo": 1.0
+ },
+ {
+  "id": "14",
+  "speaker": "CEO",
+  "start": 35.6,
+  "end": 37.47,
+  "window": [
+   35.6,
+   37.9
+  ],
+  "text": "Until the town pays itself back.",
+  "highlights": [
+   {
+    "word": "itself",
+    "occ": 0
+   }
+  ],
+  "gain_class": "neutral",
+  "speech_s": 1.87,
+  "pauses_s": [
+   0
+  ],
+  "fit_tempo": 1.0
+ },
+ {
+  "id": "15",
+  "speaker": "MAYA",
+  "start": 38.15,
+  "end": 39.902,
+  "window": [
+   38.15,
+   39.95
+  ],
+  "text": "Then every ticket makes us poorer.",
+  "highlights": [
+   {
+    "word": "poorer",
+    "occ": 0
+   }
+  ],
+  "gain_class": "warm",
+  "speech_s": 1.752,
+  "pauses_s": [
+   0
+  ],
+  "fit_tempo": 1.0
+ },
+ {
+  "id": "16",
+  "speaker": "BEN",
+  "start": 40.5,
+  "end": 42.117,
+  "window": [
+   40.5,
+   42.45
+  ],
+  "text": "Good thing one meter still works.",
+  "highlights": [
+   {
+    "word": "meter",
+    "occ": 0
+   }
+  ],
+  "gain_class": "payoff",
+  "speech_s": 1.617,
+  "pauses_s": [
+   0
+  ],
+  "fit_tempo": 1.0
+ },
+ {
+  "id": "17",
+  "speaker": "MAYA",
+  "start": 44.0,
+  "end": 44.696,
+  "window": [
+   44.0,
+   45.45
+  ],
+  "text": "Who pays who?",
+  "highlights": [
+   {
+    "word": "pays",
+    "occ": 0
+   }
+  ],
+  "gain_class": "payoff",
+  "speech_s": 0.696,
+  "pauses_s": [
+   0
+  ],
+  "fit_tempo": 1.0
+ }
+]
