@@ -368,3 +368,45 @@ scene (`src/scenes/cerpungV3Data.ts`: `V3_FRAMES`, `V3_FPS`, `poseV3At(frame)`).
   kata-per-kata, audio −14 LUFS LRA≥4. Detail + angka di
   REGRESSION-AUDIT-V2-V3.md. Keputusan teknis wajib berdasar sumber/
   ukuran tercatat; tidak tahu = riset dulu, bukan tebakan.
+
+### Aturan v2 benchmark (kritik user 2026-12-20, WAJIB)
+- **Subtitle 1 kata TETAP di tengah** anchor (540,1120) variansi 0 — tidak
+  pernah mengikuti karakter. Font 96px auto-fit ≤600px, pop 1,12→1,0
+  selama 5 frame tanpa rotasi, outline stroke 16px, warna per pembicara
+  tetap, timing `round` (bukan ceil), dwell ≥4 frame.
+- **Fokus hanya beda kedalaman**: focus pull HANYA bila subjek beda
+  kedalaman signifikan (spread >0,012 dioptri). Sejajar kiri-kanan
+  kedalaman sama = keduanya tajam TANPA pull; pull dekoratif/telat =
+  bug. Pull interpolasi dioptri smootherstep monoton, tiba di
+  actionFrame−2 (arrival error [−4,0], tidak pernah positif), blur
+  proporsional error dioptri (bukan biner), uniform murni fungsi frame.
+- **Anti-occlusion**: tidak ada objek foreground menutup >25% frame atau
+  menutup subjek; jalur kamera vs geometri dicek per frame di gate
+  (AABB terdeklarasi, clipping near-plane). Pelajaran f570 v1: lengkung
+  plafon tunnel menembus jalur dolly-back kamera dan menutup ±35–70%
+  frame diagonal — geometri set tidak boleh memotong jalur kamera.
+- **Transisi match-on-action**: cut/dissolve antar lokasi di TENGAH
+  gerakan karakter/kamera, jangan tunggu berhenti (lag). Interpolasi
+  kamera/karakter mempertahankan kecepatan ujung (tanpa ease-to-stop);
+  gate: kecepatan subjek/kamera > ambang di frame transisi, tidak ada
+  hold diam sebelum cut.
+- **Satu sumber kebenaran cahaya per set**: keyPos/keyColor menurunkan
+  rimDir, rimColor (=keyColor), dan shadowDir. ACES (bukan Neutral),
+  exposure siang 1,00/interior 1,05/dusk 1,02, bloom threshold 1,0,
+  key:fill ≥4:1, point lamp decay 2 intensitas fisik, rim pita 3–5px
+  sisi key saja, glow cap siang 0,05/malam 0,18, contact shadow core
+  0,45/penumbra 0,35 menempel kaki ≤0,12u. Kertas/prop terang: albedo
+  cap #d8d2c2 roughness 0,92, halo di belakang opacity ≤0,12 — tidak
+  boleh blown-out sampai teks tenggelam.
+- **World building rapi**: grammar fasad modul bay 2,0u lantai 2,6u,
+  jendela grid recess+frame+mullion di dalam, pintu bay tengah tanpa
+  jendela tertimpa, atap prisma gable pitch 28–35° overhang 0,35 (bukan
+  cone-4), skyline tanpa overlap + parapet + jendela seragam, signage
+  auto-fit measureText ≤84% canvas, aspek canvas=plane ±2%, sign
+  berteks ≤5/frame, kontras ≥4,5:1, non-emissive luminansi ≤0,72,
+  emissive teks 1,15–1,35.
+- **Pacing dialog**: span 130–140 wpm, artikulasi 150–165 wpm, jeda
+  antar baris median 0,30–0,38 dtk, pra-payoff 0,70–1,0 dtk, jeda emosi
+  tidak seragam, TANPA gap squeeze (scale ≥0,95). Tempo post Theo
+  0,94–0,98 pitch +2st, Pip 1,00; pilih take/frasa yang durasinya masuk
+  jendela (frasa + jeda terkontrol bila preset intrinsik terlalu cepat).

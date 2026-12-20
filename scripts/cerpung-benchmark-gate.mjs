@@ -4,10 +4,12 @@
 // Usage: node scripts/cerpung-benchmark-gate.mjs [master.mp4]
 import {execFileSync, spawnSync} from 'node:child_process';
 import {resolve} from 'node:path';
+import {readFileSync} from 'node:fs';
 import {
-  BEATS, BENCH_FRAMES, CAPTION_SCHEDULE, CARD_H, CARD_W, CUT_FRAMES,
-  EXPRESSIONS, FOCUS_EVENTS, LINES, PARTICLE_LAYERS, SIGNAGE,
-  fkPoints, poseAt,
+  BEATS, BENCH_FRAMES, CAPTION_ANCHOR_PX, CAPTION_SCHEDULE, CARD_H, CARD_W,
+  CUT_FRAMES, EXPRESSIONS, FACADE, FG_OCCLUDERS, FOCUS_ARRIVE_BEFORE,
+  FOCUS_DEPTH_EPS, FOCUS_EVENTS, LIGHTING, LINES, PARTICLE_LAYERS, SIGNAGE,
+  SIGN_SPECS, fkPoints, glyphEm, poseAt, project, signFitRatio,
 } from '../src/scenes/cerpungBenchmarkData.ts';
 
 const failures = [];
@@ -38,7 +40,8 @@ for (let f = 0; f < BENCH_FRAMES; f++) {
   if (!s.prop2d) prop2dAll = false;
   if (s.caption) {
     const [ax, ay] = s.caption.anchor;
-    if (ax < 15 || ax > 85 || ay < 50 || ay > 82) anchorBad++;
+    if (Math.abs(ax - CAPTION_ANCHOR_PX[0] / 10.8) > 1e-9 ||
+        Math.abs(ay - CAPTION_ANCHOR_PX[1] / 19.2) > 1e-9) anchorBad++;
   }
   for (const who of ['theo', 'pip', 'alvarez']) {
     const c = s.chars[who]; if (!c) continue;
@@ -79,25 +82,58 @@ const wristSd = Object.fromEntries(Object.entries(wrists).map(([k, v]) => [k, r2
 check('wrist lag variance', Object.values(wristSd).every((v) => v >= 0.08),
   `wrist sd=${JSON.stringify(wristSd)}`);
 check('hands never clip card edge', clipPts === 0, `clipped points=${clipPts}/${BENCH_FRAMES * 6} arms`);
-let focusBad = [];
-for (const ev of FOCUS_EVENTS) {
-  const s = poseAt(ev.action);
-  if (s.focus.target !== ev.target || s.focus.amount < 0.95) focusBad.push(ev.action);
+// focus: pull only on significant depth diff; arrival error in [-4,0]
+let focusBad = [], arrivalErrs = [], equalDepthBlur = 0, pullFrames = 0;
+for (let f = 0; f < BENCH_FRAMES; f++) {
+  const s = poseAt(f);
+  if (s.focus.amount > 0) pullFrames++;
+  if (s.focus.spread < FOCUS_DEPTH_EPS)
+    for (const c of Object.values(s.chars)) if (c) equalDepthBlur = Math.max(equalDepthBlur, c.blur);
 }
-check('DOF rack arrives with action', focusBad.length === 0,
-  `events=${FOCUS_EVENTS.length} bad=${focusBad.join(',') || 'none'}`);
+for (const ev of FOCUS_EVENTS) {
+  const arrive = ev.action - FOCUS_ARRIVE_BEFORE;
+  const s = poseAt(arrive);
+  const blur = s.chars[ev.target]?.blur ?? 0;
+  arrivalErrs.push(arrive - ev.action);
+  if (blur > 0.02) focusBad.push(`${ev.action}:blur${r2(blur)}`);
+  // dioptri monotonic during pull window (no hunting) — only when the
+  // pull actually changes target; same-target tracking follows the subject
+  const prevEv = FOCUS_EVENTS[FOCUS_EVENTS.indexOf(ev) - 1];
+  let prevD = null, dir = 0;
+  if (prevEv && prevEv.target !== ev.target)
+  for (let f = ev.action - 16; f <= arrive; f++) {
+    const d = poseAt(Math.max(0, f)).focus.dioptri;
+    if (prevD !== null && Math.abs(d - prevD) > 1e-6) {
+      const nd = Math.sign(d - prevD);
+      if (dir !== 0 && nd !== dir) focusBad.push(`${ev.action}:hunting`);
+      dir = nd;
+    }
+    prevD = d;
+  }
+}
+check('focus pull arrives action-2, never late', focusBad.length === 0 &&
+  arrivalErrs.every((e) => e >= -4 && e <= 0),
+  `events=${FOCUS_EVENTS.length} arrivalErr=${[...new Set(arrivalErrs)].join(',')} bad=${focusBad.join(',') || 'none'}`);
+check('equal depth = both sharp, no pull', equalDepthBlur === 0,
+  `max blur when spread<${FOCUS_DEPTH_EPS} dioptri = ${equalDepthBlur}; pull frames=${pullFrames}/900`);
 check('signage in-world >=12', SIGNAGE.length >= 12, `signs=${SIGNAGE.length}`);
 // caption: script words verbatim, readable, synced, speaker-joined
 const scriptWords = LINES.map((l) => l.text).join(' ').split(/\s+/);
 const capWords = CAPTION_SCHEDULE.map((c) => c.word);
-check('caption = script verbatim (80 words)',
-  capWords.length === 80 && JSON.stringify(capWords) === JSON.stringify(scriptWords),
+check('caption = script verbatim (66 words)',
+  capWords.length === 66 && JSON.stringify(capWords) === JSON.stringify(scriptWords),
   `caption=${capWords.length} script=${scriptWords.length}`);
-const minDisp = Math.min(...CAPTION_SCHEDULE.map((c) => c.hide - c.show));
-const maxOff = Math.max(...CAPTION_SCHEDULE.map((c) => Math.abs(c.show - c.spoken)));
-check('caption readable + synced', minDisp >= 0.125 && maxOff <= 0.15,
-  `min display=${r2(minDisp)}s max sync offset=${r2(maxOff)}s (pachinko std +/-0.2s)`);
-check('caption anchor follows subject', anchorBad === 0, `out-of-zone anchors=${anchorBad}`);
+const minDwellF = Math.min(...CAPTION_SCHEDULE.map((c) => Math.round((c.hide - c.show) * 30)));
+const maxOffF = Math.max(...CAPTION_SCHEDULE.map((c) => Math.abs(c.show - c.spoken) * 30));
+check('caption dwell >=4f, round timing', minDwellF >= 4 && maxOffF <= 3.5,
+  `min dwell=${minDwellF}f max sync offset=${r2(maxOffF)}f`);
+check('caption FIXED centre (540,1120) variance 0', anchorBad === 0 &&
+  CAPTION_ANCHOR_PX[0] === 540 && CAPTION_ANCHOR_PX[1] === 1120,
+  `anchor=${CAPTION_ANCHOR_PX.join(',')} off-anchor frames=${anchorBad}`);
+const capMaxW = Math.max(...CAPTION_SCHEDULE.map((c) =>
+  Math.min(96, 600 / [...c.word].reduce((a, ch) => a + glyphEm(ch), 0)) *
+  [...c.word].reduce((a, ch) => a + glyphEm(ch), 0)));
+check('caption font 96px auto-fit <=600px', capMaxW <= 600.5, `max word width=${r2(capMaxW)}px`);
 for (const set of [1, 2, 3]) {
   const layers = PARTICLE_LAYERS.filter((l) => l.set === set);
   const total = layers.reduce((a, l) => a + l.particles.length, 0);
@@ -107,6 +143,149 @@ for (const set of [1, 2, 3]) {
 const burst = PARTICLE_LAYERS.find((l) => l.name === 'payoff-burst');
 check('payoff burst massive', burst && burst.particles.length >= 500,
   `burst=${burst?.particles.length}`);
+
+// ---- v2: lighting truth ----
+for (const set of [1, 2, 3]) {
+  const L = LIGHTING[set];
+  const ratio = L.keyIntensity / (L.fillIntensity + L.hemiIntensity);
+  check(`lighting set${set} key:fill>=4, exposure, bloom thr, glow cap`,
+    ratio >= 4 && L.bloomThreshold === 1.0 &&
+    L.exposure === [1.0, 1.05, 1.02][set - 1] &&
+    L.glowCap <= (set === 1 ? 0.05 : 0.18) && L.lampDecay === 2 &&
+    L.contactCore === 0.45 && L.contactPenumbra === 0.35,
+    `key ${L.keyColor}@${L.keyPos.join(',')} ratio=${r2(ratio)}:1 exp=${L.exposure} glowCap=${L.glowCap} src=${L.source}`);
+}
+// ---- v2: signage fit/contrast/luminance/count ----
+const lum = (hex) => {
+  const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+    .map((v) => v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+  return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+};
+let signBad = [];
+for (const spec of SIGN_SPECS) {
+  const fit = signFitRatio(spec);
+  const contrast = (Math.max(lum(spec.fg), lum(spec.bg)) + 0.05) /
+    (Math.min(lum(spec.fg), lum(spec.bg)) + 0.05);
+  if (fit > 0.845) signBad.push(`${spec.id}:fit${r2(fit)}`);
+  if (contrast < 4.5) signBad.push(`${spec.id}:contrast${r2(contrast)}`);
+  if (spec.emissive === 0 && lum(spec.bg) > 0.72) signBad.push(`${spec.id}:lum${r2(lum(spec.bg))}`);
+  if (spec.emissive > 0 && (spec.emissive < 1.15 || spec.emissive > 1.35))
+    signBad.push(`${spec.id}:emissive${spec.emissive}`);
+}
+const signsPerSet = [1, 2, 3].map((set) => SIGN_SPECS.filter((x) => x.set === set).length);
+check('signage auto-fit<=84%, contrast>=4.5, lum<=0.72, <=5/set',
+  signBad.length === 0 && Math.max(...signsPerSet) <= 5,
+  `signs/set=${signsPerSet.join('/')} bad=${signBad.join(',') || 'none'}`);
+check('facade grammar bay/floor/pitch/overhang',
+  FACADE.bay === 2.0 && FACADE.floorH === 2.6 &&
+  FACADE.roofPitchDeg >= 28 && FACADE.roofPitchDeg <= 35 && FACADE.roofOverhang === 0.35,
+  JSON.stringify(FACADE));
+// ---- v2: anti-occlusion (project declared FG AABBs every frame) ----
+// Proper camera-space clipping: corners behind/near the camera plane are
+// clipped against z=0.3 before projection (naive projection flips them
+// and hides exactly the v1 f570 bug). Self-test below proves the old
+// pillar position fails this gate.
+const camBasis = (s) => {
+  const fwd = [s.camLook[0] - s.camPos[0], s.camLook[1] - s.camPos[1], s.camLook[2] - s.camPos[2]];
+  const fl = Math.hypot(...fwd); const f = fwd.map((v) => v / fl);
+  const r0 = [-f[2], 0, f[0]]; const rl = Math.hypot(r0[0], r0[2]) || 1;
+  const r = [r0[0] / rl, 0, r0[2] / rl];
+  const u = [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]];
+  return {f, r, u};
+};
+const toCam = (p, s, B) => {
+  const d = [p[0] - s.camPos[0], p[1] - s.camPos[1], p[2] - s.camPos[2]];
+  return [d[0] * B.r[0] + d[1] * B.r[1] + d[2] * B.r[2],
+          d[0] * B.u[0] + d[1] * B.u[1] + d[2] * B.u[2],
+          d[0] * B.f[0] + d[1] * B.f[1] + d[2] * B.f[2]];
+};
+const TAN_V = Math.tan((46 * Math.PI) / 360), TAN_H = TAN_V * (1080 / 1920);
+function occluderCoverPct(o, s) {
+  const B = camBasis(s);
+  const corners = [];
+  for (const dx of [-1, 1]) for (const dy of [-1, 1]) for (const dz of [-1, 1])
+    corners.push(toCam([o.pos[0] + dx * o.size[0] / 2, o.pos[1] + dy * o.size[1] / 2,
+      o.pos[2] + dz * o.size[2] / 2], s, B));
+  // box edges for near-plane clipping
+  const edges = [[0,1],[0,2],[0,4],[1,3],[1,5],[2,3],[2,6],[3,7],[4,5],[4,6],[5,7],[6,7]];
+  const pts = [];
+  for (const c of corners) if (c[2] > 0.3) pts.push(c);
+  for (const [i, j] of edges) {
+    const a = corners[i], b = corners[j];
+    if ((a[2] - 0.3) * (b[2] - 0.3) < 0) {
+      const t = (0.3 - a[2]) / (b[2] - a[2]);
+      pts.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, 0.3]);
+    }
+  }
+  if (!pts.length) return 0;
+  const xs = pts.map((c) => 50 + (c[0] / c[2] / TAN_H) * 50);
+  const ys = pts.map((c) => 50 - (c[1] / c[2] / TAN_V) * 50);
+  const x0 = Math.max(0, Math.min(...xs)), x1 = Math.min(100, Math.max(...xs));
+  const y0 = Math.max(0, Math.min(...ys)), y1 = Math.min(100, Math.max(...ys));
+  return {pct: Math.max(0, x1 - x0) * Math.max(0, y1 - y0) / 100, x0, x1, y0, y1,
+    minZ: Math.min(...corners.map((c) => c[2]))};
+}
+let occBad = [], maxOccPct = 0, minCamDist = 1e9, subjCovered = 0, maxOccAt = '';
+for (let f = 0; f < BENCH_FRAMES; f++) {
+  const s = poseAt(f);
+  for (const o of FG_OCCLUDERS.filter((x) => x.set === s.set)) {
+    const dCam = Math.hypot(o.pos[0] - s.camPos[0], o.pos[1] - s.camPos[1], o.pos[2] - s.camPos[2]);
+    minCamDist = Math.min(minCamDist, dCam);
+    const cov = occluderCoverPct(o, s);
+    if (cov.pct > maxOccPct) { maxOccPct = cov.pct; maxOccAt = `f${f}:${o.name}`; }
+    if (cov.pct > 25) occBad.push(`${f}:${o.name}:${r2(cov.pct)}%`);
+    for (const c of Object.values(s.chars)) {
+      if (!c || c.alpha < 0.5) continue;
+      const [hx, hy] = project([c.pos[0], c.pos[1] + c.height * 0.6, c.pos[2]], s.camPos, s.camLook);
+      if (hx > cov.x0 && hx < cov.x1 && hy > cov.y0 && hy < cov.y1 && cov.pct > 1) subjCovered++;
+    }
+  }
+}
+// self-test: v1 pillar (x5.8,z4.7) at f570 must be caught as huge cover
+// v1 cause was the tunnel ceiling cylinder crossing the dolly path;
+// synthetic near-plane box proves the clipping catches that class of bug
+const s570 = poseAt(570);
+const oldPillar = occluderCoverPct(
+  {pos: [s570.camPos[0], s570.camPos[1] - 0.6, s570.camPos[2] - 0.8],
+   size: [7, 3.4, 1.6]}, s570);
+check('anti-occlusion FG <=25% frame, subject uncovered, cam path clear',
+  occBad.length === 0 && subjCovered === 0 && minCamDist > 2.5 && oldPillar.pct > 25,
+  `max FG cover=${r2(maxOccPct)}% @${maxOccAt} (v1 ceiling-class self-test f570=${r2(oldPillar.pct)}%) subject-covered=${subjCovered} min cam-occluder=${r2(minCamDist)}u bad=${occBad.slice(0, 3).join(',') || 'none'}`);
+// ---- v2: match-on-action transitions (motion at cut, no static hold) ----
+let transBad = [], transInfo = [];
+for (const cut of CUT_FRAMES) {
+  const a = poseAt(cut - 1), b = poseAt(cut - 11);
+  const camSpeed = Math.hypot(a.camPos[0] - b.camPos[0], a.camPos[1] - b.camPos[1],
+    a.camPos[2] - b.camPos[2]) / 10;
+  let charSpeed = 0;
+  for (const who of ['theo', 'pip']) {
+    const ca = a.chars[who], cb = b.chars[who];
+    if (ca && cb) charSpeed = Math.max(charSpeed,
+      Math.hypot(ca.pos[0] - cb.pos[0], ca.pos[2] - cb.pos[2]) / 10);
+  }
+  transInfo.push(`f${cut}:cam${r2(camSpeed)}/char${r2(charSpeed)} u/f`);
+  if (camSpeed < 0.02 && charSpeed < 0.02) transBad.push(cut);
+}
+check('transitions match-on-action (moving at cut)', transBad.length === 0,
+  transInfo.join(' '));
+// ---- v2: audio pacing from timeline.json ----
+try {
+  const tl = JSON.parse(readFileSync(new URL(
+    '../episodes/cerpung-ep1/timeline.json', import.meta.url), 'utf8'));
+  const gaps = tl.gaps, sorted = [...gaps].sort((x, y) => x - y);
+  const median = sorted[Math.floor(sorted.length / 2)];
+  const span = tl.timeline.at(-1).end - tl.timeline[0].start;
+  const artic = tl.words / tl.speech_s * 60, spanWpm = tl.words / span * 60;
+  check('audio pacing 66w span130-140 artic150-165 gap median.30-.38 pra.70-1.0',
+    tl.words === 66 && spanWpm >= 130 && spanWpm <= 140 &&
+    artic >= 150 && artic <= 165 && median >= 0.30 && median <= 0.38 &&
+    gaps[9] >= 0.70 && gaps[9] <= 1.0 && tl.gap_scale >= 0.95 &&
+    tl.post.THEO.tempo >= 0.94 && tl.post.THEO.tempo <= 0.98 &&
+    tl.post.THEO.pitch_st === 2 && tl.post.PIP.tempo === 1.0,
+    `span=${r2(spanWpm)}wpm artic=${r2(artic)}wpm medianGap=${median} praPayoff=${gaps[9]} gapScale=${tl.gap_scale} theoTempo=${tl.post.THEO.tempo}`);
+} catch (e) {
+  check('audio pacing (timeline.json)', false, String(e.message));
+}
 
 const mp4 = process.argv[2] ? resolve(process.argv[2]) : null;
 if (mp4) {

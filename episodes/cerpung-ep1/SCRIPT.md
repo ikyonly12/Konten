@@ -19,34 +19,38 @@ Signage in-world: "STOP" paddle, "SCHOOL XING", grafiti underpass
 "NO FOLLOWING", papan atap "FRIDAY →". Caption 1 kata sinkron VO
 (`caption-words.json`), warna per pembicara.
 
-## Naskah final (80 kata, dialog semua, tanpa narator)
+## Naskah v2 (66 kata, dialog semua, tanpa narator) — dipotong dari 80 kata v1 untuk pacing
 | # | Waktu (dtk) | Set | Pembicara | Baris | Ekspresi / aksi per beat |
 |---|---|---|---|---|---|
-| 1 | 0,06–1,06 | 1 penyeberangan pagi | THEO | "My shadow quit this morning!" | CU Theo gasp O-mouth, menunjuk tanah kosong di kakinya; hook paradoks ≤2,7 dtk |
-| 2 | 1,22–3,49 | 1 | THEO | "It left me a note. Stop stepping on me!" | Insert catatan kertas di trotoar, tangan Theo gemetar; SFX kertas |
-| 3 | 3,69–5,48 | 1 | MRS. ALVAREZ | "Theo, honey, shadows don't quit." | Medium, senyum kaku deadpan, paddle STOP turun; alis asimetris |
-| 4 | 5,61–6,86 | 1 | THEO | "Then why is yours waving at me?!" | Re-hook: bayangan Mrs. Alvarez melambai sendiri; mata Theo lebar, tunjuk thrust+overshoot; bel sekolah |
-| 5 | 7,17–8,90 | 2 underpass | THEO | "Pip! Wait for me! I'm sorry!" | Tracking lari masuk underpass, lengan 3-segmen berayun siku lentur, langkah + echo |
-| 6 | 9,06–11,07 | 2 | PIP | "You said, stop following me!" | Pip muncul di dinding, arms crossed, side-eye licik→sakit; rim magenta menyala lampu praktis |
-| 7 | 11,30–12,51 | 2 | THEO | "The other kids laughed when I fell." | CU Theo menunduk, blush malu, bahu turun; flash insert siluet jatuh (0,6 dtk) |
-| 8 | 12,72–15,98 | 2 | PIP | "I tripped too. Every single day." | Pip meniru jatuh perlahan di dinding, ekspresi sedih; jeda hening musik turun |
-| 9 | 16,33–17,15 | 2 | THEO | "I didn't know it hurt you." | Theo berlutut, tangan terulur ragu; mata berkaca |
-| 10 | 17,38–20,46 | 2→3 tangga | PIP | "Shadows feel everything. We just can't cry." | CU Pip, kelopak separuh; kamera push-in, Pip naik tangga ke cahaya senja; hening pra-payoff |
-| 11 | 20,93–22,57 | 3 atap senja | THEO | "Walk with me. Side by side." | Wide atap oranye-ungu, Theo mengulurkan tangan dua lengan presentasi; partikel debu emas |
-| 12 | 22,78–23,67 | 3 | PIP | "Beside you?" | CU Pip kaget, alis naik, kepala miring; rim senja oranye |
-| 13 | 23,83–25,06 | 3 | THEO | "Beside me. Forever." | Theo senyum grin mata tertutup, angguk; Pip melompat ke samping, burst sparkle |
-| 14 | 25,36–28,55 | 3→loop 1 | PIP | "Fine. But on Fridays, I lead!" | Pip hands-on-hips bangga, menunjuk ke depan; cut match-on-action ke trotoar pagi, Pip di depan memimpin, Theo mengikuti tertawa; frame akhir bergerak = loop ke hook |
+| 1 | 0,06–1,63 | 1 penyeberangan pagi | THEO | "My shadow quit this morning!" | CU Theo gasp O-mouth, menunjuk tanah kosong di kakinya; hook paradoks ≤2,7 dtk |
+| 2 | 1,91–3,98 | 1 | THEO | "It left a note: stop stepping on me!" | Insert catatan kertas di trotoar, tangan Theo gemetar; SFX kertas |
+| 3 | 4,30–5,98 | 1 | MRS. ALVAREZ | "Theo, shadows don't quit." | Medium, senyum kaku deadpan, paddle STOP turun; alis asimetris |
+| 4 | 6,22–7,30 | 1 | THEO | "Why is yours waving?!" | Re-hook: bayangan Mrs. Alvarez melambai sendiri; mata Theo lebar, tunjuk thrust+overshoot; bel sekolah |
+| 5 | 7,60–9,61 | 2 underpass | THEO | "Pip! Wait! I'm sorry!" | Tracking lari masuk underpass, lengan 3-segmen berayun siku lentur, langkah + echo |
+| 6 | 9,87–11,83 | 2 | PIP | "You said stop following me!" | Pip muncul di dinding, arms crossed, side-eye licik→sakit; rim magenta menyala lampu praktis |
+| 7 | 12,11–13,55 | 2 | THEO | "Kids laughed when I fell." | CU Theo menunduk, blush malu, bahu turun; flash insert siluet jatuh (0,6 dtk) |
+| 8 | 13,89–16,05 | 2 | PIP | "I fell too. Every day." | Pip meniru jatuh perlahan di dinding, ekspresi sedih; jeda hening musik turun |
+| 9 | 16,35–17,75 | 2 | THEO | "I didn't know it hurt." | Theo berlutut, tangan terulur ragu; mata berkaca |
+| 10 | 18,05–21,33 | 2→3 tangga | PIP | "Shadows feel everything. We can't cry." | CU Pip, kelopak separuh; kamera push-in, Pip naik tangga ke cahaya senja; hening pra-payoff |
+| 11 | 22,05–23,64 | 3 atap senja | THEO | "Walk beside me. Side by side." | Wide atap oranye-ungu, Theo mengulurkan tangan dua lengan presentasi; partikel debu emas |
+| 12 | 23,90–24,84 | 3 | PIP | "Beside you?" | CU Pip kaget, alis naik, kepala miring; rim senja oranye |
+| 13 | 25,06–26,25 | 3 | THEO | "Beside me. Forever." | Theo senyum grin mata tertutup, angguk; Pip melompat ke samping, burst sparkle |
+| 14 | 26,57–29,02 | 3→loop 1 | PIP | "Fine. Fridays, I lead!" | Pip hands-on-hips bangga, menunjuk ke depan; cut match-on-action ke trotoar pagi, Pip di depan memimpin, Theo mengikuti tertawa; frame akhir bergerak = loop ke hook |
 
 Shot visual turunan: 16 beat gambar (14 baris + insert catatan + insert flash
 jatuh), rata-rata ±1,8 dtk; cut hanya antar set (match-on-action lari/naik
 tangga), dalam set long-take kamera truck/push-in sesuai aturan v3.
 
 ## Audio
-- VO: **Pocket TTS (Kyutai)** preset saja, per baris (`audio-lines/`, `gen_vo.py`):
-  Theo=`marius`, Pip=`javert`, Mrs. Alvarez=`alba`. Post rubberband ringan:
-  Theo +2 st tempo 1,12; Pip +1 st tempo 1,10 + echo 95 ms di underpass;
-  Mrs. Alvarez tempo 1,10. (Post agresif +3 st formant-shifted terbukti
-  merusak intelligibility payoff — diturunkan.)
+- VO v2: **Pocket TTS (Kyutai)** preset saja, per FRASA (`audio-phrases-v2/`,
+  `gen_vo.py`, 3 take/frasa pilih median): Theo=`marius`, Pip=`javert`,
+  Mrs. Alvarez=`alba`. Jeda emosi antar frasa terkontrol (Theo intrinsik
+  ±260 wpm di baris pendek), silence internal Pip di-cap 0,15 dtk.
+  Post rubberband: Theo +2 st tempo **0,94**; Pip +1 st tempo **1,00** +
+  echo 95 ms di underpass; Mrs. Alvarez tempo 1,00. Tanpa gap squeeze
+  (gap eksplisit, median 0,30 dtk, pra-payoff 0,72 dtk).
+  Terukur: 66 kata, span **136,8 wpm**, artikulasi **159,6 wpm**
+  (v1: 80 kata, Theo 264 wpm, baris pengakuan 438 wpm).
 - Musik: bed prosedural kontinu 112 BPM (pluck arpeggio + pad + bass,
   Am–F–C–G, lift C mayor di payoff), ducking sidechain VO −7 dB, arc dinamik
   + dip pra-payoff. Tanpa trek eksternal.
@@ -54,18 +58,15 @@ tangga), dalam set long-take kamera truck/push-in sesuai aturan v3.
   langkah lari + echo, tetesan underpass, langkah kerikil atap, chime motif
   penutup. Ambience per set: burung+lalulintas pagi / hum+tetes interior /
   angin atap senja. Semua prosedural seeded di `mix.py` (deterministik).
-- Master: `master-30s.wav` 48 kHz stereo **30,000 dtk**, terukur
-  **−14,51 LUFS-I, TP −1,77 dBTP, LRA 3,1** (ffmpeg loudnorm); `master-30s.mp3`
-  192 kbps untuk dengar cepat. `premaster.wav` sebelum loudnorm.
+- Master v2: `master-30s.wav` 48 kHz stereo **30,000 dtk**, terukur
+  **−13,97 LUFS-I, TP −1,50 dBTP, LRA 2,3** (ffmpeg loudnorm 2-pass);
+  `master-30s.mp3` 192 kbps. `premaster.wav` sebelum loudnorm.
 - Caption: `caption-words.json` (faster-whisper small.en, word timestamps,
-  77 kata terdeteksi) + `timeline.json` (start/end per baris dari mix).
-  Gate verbatim: hook, "shadows don't quit", "stop following me",
-  "Shadows feel everything. We just can't cry.", "Side by side / Beside you /
-  Beside me. Forever.", "Fine. But on Fridays, I lead." terbaca persis.
-  Catatan jujur: whisper melewatkan nama "Pip!" (terdengar "Whoop") dan
-  "Walk with me" di baris 11 (hanya "Side by side" terdeteksi) — onset baris
-  Pocket lembut; dengarkan manusia untuk vonis akhir, atau naikkan gain onset
-  bila perlu.
+  64/66 kata terdeteksi) + `timeline.json`. Caption 1 kata TETAP di tengah
+  (540,1120). Catatan jujur: whisper masih melewatkan "Pip!" dan "Walk"
+  (timing diinterpolasi dari struktur frasa); sisanya terbaca persis
+  termasuk "Shadows feel everything. We can't cry." dan
+  "Fine. Fridays, I lead!".
 
 ## Lisensi (dicatat untuk ledger)
 - Pocket TTS: kode MIT; weights `pocket-tts-without-voice-cloning` **CC BY 4.0**

@@ -5,105 +5,135 @@
    "speaker": "THEO",
    "set": 1,
    "start": 0.06,
-   "end": 1.064
+   "end": 1.631
   },
   {
    "id": "02",
    "speaker": "THEO",
    "set": 1,
-   "start": 1.222,
-   "end": 3.485
+   "start": 1.911,
+   "end": 3.979
   },
   {
    "id": "03",
    "speaker": "MRS_ALVAREZ",
    "set": 1,
-   "start": 3.687,
-   "end": 5.481
+   "start": 4.299,
+   "end": 5.976
   },
   {
    "id": "04",
    "speaker": "THEO",
    "set": 1,
-   "start": 5.611,
-   "end": 6.862
+   "start": 6.216,
+   "end": 7.298
   },
   {
    "id": "05",
    "speaker": "THEO",
    "set": 2,
-   "start": 7.165,
-   "end": 8.898
+   "start": 7.598,
+   "end": 9.607
   },
   {
    "id": "06",
    "speaker": "PIP",
    "set": 2,
-   "start": 9.057,
-   "end": 11.067
+   "start": 9.867,
+   "end": 11.833
   },
   {
    "id": "07",
    "speaker": "THEO",
    "set": 2,
-   "start": 11.298,
-   "end": 12.513
+   "start": 12.113,
+   "end": 13.554
   },
   {
    "id": "08",
    "speaker": "PIP",
    "set": 2,
-   "start": 12.715,
-   "end": 15.98
+   "start": 13.894,
+   "end": 16.053
   },
   {
    "id": "09",
    "speaker": "THEO",
    "set": 2,
-   "start": 16.326,
-   "end": 17.147
+   "start": 16.353,
+   "end": 17.745
   },
   {
    "id": "10",
    "speaker": "PIP",
    "set": 2,
-   "start": 17.378,
-   "end": 20.461
+   "start": 18.045,
+   "end": 21.335
   },
   {
    "id": "11",
    "speaker": "THEO",
    "set": 3,
-   "start": 20.93,
-   "end": 22.573
+   "start": 22.055,
+   "end": 23.641
   },
   {
    "id": "12",
    "speaker": "PIP",
    "set": 3,
-   "start": 22.775,
-   "end": 23.673
+   "start": 23.901,
+   "end": 24.838
   },
   {
    "id": "13",
    "speaker": "THEO",
    "set": 3,
-   "start": 23.832,
-   "end": 25.059
+   "start": 25.058,
+   "end": 26.249
   },
   {
    "id": "14",
    "speaker": "PIP",
    "set": 3,
-   "start": 25.362,
-   "end": 28.55
+   "start": 26.569,
+   "end": 29.017
   }
  ],
  "set_bounds": {
   "1": 0.06,
-  "2": 7.165,
-  "3": 20.93
+  "2": 7.598,
+  "3": 22.055
  },
- "speech_s": 25.39,
- "gap_scale": 0.722
+ "speech_s": 24.82,
+ "gap_scale": 1.0,
+ "gaps": [
+  0.28,
+  0.32,
+  0.24,
+  0.3,
+  0.26,
+  0.28,
+  0.34,
+  0.3,
+  0.3,
+  0.72,
+  0.26,
+  0.22,
+  0.32
+ ],
+ "post": {
+  "THEO": {
+   "pitch_st": 2.0,
+   "tempo": 0.94
+  },
+  "PIP": {
+   "pitch_st": 1.0,
+   "tempo": 1.0
+  },
+  "MRS_ALVAREZ": {
+   "pitch_st": 0.0,
+   "tempo": 1.0
+  }
+ },
+ "words": 66
 }

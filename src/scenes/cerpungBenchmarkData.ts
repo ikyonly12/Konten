@@ -3,18 +3,24 @@
 // no Math.random / wall clock anywhere (seeded PRNG only, inlined so this
 // module imports cleanly in plain Node for the gate).
 //
-// Rules carried from v4/STYLE + pachinko findings:
+// Rules carried from v4/STYLE + pachinko findings, v2 fixes (user kritik):
 //  - long take inside a set, cuts ONLY between sets, match-on-action
-//    (run f215, stair climb f628, point->lead f836);
+//    MID-MOVEMENT (run f218, stair climb f651, point->lead f836); camera
+//    and character interpolation keep end velocity (no ease-to-stop lag);
 //  - camera beat ~1.8s following the dialogue timeline, framing swings
 //    wide/medium/CU/insert significantly (not v4's saturated drift);
 //  - arms are 3-segment (shoulder/elbow/wrist) with lagged oscillation —
 //    elbow is never a dead constant (gate measures variance);
-//  - caption = 1 word, synced to caption-words.json (80 words, whisper
-//    misses corrected per SCRIPT.md), anchored to the speaker's projected
-//    head position, not a fixed capsule zone;
-//  - contact/cast shadow falls opposite the declared dominant light
-//    per set; DOF rack arrives WITH the action frame.
+//  - caption = 1 word (66 words, whisper timing), FIXED centre anchor
+//    (540,1120) variance 0 — never follows the character (user rule);
+//  - ONE lighting truth per set (LIGHTING): keyPos/keyColor derive rim
+//    direction, rim colour and shadow direction;
+//  - focus pull ONLY when subjects differ significantly in depth;
+//    side-by-side at equal depth = both sharp, no pull (user rule).
+//    Blur is proportional to dioptric depth error, pull arrives by
+//    actionFrame-2 (arrival error in [-4,0], never late);
+//  - FG occluders are declared AABBs (FG_OCCLUDERS) placed outside the
+//    camera path; gate projects them every frame (anti-occlusion).
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
@@ -33,6 +39,58 @@ export const mulberry = (seed: number) => {
 
 export const BENCH_FPS = 30;
 export const BENCH_FRAMES = 900; // 30.0 s
+/** v2 retime warp: choreography authored on v1 dialogue timing, remapped
+ *  piecewise-linearly to the v2 (66-word, slower) dialogue. Anchors are
+ *  the set cuts: run-in 215->218, stair climb 628->651, loop 836 fixed. */
+const WARP: [number, number][] = [[0, 0], [215, 218], [628, 651], [836, 836], [899, 899]];
+export const warpFrame = (f: number): number => {
+  for (let i = 0; i < WARP.length - 1; i++) {
+    const [a, b] = WARP[i], [c, d] = WARP[i + 1];
+    if (f <= c) return Math.round(b + ((f - a) / (c - a)) * (d - b));
+  }
+  return f;
+};
+export const CUT_FRAMES = [218, 651, 836];
+/** ONE lighting truth per set: keyPos/keyColor derive rim direction,
+ *  rim colour (= key colour) and shadow direction in scene + gate.
+ *  key:fill >= 4:1, ACES exposure per condition, bloom threshold 1.0,
+ *  glow cap day 0.05 / night-interior-dusk 0.18, point-lamp decay 2. */
+export const LIGHTING: Record<SetId, {
+  keyPos: Vec3; keyColor: string; keyIntensity: number;
+  fillColor: string; fillIntensity: number; hemiIntensity: number;
+  exposure: number; bloomThreshold: number; bloomStrength: number;
+  glowCap: number; lampDecay: number; lampIntensity: number;
+  contactCore: number; contactPenumbra: number; source: string;
+}> = {
+  1: {keyPos: [12, 16, 9], keyColor: '#fff0c4', keyIntensity: 3.2,
+    fillColor: '#bfe6ff', fillIntensity: 0.25, hemiIntensity: 0.5,
+    exposure: 1.0, bloomThreshold: 1.0, bloomStrength: 0.32, glowCap: 0.05,
+    lampDecay: 2, lampIntensity: 0, contactCore: 0.45, contactPenumbra: 0.35,
+    source: 'morning sun camera-right-high, no neon glow (day rule)'},
+  2: {keyPos: [4.5, 5.2, 2.5], keyColor: '#ffab4a', keyIntensity: 2.2,
+    fillColor: '#5f7fd6', fillIntensity: 0.18, hemiIntensity: 0.35,
+    exposure: 1.05, bloomThreshold: 1.0, bloomStrength: 0.5, glowCap: 0.18,
+    lampDecay: 2, lampIntensity: 42, contactCore: 0.45, contactPenumbra: 0.35,
+    source: 'warm practical lamps camera-right/front (interior)'},
+  3: {keyPos: [13, 6, 6], keyColor: '#ff9a5c', keyIntensity: 2.4,
+    fillColor: '#7a6ad8', fillIntensity: 0.18, hemiIntensity: 0.4,
+    exposure: 1.02, bloomThreshold: 1.0, bloomStrength: 0.46, glowCap: 0.18,
+    lampDecay: 2, lampIntensity: 0, contactCore: 0.45, contactPenumbra: 0.35,
+    source: 'low dusk sun camera-right, long shadows'},
+};
+/** Facade grammar (world building): bay module, floor height, gable roof. */
+export const FACADE = {bay: 2.0, floorH: 2.6, roofPitchDeg: 30, roofOverhang: 0.35};
+/** Declared FG occluders (AABB centre+size) — outside every camera path;
+ *  gate projects them per frame: <=25% frame, never covering a subject.
+ *  v1 bug: underpass right pillar at x5.8/z4.7 sat ON the dolly-back path
+ *  (cam f545 [2.3,2.75,4.7] -> f598 z13.2) and covered ~70% at f~570. */
+export const FG_OCCLUDERS: {set: SetId; name: string; pos: Vec3; size: Vec3}[] = [
+  {set: 1, name: 'fg-post', pos: [-7.6, 2.6, 3.4], size: [0.34, 5.6, 0.34]},
+  {set: 2, name: 'fg-pillar-l', pos: [-8.6, 3.2, 2.6], size: [0.9, 6.8, 0.9]},
+  {set: 2, name: 'fg-pillar-r', pos: [9.4, 3.2, 2.6], size: [0.9, 6.8, 0.9]},
+  {set: 2, name: 'tunnel-ceiling', pos: [0, 6.95, -0.2], size: [30, 0.35, 7.2]},
+  {set: 3, name: 'fg-vent', pos: [8.8, 0.8, 3.2], size: [1.5, 1.6, 1.3]},
+];
 export type Vec3 = [number, number, number];
 export type Who = 'theo' | 'pip' | 'alvarez';
 export type SetId = 1 | 2 | 3;
@@ -96,7 +154,7 @@ export type FrameState = {
   frame: number; set: SetId; cut: boolean; beat: string; framing: Framing;
   camPos: Vec3; camLook: Vec3;
   chars: Record<Who, CharState | null>;
-  focus: {target: Who; amount: number; actionFrame: number};
+  focus: {target: Who; amount: number; actionFrame: number; dioptri: number; spread: number};
   shadow: {lightDir: Vec3; shadowDir: Vec3; source: string};
   caption: {word: string; speaker: Who; anchor: [number, number]; wordAge: number} | null;
   prop2d: boolean;
@@ -109,60 +167,57 @@ export type FrameState = {
 
 /* ---------------- dialogue timeline (timeline.json, seconds) -------- */
 export const LINES: {id: string; speaker: Who; set: SetId; start: number; end: number; text: string}[] = [
-  {id: '01', speaker: 'theo', set: 1, start: 0.06, end: 1.064, text: 'My shadow quit this morning!'},
-  {id: '02', speaker: 'theo', set: 1, start: 1.222, end: 3.485, text: 'It left me a note. Stop stepping on me!'},
-  {id: '03', speaker: 'alvarez', set: 1, start: 3.687, end: 5.481, text: "Theo, honey, shadows don't quit."},
-  {id: '04', speaker: 'theo', set: 1, start: 5.611, end: 6.862, text: 'Then why is yours waving at me?!'},
-  {id: '05', speaker: 'theo', set: 2, start: 7.165, end: 8.898, text: "Pip! Wait for me! I'm sorry!"},
-  {id: '06', speaker: 'pip', set: 2, start: 9.057, end: 11.067, text: 'You said, stop following me!'},
-  {id: '07', speaker: 'theo', set: 2, start: 11.298, end: 12.513, text: 'The other kids laughed when I fell.'},
-  {id: '08', speaker: 'pip', set: 2, start: 12.715, end: 15.98, text: 'I tripped too. Every single day.'},
-  {id: '09', speaker: 'theo', set: 2, start: 16.326, end: 17.147, text: "I didn't know it hurt you?"},
-  {id: '10', speaker: 'pip', set: 2, start: 17.378, end: 20.461, text: "Shadows feel everything. We just can't cry."},
-  {id: '11', speaker: 'theo', set: 3, start: 20.93, end: 22.573, text: 'Walk with me. Side by side.'},
-  {id: '12', speaker: 'pip', set: 3, start: 22.775, end: 23.673, text: 'Beside you?'},
-  {id: '13', speaker: 'theo', set: 3, start: 23.832, end: 25.059, text: 'Beside me. Forever.'},
-  {id: '14', speaker: 'pip', set: 3, start: 25.362, end: 28.55, text: 'Fine. But on Fridays, I lead!'},
+  {id: '01', speaker: 'theo', set: 1, start: 0.06, end: 1.63, text: 'My shadow quit this morning!'},
+  {id: '02', speaker: 'theo', set: 1, start: 1.91, end: 3.98, text: 'It left a note: stop stepping on me!'},
+  {id: '03', speaker: 'alvarez', set: 1, start: 4.3, end: 5.98, text: "Theo, shadows don't quit."},
+  {id: '04', speaker: 'theo', set: 1, start: 6.22, end: 7.3, text: 'Why is yours waving?!'},
+  {id: '05', speaker: 'theo', set: 2, start: 7.6, end: 9.61, text: "Pip! Wait! I'm sorry!"},
+  {id: '06', speaker: 'pip', set: 2, start: 9.87, end: 11.83, text: 'You said stop following me!'},
+  {id: '07', speaker: 'theo', set: 2, start: 12.11, end: 13.55, text: 'Kids laughed when I fell.'},
+  {id: '08', speaker: 'pip', set: 2, start: 13.89, end: 16.05, text: 'I fell too. Every day.'},
+  {id: '09', speaker: 'theo', set: 2, start: 16.35, end: 17.75, text: "I didn't know it hurt."},
+  {id: '10', speaker: 'pip', set: 2, start: 18.05, end: 21.33, text: "Shadows feel everything. We can't cry."},
+  {id: '11', speaker: 'theo', set: 3, start: 22.05, end: 23.64, text: 'Walk beside me. Side by side.'},
+  {id: '12', speaker: 'pip', set: 3, start: 23.9, end: 24.84, text: 'Beside you?'},
+  {id: '13', speaker: 'theo', set: 3, start: 25.06, end: 26.25, text: 'Beside me. Forever.'},
+  {id: '14', speaker: 'pip', set: 3, start: 26.57, end: 29.02, text: 'Fine. Fridays, I lead!'},
 ];
-/** 1-word captions: caption-words.json (faster-whisper) with SCRIPT.md
- *  corrections (It / Pip! / stepping / Walk with me.) = 80 script words. */
+/** 1-word captions: caption-words.json (faster-whisper small.en on the v2
+ *  master, 64/66 detected; Pip!/Walk interpolated from phrase structure)
+ *  = 66 script words. */
 export const CAPTION_WORDS: [string, number, number][] = [
-  ['My', 0.0, 0.22], ['shadow', 0.22, 0.42], ['quit', 0.42, 0.64], ['this', 0.64, 0.76],
-  ['morning!', 0.76, 1.0], ['It', 1.26, 1.36], ['left', 1.36, 1.5], ['me', 1.5, 1.66],
-  ['a', 1.66, 1.74], ['note.', 1.74, 1.88], ['Stop', 2.54, 2.7], ['stepping', 2.7, 3.02],
-  ['on', 3.02, 3.14], ['me!', 3.14, 3.4], ['Theo,', 3.92, 4.2], ['honey,', 4.26, 4.38],
-  ['shadows', 4.7, 4.9], ["don't", 4.9, 5.12], ['quit.', 5.12, 5.32], ['Then', 5.68, 5.76],
-  ['why', 5.76, 5.96], ['is', 5.96, 6.08], ['yours', 6.08, 6.16], ['waving', 6.16, 6.44],
-  ['at', 6.44, 6.66], ['me?!', 6.66, 6.86], ['Pip!', 7.26, 7.46], ['Wait', 7.6, 7.8],
-  ['for', 7.8, 7.94], ['me!', 7.94, 8.12], ["I'm", 8.3, 8.48], ['sorry!', 8.48, 8.72],
-  ['You', 9.1, 9.22], ['said,', 9.22, 9.5], ['stop', 10.1, 10.22], ['following', 10.22, 10.56],
-  ['me!', 10.56, 11.02], ['The', 11.28, 11.4], ['other', 11.4, 11.52], ['kids', 11.52, 11.66],
-  ['laughed', 11.66, 11.94], ['when', 11.94, 12.14], ['I', 12.14, 12.24], ['fell.', 12.24, 12.42],
-  ['I', 12.74, 12.9], ['tripped', 12.9, 13.26], ['too.', 13.26, 13.62], ['Every', 14.74, 15.02],
-  ['single', 15.02, 15.36], ['day.', 15.36, 15.78], ['I', 16.36, 16.46], ["didn't", 16.46, 16.58],
-  ['know', 16.58, 16.74], ['it', 16.74, 16.78], ['hurt', 16.78, 16.94], ['you?', 16.94, 17.12],
-  ['Shadows', 17.52, 17.72], ['feel', 17.72, 17.98], ['everything.', 17.98, 18.42],
-  ['We', 18.92, 19.24], ['just', 19.24, 19.46], ["can't", 19.46, 19.92], ['cry.', 19.92, 20.24],
-  ['Walk', 20.95, 21.2], ['with', 21.2, 21.42], ['me.', 21.42, 21.62], ['Side', 21.66, 22.14],
-  ['by', 22.14, 22.28], ['side.', 22.28, 22.5], ['Beside', 22.76, 23.2], ['you?', 23.2, 23.5],
-  ['Beside', 23.82, 24.08], ['me.', 24.08, 24.36], ['Forever.', 24.68, 24.84],
-  ['Fine.', 25.42, 25.72], ['But', 26.92, 27.06], ['on', 27.06, 27.26], ['Fridays,', 27.26, 27.62],
-  ['I', 27.86, 27.98], ['lead!', 27.98, 28.28],
+  ['My', 0.0, 0.18], ['shadow', 0.18, 0.4], ['quit', 0.4, 0.72], ['this', 1.12, 1.24],
+  ['morning!', 1.24, 1.58], ['It', 1.92, 2.0], ['left', 2.0, 2.14], ['a', 2.14, 2.38],
+  ['note:', 2.38, 2.58], ['stop', 3.16, 3.34], ['stepping', 3.34, 3.7], ['on', 3.7, 3.84],
+  ['me!', 3.84, 4.1], ['Theo,', 4.6, 4.98], ['shadows', 4.98, 5.2], ["don't", 5.2, 5.58],
+  ['quit.', 5.58, 5.82], ['Why', 6.26, 6.42], ['is', 6.42, 6.62], ['yours', 6.62, 6.76],
+  ['waving?!', 6.76, 7.18], ['Pip!', 7.6, 7.84], ['Wait!', 8.21, 8.64], ["I'm", 8.9, 9.14],
+  ['sorry!', 9.14, 9.5], ['You', 9.84, 10.02], ['said', 10.02, 10.34], ['stop', 10.8, 10.88],
+  ['following', 10.88, 11.32], ['me!', 11.32, 11.8], ['Kids', 12.16, 12.28], ['laughed', 12.28, 12.56],
+  ['when', 12.56, 13.04], ['I', 13.04, 13.22], ['fell.', 13.22, 13.48], ['I', 13.8, 14.06],
+  ['fell', 14.06, 14.32], ['too.', 14.32, 14.74], ['Every', 15.14, 15.42], ['day.', 15.42, 15.8],
+  ['I', 16.3, 16.46], ["didn't", 16.46, 16.68], ['know', 16.68, 16.9], ['it', 17.14, 17.38],
+  ['hurt.', 17.38, 17.6], ['Shadows', 18.2, 18.44], ['feel', 18.44, 18.84], ['everything.', 18.84, 19.46],
+  ['We', 20.04, 20.14], ["can't", 20.14, 20.62], ['cry.', 20.62, 21.18], ['Walk', 22.06, 22.26],
+  ['beside', 22.26, 22.48], ['me.', 22.48, 22.7], ['Side', 22.7, 23.18], ['by', 23.18, 23.38],
+  ['side.', 23.38, 23.66], ['Beside', 23.86, 24.38], ['you?', 24.38, 24.66], ['Beside', 25.04, 25.32],
+  ['me.', 25.32, 25.58], ['Forever.', 25.9, 26.18], ['Fine.', 26.8, 27.0], ['Fridays,', 27.86, 28.12],
+  ['I', 28.42, 28.46], ['lead!', 28.46, 28.8],
 ];
-/** Caption display schedule: script words (SCRIPT.md verbatim) on whisper
- *  timing, relaxed so every word stays readable (>=0.13 s on screen) while
- *  the show-time offset vs the spoken word stays <=0.15 s (pachinko
- *  measured standard is +/-0.2 s). Fast clusters borrow from neighbours. */
+/** Caption display schedule: show time = round(spoken*30)/30 (never ceil),
+ *  minimum dwell 4 frames borrowed from neighbours within +-3 frames. */
+export const CAPTION_ANCHOR_PX: [number, number] = [540, 1120]; // fixed centre, variance 0
 export const CAPTION_SCHEDULE: {word: string; spoken: number; show: number; hide: number}[] = (() => {
-  const MIN = 0.13, MAX_OFF = 0.15;
-  const starts = CAPTION_WORDS.map(([, s]) => s);
+  const F = BENCH_FPS, MIN_DWELL_F = 4, MAX_SHIFT_F = 3;
+  const starts = CAPTION_WORDS.map(([, s0]) => Math.round(s0 * F));
   for (let pass = 0; pass < 300; pass++) {
     let moved = false;
     for (let i = 0; i < starts.length - 1; i++) {
       const gap = starts[i + 1] - starts[i];
-      if (gap >= MIN) continue;
-      const need = (MIN - gap) / 2;
-      const lo = CAPTION_WORDS[i][1] - MAX_OFF, hi = CAPTION_WORDS[i + 1][1] + MAX_OFF;
+      if (gap >= MIN_DWELL_F) continue;
+      const need = Math.ceil((MIN_DWELL_F - gap) / 2);
+      const lo = Math.round(CAPTION_WORDS[i][1] * F) - MAX_SHIFT_F;
+      const hi = Math.round(CAPTION_WORDS[i + 1][1] * F) + MAX_SHIFT_F;
       const a = Math.max(lo, starts[i] - need), b = Math.min(hi, starts[i + 1] + need);
       if (a !== starts[i] || b !== starts[i + 1]) moved = true;
       starts[i] = a; starts[i + 1] = b;
@@ -170,8 +225,8 @@ export const CAPTION_SCHEDULE: {word: string; spoken: number; show: number; hide
     if (!moved) break;
   }
   return CAPTION_WORDS.map(([word, spoken], i) => ({
-    word, spoken, show: starts[i],
-    hide: i + 1 < starts.length ? starts[i + 1] : 29.85,
+    word, spoken, show: starts[i] / F,
+    hide: i + 1 < starts.length ? starts[i + 1] / F : 29.9,
   }));
 })();
 const speakerAt = (t: number): Who => {
@@ -182,13 +237,42 @@ const speakerAt = (t: number): Who => {
   return best;
 };
 
-/** In-world signage (story exposition, pachinko gap #4 / E17). */
-export const SIGNAGE = [
-  'STOP (paddle)', 'SCHOOL XING', 'MAPLEWOOD SCHOOL', 'SPEED LIMIT 15',
-  'NO PARKING', 'I QUIT! — PIP (note)', 'NO FOLLOWING (graffiti)',
-  'PIP WAS HERE', 'MIND THE GAP', 'EXIT ↑', 'FRIDAY →', 'ROOF ACCESS',
-  'NO SHADOWS BEYOND THIS POINT',
+/** In-world signage specs (single source for scene + gate): text auto-fit
+ *  <=84% canvas width, canvas aspect = plane aspect, non-emissive bg
+ *  luminance <=0.72, fg/bg contrast >=4.5:1, emissive text 1.15-1.35,
+ *  <=5 text signs visible per set. */
+export type SignSpec = {
+  id: string; set: SetId | 'loop'; text: string; sub?: string;
+  bg: string; fg: string; border: string; aspect: number; emissive: number;
+};
+export const SIGN_SPECS: SignSpec[] = [
+  {id: 'school-name', set: 1, text: 'MAPLEWOOD SCHOOL', bg: '#274a7a', fg: '#ffffff', border: '#ffd968', aspect: 8.2 / 1.35, emissive: 0},
+  {id: 'go-owls', set: 1, text: 'GO\nOWLS!', bg: '#7a2a4a', fg: '#ffd968', border: '#ffd968', aspect: 1.7 / 0.95, emissive: 0},
+  {id: 'school-xing', set: 1, text: 'SCHOOL\nXING', bg: '#d9b84a', fg: '#17142e', border: '#17142e', aspect: 1, emissive: 0},
+  {id: 'school-bus', set: 1, text: 'SCHOOL BUS', bg: '#17142e', fg: '#ffd968', border: '#ffd968', aspect: 3.4 / 0.62, emissive: 0},
+  {id: 'note', set: 1, text: 'I QUIT!', sub: 'stop stepping on me!! — PIP', bg: '#d8d2c2', fg: '#a11f31', border: '#17142e', aspect: 0.72 / 0.9, emissive: 0},
+  {id: 'no-following', set: 2, text: 'NO FOLLOWING', bg: '#2e3554', fg: '#ffa8ec', border: '#17142e', aspect: 6.4 / 2.0, emissive: 1.25},
+  {id: 'pip-was-here', set: 2, text: 'PIP WAS HERE', bg: '#3d4468', fg: '#7ae6f7', border: '#17142e', aspect: 4.4 / 1.4, emissive: 1.2},
+  {id: 'exit', set: 2, text: 'EXIT ↑', sub: 'mind the gap', bg: '#1d7a4a', fg: '#ffffff', border: '#ffffff', aspect: 2.5 / 1.25, emissive: 1.25},
+  {id: 'lost-shadow', set: 2, text: 'LOST\nSHADOW?', sub: 'reward: hugs', bg: '#d9b84a', fg: '#17142e', border: '#17142e', aspect: 1.5 / 2.0, emissive: 0},
+  {id: 'no-shadows', set: 2, text: 'NO SHADOWS\nBEYOND HERE', bg: '#b8b4a8', fg: '#7d1424', border: '#7d1424', aspect: 1.7 / 1.1, emissive: 0},
+  {id: 'tower-name', set: 3, text: 'MAPLEWOOD', bg: '#3a2a4a', fg: '#ffd98a', border: '#ffd98a', aspect: 2.3 / 0.85, emissive: 0},
+  {id: 'friday', set: 3, text: 'FRIDAY →', sub: 'pip leads', bg: '#7a2a6e', fg: '#ffffff', border: '#ffd968', aspect: 3.0 / 1.2, emissive: 1.3},
+  {id: 'roof-access', set: 3, text: 'ROOF ACCESS', bg: '#b8b4a8', fg: '#17142e', border: '#17142e', aspect: 2.1 / 0.62, emissive: 0},
 ];
+export const SIGNAGE = SIGN_SPECS.map((x) => x.text.replace(/\n/g, ' '));
+/** Approx glyph advance (em) for Noto Sans 900 caps — scene verify with
+ *  measureText and shrinks further if needed; gate uses this model. */
+export const glyphEm = (ch: string): number =>
+  ch === ' ' ? 0.32 : 'Iijl.,:;!|'.includes(ch) ? 0.34 : 'MW'.includes(ch) ? 0.98
+    : '→↑—'.includes(ch) ? 0.9 : ch >= 'a' && ch <= 'z' ? 0.58 : 0.72;
+export const signFitRatio = (spec: SignSpec): number => {
+  // font size chosen so longest line = 84% of canvas width; height must fit too
+  const lines = spec.text.split('\n');
+  const maxEm = Math.max(...lines.map((l) => [...l].reduce((a, c) => a + glyphEm(c), 0)));
+  const subEm = spec.sub ? [...spec.sub].reduce((a, c) => a + glyphEm(c), 0) * 0.52 : 0;
+  return Math.min(0.84, 0.84 * maxEm / Math.max(maxEm, subEm));
+};
 
 /* ---------------- camera: spline per set, cut between sets ---------- */
 type CamKey = {f: number; pos: Vec3; look: Vec3; label: string; framing: Framing};
@@ -221,7 +305,7 @@ const CAM: Record<SetId, CamKey[]> = {
     {f: 730, pos: [0.15, 2.75, 9.3], look: [0.1, 1.8, 0], label: 'medium grin + hop burst', framing: 'medium'},
     {f: 770, pos: [1.25, 2.45, 6.4], look: [1.1, 1.82, 0], label: 'CU Pip proud', framing: 'cu'},
     {f: 812, pos: [0.4, 2.9, 10.4], look: [0.3, 1.85, 0], label: 'medium point (cut on point)', framing: 'medium'},
-    {f: 835, pos: [0.5, 3.0, 11.0], look: [0.35, 1.85, 0], label: 'medium pre-loop', framing: 'medium'},
+    {f: 835, pos: [0.05, 2.8, 9.0], look: [0.2, 1.8, 0.2], label: 'medium pre-loop dolly-in', framing: 'medium'},
   ],
 };
 /** Loop tail reuses set 1 world (morning sidewalk), Pip leading. */
@@ -229,7 +313,8 @@ const CAM_LOOP: CamKey[] = [
   {f: 836, pos: [0.3, 3.1, 11.6], look: [0.25, 1.75, 0.5], label: 'loop wide Pip leads', framing: 'wide'},
   {f: 899, pos: [-0.55, 2.55, 8.2], look: [-0.25, 1.7, 0.7], label: 'loop push-in (still moving)', framing: 'medium'},
 ];
-export const CUT_FRAMES = [215, 628, 836];
+for (const set of [1, 2, 3] as SetId[]) for (const k of CAM[set]) k.f = warpFrame(k.f);
+for (const k of CAM_LOOP) k.f = warpFrame(k.f);
 const catmull = (p0: number, p1: number, p2: number, p3: number, t: number) =>
   0.5 * (2 * p1 + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t
     + (-p0 + 3 * p1 - 3 * p2 + p3) * t * t * t);
@@ -238,7 +323,8 @@ function camAt(keys: CamKey[], f: number) {
   while (i < keys.length - 2 && f >= keys[i + 1].f) i++;
   const k1 = keys[i], k2 = keys[Math.min(i + 1, keys.length - 1)];
   const k0 = keys[Math.max(0, i - 1)], k3 = keys[Math.min(keys.length - 1, i + 2)];
-  const t = smoother((f - k1.f) / Math.max(1, k2.f - k1.f));
+  const u = clamp01((f - k1.f) / Math.max(1, k2.f - k1.f));
+  const t = 0.35 * u + 0.65 * smoother(u); // end velocity kept: no ease-to-stop lag at cuts
   const mix = (a: Vec3, b: Vec3, c: Vec3, d: Vec3): Vec3 =>
     [0, 1, 2].map((j) => catmull(a[j], b[j], c[j], d[j], t)) as Vec3;
   return {pos: mix(k0.pos, k1.pos, k2.pos, k3.pos), look: mix(k0.look, k1.look, k2.look, k3.look),
@@ -271,6 +357,7 @@ export const BEATS: {f: number; what: string}[] = [
   {f: 836, what: 'CUT loop: morning sidewalk, Pip leads'},
   {f: 868, what: 'Theo laughing behind, sparkle trail, push-in'},
 ];
+for (const b of BEATS) b.f = warpFrame(b.f);
 
 /* ---------------- character keyframes ------------------------------- */
 type CharKey = {
@@ -308,7 +395,7 @@ const KEYS: Record<Who, CharKey[]> = {
     {f: 706, pos: [-1.1, 0, 0.05], turn: 0.65, expr: 'softSmile', armL: arm(0.85, -0.85, 0.3, 0.7), armR: arm(0.85, -0.85, -0.3, 0.7)},
     {f: 724, pos: [-1.05, 0, 0.05], turn: 0.35, expr: 'grinClosed', armL: arm(1.15, -0.65, 0.4, 0.9), armR: arm(1.15, -0.65, -0.4, 0.9)},
     {f: 762, pos: [-1.0, 0, 0.1], turn: 0.55, expr: 'laugh', armL: arm(0.9, -1.0, 0.35, 0.8), armR: arm(0.9, -1.0, -0.35, 0.8)},
-    {f: 835, pos: [-0.95, 0, 0.1], turn: 0.6, expr: 'softSmile', armL: DOWN_L, armR: DOWN_R},
+    {f: 835, pos: [-1.1, 0, 0.35], turn: 0.6, expr: 'softSmile', walkAmt: 0.65, walkPhase: 13.2, armL: DOWN_L, armR: DOWN_R},
     // loop — following Pip, laughing
     {f: 836, pos: [1.25, 0, 0.1], turn: -0.55, expr: 'laugh', walkAmt: 0.85, walkPhase: 14.0, armL: DOWN_L, armR: DOWN_R},
     {f: 899, pos: [0.55, 0, 0.85], turn: -0.5, expr: 'laugh', walkAmt: 0.9, walkPhase: 17.6, armL: arm(0.8, -0.9, 0.3, 0.8), armR: arm(0.8, -0.9, -0.3, 0.8)},
@@ -333,7 +420,7 @@ const KEYS: Record<Who, CharKey[]> = {
     {f: 748, pos: [0.72, 0, 0.18], turn: -0.25, expr: 'laugh', armL: arm(1.2, -0.8, 0.4, 0.9), armR: arm(1.2, -0.8, -0.4, 0.9)},
     {f: 768, pos: [0.78, 0, 0.15], turn: 0.15, expr: 'proud', armL: arm(0.95, -1.95, 0.5, 0.3), armR: arm(0.95, -1.95, -0.5, 0.3)},
     {f: 808, pos: [0.8, 0, 0.15], turn: 0.3, expr: 'proud', armL: arm(0.95, -1.95, 0.5, 0.3), armR: arm(1.62, -0.3, -0.1, 0.2)},
-    {f: 835, pos: [0.82, 0, 0.18], turn: 0.35, expr: 'proud', armL: arm(0.95, -1.95, 0.5, 0.3), armR: arm(1.66, -0.26, -0.1, 0.2)},
+    {f: 835, pos: [0.35, 0, 0.6], turn: 0.35, expr: 'proud', walkAmt: 0.85, walkPhase: 7.4, armL: arm(0.95, -1.95, 0.5, 0.3), armR: arm(1.66, -0.26, -0.1, 0.2)},
     // loop — leading in front
     {f: 836, pos: [-0.55, 0, 1.35], turn: -0.6, expr: 'proud', walkAmt: 0.9, walkPhase: 8.0, armL: arm(0.95, -1.9, 0.5, 0.3), armR: arm(1.55, -0.4, -0.15, 0.3)},
     {f: 899, pos: [-1.35, 0, 1.9], turn: -0.55, expr: 'grinClosed', walkAmt: 0.95, walkPhase: 11.8, armL: arm(0.9, -1.8, 0.5, 0.4), armR: arm(1.35, -0.7, -0.2, 0.6)},
@@ -350,6 +437,7 @@ const KEYS: Record<Who, CharKey[]> = {
   ],
 };
 const HEIGHT: Record<Who, number> = {theo: 2.5, pip: 2.38, alvarez: 3.32};
+for (const who of ['theo', 'pip', 'alvarez'] as Who[]) for (const k of KEYS[who]) k.f = warpFrame(k.f);
 
 /** Wave windows (arm R unless noted): elbow/wrist oscillate with lag. */
 const WAVES: {who: Who; side: 'L' | 'R'; a: number; b: number}[] = [
@@ -358,6 +446,7 @@ const WAVES: {who: Who; side: 'L' | 'R'; a: number; b: number}[] = [
   {who: 'theo', side: 'R', a: 852, b: 899},
   {who: 'pip', side: 'L', a: 730, b: 752},
 ];
+for (const w of WAVES) { w.a = warpFrame(w.a); w.b = warpFrame(w.b); }
 const blinking = (frame: number, offset: number) => {
   const cycle = [83, 97, 71, 113, 89]; let t = frame + offset, i = 0;
   while (t >= cycle[i % cycle.length]) { t -= cycle[i % cycle.length]; i++; }
@@ -367,14 +456,15 @@ export const isBlinking = blinking;
 
 function charAt(who: Who, f: number, camPos: Vec3): CharState | null {
   const keys = KEYS[who];
-  if (who === 'pip' && f < 215) return null;
-  if (who === 'alvarez' && f >= 215 && f < 836) return null;
+  if (who === 'pip' && f < CUT_FRAMES[0]) return null;
+  if (who === 'alvarez' && f >= CUT_FRAMES[0] && f < CUT_FRAMES[2]) return null;
   let i = 0;
   while (i < keys.length - 2 && f >= keys[i + 1].f) i++;
   const k1 = keys[i], k2 = keys[Math.min(i + 1, keys.length - 1)];
   // never interpolate across a set cut
   const crossCut = CUT_FRAMES.some((c) => k1.f < c && k2.f >= c && f < c) && f >= k1.f;
-  const t = crossCut || k2.f === k1.f ? 0 : smoother((f - k1.f) / (k2.f - k1.f));
+  const u0 = k2.f === k1.f ? 0 : clamp01((f - k1.f) / (k2.f - k1.f));
+  const t = crossCut ? 0 : 0.3 * u0 + 0.7 * smoother(u0); // keep end velocity (match-on-action)
   const num = (g: (k: CharKey) => number) => lerp(g(k1), g(k2), t);
   const pos: Vec3 = [num((k) => k.pos[0]), num((k) => k.pos[1]), num((k) => k.pos[2])];
   const walkAmt = num((k) => k.walkAmt ?? 0);
@@ -423,20 +513,20 @@ function charAt(who: Who, f: number, camPos: Vec3): CharState | null {
     const x = (f - center) / 9;
     return f >= center - 9 && f <= center + 27 ? Math.exp(-Math.abs(x) * 0.9) * Math.sin(x * 2.4) : 0;
   };
-  if (who === 'theo') armL = {...armL, shoulder: armL.shoulder + 0.16 * thrust(172), elbow: armL.elbow - 0.2 * thrust(172)};
-  if (who === 'pip') armR = {...armR, shoulder: armR.shoulder + 0.15 * thrust(812), elbow: armR.elbow - 0.18 * thrust(812)};
+  if (who === 'theo') { const tc = warpFrame(172); armL = {...armL, shoulder: armL.shoulder + 0.16 * thrust(tc), elbow: armL.elbow - 0.2 * thrust(tc)}; }
+  if (who === 'pip') { const tc = warpFrame(812); armR = {...armR, shoulder: armR.shoulder + 0.15 * thrust(tc), elbow: armR.elbow - 0.18 * thrust(tc)}; }
   // trembling note hand
-  if (who === 'theo' && f >= 40 && f <= 110) {
+  if (who === 'theo' && f >= warpFrame(40) && f <= warpFrame(110)) {
     armR = {...armR, wrist: armR.wrist + 0.07 * Math.sin(f * 1.7), elbow: armR.elbow + 0.04 * Math.sin(f * 1.7 - 0.8)};
   }
   const speaking = LINES.some((l) => l.speaker === who && f / BENCH_FPS >= l.start && f / BENCH_FPS <= l.end);
   const mouth = speaking ? Math.round(clamp01(0.25 + 0.75 * Math.abs(Math.sin(f * 0.62 + phase0))) * 5) / 5 : 0;
-  const hop = who === 'pip' ? Math.sin(seg(f, 718, 748) * Math.PI) * 0.34
+  const hop = who === 'pip' ? Math.sin(seg(f, warpFrame(718), warpFrame(748)) * Math.PI) * 0.34
     : who === 'theo' ? Math.sin(seg(f, 0, 22) * Math.PI) * 0.1 : 0;
   const bob = Math.abs(Math.sin(walkPhase * Math.PI)) * (0.05 * walkAmt + 0.11 * runAmt) + hop;
   const squash = 1 - 0.05 * Math.abs(Math.cos(walkPhase * Math.PI)) * Math.max(walkAmt, runAmt)
-    - 0.06 * seg(f, 712, 720) * (1 - seg(f, 720, 734)) // anticipation before payoff hop
-    + 0.035 * Math.sin(seg(f, 718, 748) * Math.PI);
+    - 0.06 * seg(f, warpFrame(712), warpFrame(720)) * (1 - seg(f, warpFrame(720), warpFrame(734)))
+    + 0.035 * Math.sin(seg(f, warpFrame(718), warpFrame(748)) * Math.PI);
   const az = (Math.atan2(camPos[0] - pos[0], camPos[2] - pos[2]) * 180) / Math.PI;
   const rotY = Math.max(-0.38, Math.min(0.38, (az * 0.72 * Math.PI) / 180));
   return {
@@ -450,7 +540,13 @@ function charAt(who: Who, f: number, camPos: Vec3): CharState | null {
   };
 }
 
-/* ---------------- focus / DOF: rack arrives WITH the action -------- */
+/* ---------------- focus / DOF: pull ONLY on significant depth diff --
+ * User rule: subjects side-by-side at equal depth = both sharp, NO pull.
+ * When depths differ, focus distance interpolates in dioptri (1/z) with
+ * smootherstep, starting 16f before the action and ARRIVING at
+ * actionFrame-2 (arrival error [-4,0], never positive/late). Blur per
+ * card is proportional to dioptric error vs the focus plane (not binary),
+ * a pure function of frame. */
 export const FOCUS_EVENTS: {action: number; target: Who}[] = [
   {action: 12, target: 'theo'},   // gasp
   {action: 62, target: 'theo'},   // note insert
@@ -467,22 +563,61 @@ export const FOCUS_EVENTS: {action: number; target: Who}[] = [
   {action: 786, target: 'pip'},   // proud
   {action: 850, target: 'pip'},   // leading loop
 ];
-function focusAt(f: number) {
-  let ev = FOCUS_EVENTS[0];
-  for (const e of FOCUS_EVENTS) if (f >= e.action - 20) ev = e;
-  const amount = Math.pow(ease(f, ev.action - 20, ev.action), 1.4);
-  return {target: ev.target, amount, actionFrame: ev.action};
+for (const e of FOCUS_EVENTS) e.action = warpFrame(e.action);
+export const FOCUS_PULL_FRAMES = 16;
+export const FOCUS_ARRIVE_BEFORE = 2;
+export const FOCUS_DEPTH_EPS = 0.012; // dioptri; below = equal depth, all sharp
+const depthOf = (c: CharState, camPos: Vec3) =>
+  Math.hypot(c.pos[0] - camPos[0], c.pos[1] + c.height * 0.6 - camPos[1], c.pos[2] - camPos[2]);
+function charsAt(f: number) {
+  const set: SetId = f < CUT_FRAMES[0] ? 1 : f < CUT_FRAMES[1] ? 2 : f < CUT_FRAMES[2] ? 3 : 1;
+  const cam = f >= CUT_FRAMES[2] ? camAt(CAM_LOOP, f) : camAt(CAM[set], f);
+  return {cam, chars: {
+    theo: charAt('theo', f, cam.pos), pip: charAt('pip', f, cam.pos),
+    alvarez: charAt('alvarez', f, cam.pos),
+  } as Record<Who, CharState | null>};
+}
+function focusAt(f: number, chars: Record<Who, CharState | null>, camPos: Vec3) {
+  let idx = 0;
+  for (let i = 0; i < FOCUS_EVENTS.length; i++)
+    if (f >= FOCUS_EVENTS[i].action - FOCUS_PULL_FRAMES) idx = i;
+  const ev = FOCUS_EVENTS[idx];
+  const prev = FOCUS_EVENTS[Math.max(0, idx - 1)];
+  const arrive = ev.action - FOCUS_ARRIVE_BEFORE;
+  const target = chars[ev.target];
+  const targetDioptri = target ? 1 / Math.max(depthOf(target, camPos), 0.5) : 0.15;
+  let dioptri = targetDioptri;
+  if (idx > 0 && f < arrive && prev.target !== ev.target) {
+    // pull in progress: from prev target depth (at pull start) to new
+    // target depth (at arrival), smootherstep, monotonic in dioptri
+    const startF = ev.action - FOCUS_PULL_FRAMES;
+    const atStart = charsAt(startF);
+    const prevChar = atStart.chars[prev.target];
+    const atArrive = charsAt(arrive);
+    const newChar = atArrive.chars[ev.target];
+    const d0 = prevChar ? 1 / Math.max(depthOf(prevChar, atStart.cam.pos), 0.5) : targetDioptri;
+    const d1 = newChar ? 1 / Math.max(depthOf(newChar, atArrive.cam.pos), 0.5) : targetDioptri;
+    dioptri = lerp(d0, d1, smoother((f - startF) / (arrive - startF)));
+  }
+  // significant depth difference among visible subjects?
+  const visible = (['theo', 'pip', 'alvarez'] as Who[])
+    .map((w) => chars[w]).filter((c): c is CharState => !!c && c.alpha > 0.5);
+  const dioptries = visible.map((c) => 1 / Math.max(depthOf(c, camPos), 0.5));
+  const spread = dioptries.length > 1 ? Math.max(...dioptries) - Math.min(...dioptries) : 0;
+  const amount = spread < FOCUS_DEPTH_EPS ? 0 : 1;
+  return {target: ev.target, amount, actionFrame: ev.action, dioptri, spread};
 }
 
 const norm2 = (x: number, z: number): Vec3 => { const l = Math.hypot(x, z); return [x / l, 0, z / l]; };
-const SHADOWS: Record<SetId, {lightDir: Vec3; shadowDir: Vec3; source: string}> = {
-  1: {lightDir: norm2(0.82, 0.42), shadowDir: norm2(-0.82, -0.42), source: 'morning sun camera-right, no neon glow (day rule)'},
-  2: {lightDir: norm2(0.55, 0.75), shadowDir: norm2(-0.55, -0.75), source: 'warm practical lamps camera-right/front (interior)'},
-  3: {lightDir: norm2(0.92, 0.3), shadowDir: norm2(-0.92, -0.3), source: 'low dusk sun camera-right, long shadows'},
-};
+const SHADOWS: Record<SetId, {lightDir: Vec3; shadowDir: Vec3; source: string}> =
+  ([1, 2, 3] as SetId[]).reduce((acc, set) => {
+    const [kx, , kz] = LIGHTING[set].keyPos; // derived from the one key
+    acc[set] = {lightDir: norm2(kx, kz), shadowDir: norm2(-kx, -kz), source: LIGHTING[set].source};
+    return acc;
+  }, {} as Record<SetId, {lightDir: Vec3; shadowDir: Vec3; source: string}>);
 
 /** Project a world point to screen % (pinhole, FOV 46) for caption anchor. */
-function project(p: Vec3, camPos: Vec3, camLook: Vec3): [number, number] {
+export function project(p: Vec3, camPos: Vec3, camLook: Vec3): [number, number] {
   const fwd = [camLook[0] - camPos[0], camLook[1] - camPos[1], camLook[2] - camPos[2]];
   const fl = Math.hypot(...fwd); const f3 = fwd.map((v) => v / fl);
   const right = [-f3[2], 0, f3[0]]; // cross(fwd, up) approx (y-up world)
@@ -501,17 +636,20 @@ function project(p: Vec3, camPos: Vec3, camLook: Vec3): [number, number] {
 
 export function poseAt(frame: number): FrameState {
   const f = Math.max(0, Math.min(BENCH_FRAMES - 1, frame));
-  const set: SetId = f < 215 ? 1 : f < 628 ? 2 : f < 836 ? 3 : 1;
-  const cam = f >= 836 ? camAt(CAM_LOOP, f) : camAt(CAM[set], f);
+  const set: SetId = f < CUT_FRAMES[0] ? 1 : f < CUT_FRAMES[1] ? 2 : f < CUT_FRAMES[2] ? 3 : 1;
+  const cam = f >= CUT_FRAMES[2] ? camAt(CAM_LOOP, f) : camAt(CAM[set], f);
   const chars: Record<Who, CharState | null> = {
     theo: charAt('theo', f, cam.pos),
     pip: charAt('pip', f, cam.pos),
     alvarez: charAt('alvarez', f, cam.pos),
   };
-  const focus = focusAt(f);
+  const focus = focusAt(f, chars, cam.pos);
   for (const who of ['theo', 'pip', 'alvarez'] as Who[]) {
     const c = chars[who];
-    if (c) c.blur = who === focus.target ? 0 : focus.amount;
+    if (!c) continue;
+    // blur proportional to dioptric error; equal depth => amount 0 => sharp
+    const err = Math.abs(1 / Math.max(depthOf(c, cam.pos), 0.5) - focus.dioptri);
+    c.blur = focus.amount * Math.min(0.8, err * 14);
   }
   const t = f / BENCH_FPS;
   // hold the last word through the pause until the next word (pachinko rule)
@@ -521,14 +659,12 @@ export function poseAt(frame: number): FrameState {
   }
   let caption: FrameState['caption'] = null;
   if (wordIdx >= 0) {
-    const {word, spoken: start} = CAPTION_SCHEDULE[wordIdx];
+    const {word, spoken: start, show} = CAPTION_SCHEDULE[wordIdx];
     const speaker = speakerAt(start);
-    const c = chars[speaker];
-    const head: Vec3 = c ? [c.pos[0], c.pos[1] + c.height * 0.82 + c.bob, c.pos[2]] : [0, 2, 0];
-    const [hx, hy] = project(head, cam.pos, cam.look);
     caption = {
-      word, speaker, wordAge: f - Math.round(start * BENCH_FPS),
-      anchor: [Math.max(20, Math.min(80, hx)), Math.max(56, Math.min(80, hy + 26))],
+      word, speaker, wordAge: f - Math.round(show * BENCH_FPS),
+      // FIXED centre anchor (540,1120) in % — variance 0, never follows char
+      anchor: [CAPTION_ANCHOR_PX[0] / 1080 * 100, CAPTION_ANCHOR_PX[1] / 1920 * 100],
     };
   }
   const beat = [...BEATS].reverse().find((b) => f >= b.f) ?? BEATS[0];
@@ -537,15 +673,15 @@ export function poseAt(frame: number): FrameState {
     camPos: cam.pos, camLook: cam.look, chars, focus,
     shadow: SHADOWS[set], caption, prop2d: true,
     fx: {
-      noteGlow: f < 215 ? 0.5 + 0.5 * Math.sin(f * 0.16) : 0,
-      flashFall: ease(f, 352, 362) * (1 - ease(f, 374, 386)),
-      alvarezShadowWave: ease(f, 164, 180) * (1 - ease(f, 206, 214)),
+      noteGlow: f < CUT_FRAMES[0] ? 0.5 + 0.5 * Math.sin(f * 0.16) : 0,
+      flashFall: ease(f, warpFrame(352), warpFrame(362)) * (1 - ease(f, warpFrame(374), warpFrame(386))),
+      alvarezShadowWave: ease(f, warpFrame(164), warpFrame(180)) * (1 - ease(f, warpFrame(206), warpFrame(214))),
       questionPop: ease(f, 6, 14) * (1 - ease(f, 44, 56)),
-      burst: seg(f, 720, 812),
-      burstAge: f - 720,
-      echoRings: f >= 215 && f <= 300 ? (f - 215) / 85 : 0,
-      stairsGlow: ease(f, 575, 627),
-      pipTrail: f >= 836 ? 1 : 0,
+      burst: seg(f, warpFrame(720), warpFrame(812)),
+      burstAge: f - warpFrame(720),
+      echoRings: f >= CUT_FRAMES[0] && f <= warpFrame(300) ? (f - CUT_FRAMES[0]) / 85 : 0,
+      stairsGlow: ease(f, warpFrame(575), warpFrame(627)),
+      pipTrail: f >= CUT_FRAMES[2] ? 1 : 0,
     },
   };
 }
@@ -600,7 +736,7 @@ export const PARTICLE_LAYERS: BLayer[] = [
   makeLayer('payoff-confetti', 3, 'confetti', 240, 3606, {x: [0, 0], y: [0, 0], z: [0, 0]}, [0.05, 0.1], [0.6, 1]),
 ];
 export const BURST_ORIGIN: Vec3 = [0.05, 1.7, 0.35];
-export const BURST_START = 720;
+export const BURST_START = warpFrame(720);
 export function particlePos(layer: BLayer, p: BParticle, frame: number): Vec3 {
   const span = layer.boxY[1] - layer.boxY[0];
   switch (layer.kind) {

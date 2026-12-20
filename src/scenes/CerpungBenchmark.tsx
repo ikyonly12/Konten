@@ -15,9 +15,10 @@ import * as THREE from 'three';
 import {Halo, PALETTES, Post, Sky, radialTexture} from './CerpungStoryTest';
 import {plasterTex, shingleTex, stoneTex, woodTex} from './CerpungV3';
 import {
-  BLayer, BENCH_FPS, BENCH_FRAMES, CARD_H, CARD_W, CharState, Expr,
-  FrameState, PARTICLE_LAYERS, SetId, Who, fkPoints, isBlinking,
-  particleAlpha, particlePos, poseAt,
+  BLayer, BENCH_FPS, BENCH_FRAMES, CARD_H, CARD_W, CharState, CUT_FRAMES,
+  Expr, FACADE, FG_OCCLUDERS, FrameState, LIGHTING, PARTICLE_LAYERS,
+  SIGN_SPECS, SetId, SignSpec, Who, fkPoints, glyphEm, isBlinking,
+  particleAlpha, particlePos, poseAt, warpFrame,
 } from './cerpungBenchmarkData';
 import {clamp01, lerp, mulberry32} from '../lib/rng';
 
@@ -311,8 +312,8 @@ function drawProp(c: CanvasRenderingContext2D, s: CharState, frame: number) {
   const {w, handAng} = fkPoints('R', s.armR);
   if (s.prop === 'note') {
     c.save(); c.translate(w.x + 26, w.y + 44); c.rotate(-0.14 + Math.sin(frame * 1.7) * 0.02);
-    rr(c, -72, -88, 144, 176, 10); fs(c, '#fff6dc', 9);
-    c.fillStyle = '#c93b4a'; c.font = '900 40px "Noto Sans", sans-serif';
+    rr(c, -72, -88, 144, 176, 10); fs(c, '#d8d2c2', 9); // albedo cap, never blown out
+    c.fillStyle = '#a11f31'; c.font = '900 40px "Noto Sans", sans-serif';
     c.textAlign = 'center'; c.fillText('I QUIT!', 0, -30);
     c.fillStyle = '#33406e'; c.font = '700 25px "Noto Sans", sans-serif';
     c.fillText('stop stepping', 0, 8); c.fillText('on me!!', 0, 40);
@@ -485,49 +486,39 @@ function charTexture(s: CharState, frame: number): THREE.CanvasTexture {
   const key = ['bench', s.who, s.expr, q(s.turn), q(s.armL.shoulder), q(s.armL.elbow), q(s.armL.wrist),
     q(s.armR.shoulder), q(s.armR.elbow), q(s.armR.wrist), s.mouth.toFixed(2), s.prop,
     Math.round(s.walkPhase * 6), Math.round(s.crouch * 4), Math.round(frame / 3),
-    Math.round(s.blur * 4)].join('|');
+    Math.round(s.blur * 20)].join('|');
   return canvasTex(key, W, H, (c) => {
     if (s.blur > 0.04) {
       const tmp = document.createElement('canvas'); tmp.width = W; tmp.height = H;
       drawCharacter(tmp.getContext('2d')!, s, frame);
-      c.filter = `blur(${(s.blur * 6).toFixed(1)}px)`;
+      c.filter = `blur(${(s.blur * 7).toFixed(1)}px)`; // CoC proportional to dioptric error
       c.drawImage(tmp, 0, 0);
     } else drawCharacter(c, s, frame);
   });
 }
 
 /* ================= rim card character in world ================= */
-const RIM: Record<SetId, Record<Who, {rim: string; glow: number; tint: string; tintAmt: number; rimAmt: number}>> = {
-  1: { // bright morning: NO neon glow, subtle cool rim only (day rule)
-    theo: {rim: '#7ae6f7', glow: 0.04, tint: '#fff2d8', tintAmt: 0.05, rimAmt: 0.38},
-    pip: {rim: '#ff4fd8', glow: 0.14, tint: '#ffe9f8', tintAmt: 0.05, rimAmt: 0.7},
-    alvarez: {rim: '#ffe2b8', glow: 0.04, tint: '#fff2d8', tintAmt: 0.05, rimAmt: 0.38},
-  },
-  2: { // warm interior practicals vs cool fill: two-temperature
-    theo: {rim: '#2fd4ec', glow: 0.2, tint: '#ffb066', tintAmt: 0.14, rimAmt: 0.8},
-    pip: {rim: '#ff4fd8', glow: 0.34, tint: '#ff9a6b', tintAmt: 0.1, rimAmt: 0.8},
-    alvarez: {rim: '#ffab4a', glow: 0.18, tint: '#ffb066', tintAmt: 0.14, rimAmt: 0.8},
-  },
-  3: { // dusk: orange rim from low sun, purple fill
-    theo: {rim: '#ff9a5c', glow: 0.22, tint: '#ff8a6b', tintAmt: 0.1, rimAmt: 0.86},
-    pip: {rim: '#ff7a3c', glow: 0.3, tint: '#c89ad8', tintAmt: 0.1, rimAmt: 0.82},
-    alvarez: {rim: '#ff9a5c', glow: 0.2, tint: '#ff8a6b', tintAmt: 0.1, rimAmt: 0.86},
-  },
-};
+/* Rim/glow derived from the ONE key per set (LIGHTING): rim colour = key
+ * colour, rim direction from keyPos, glow <= glowCap (day .05, night .18).
+ * Character identity stays in the card art, not in a second light. */
+const RIM_AMT: Record<SetId, number> = {1: 0.42, 2: 0.8, 3: 0.84};
 const Character: React.FC<{s: CharState; frame: number; set: SetId;
   shadowDir: [number, number, number]}> = ({s, frame, set, shadowDir}) => {
   const tex = charTexture(s, frame);
   const shadowTex = useMemo(() => radialTexture('rgba(6,8,28,0.95)', 'rgba(6,8,28,0)'), []);
   const h = s.height * (1 - s.crouch * 0.23);
   const w = h * (W / H);
-  const style = RIM[set][s.who];
-  const rimDir: [number, number] = [1, 0.45]; // dominant light camera-right every set
+  const light = LIGHTING[set];
+  const rimDir: [number, number] = (() => {
+    const [kx, ky] = light.keyPos; const l = Math.hypot(kx, ky);
+    return [kx / l, ky / l];
+  })();
   const mat = useMemo(() => new THREE.ShaderMaterial({
     uniforms: {
-      uMap: {value: tex}, uRim: {value: new THREE.Color(style.rim).multiplyScalar(1.22)},
+      uMap: {value: tex}, uRim: {value: new THREE.Color(light.keyColor).multiplyScalar(1.18)},
       uDir: {value: new THREE.Vector2(rimDir[0], rimDir[1])},
-      uTint: {value: new THREE.Color(style.tint)}, uTintAmt: {value: style.tintAmt},
-      uRimAmt: {value: style.rimAmt},
+      uTint: {value: new THREE.Color(light.keyColor)}, uTintAmt: {value: set === 1 ? 0.05 : 0.11},
+      uRimAmt: {value: RIM_AMT[set]},
       uAlpha: {value: s.alpha},
     },
     vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
@@ -537,17 +528,16 @@ const Character: React.FC<{s: CharState; frame: number; set: SetId;
       void main(){
         vec4 c = texture2D(uMap, vUv);
         if (c.a < 0.03) discard;
-        float aOut = texture2D(uMap, vUv + uDir * vec2(0.015, 0.012)).a;
-        float aOut2 = texture2D(uMap, vUv + uDir * vec2(0.034, 0.026)).a;
-        float rimBand = clamp((c.a - aOut) * 1.6, 0.0, 1.0) * 0.95
-                      + clamp((c.a - aOut2) * 1.2, 0.0, 1.0) * 0.36;
+        // rim band 3-5px on the key side only (offset toward the key)
+        float aOut = texture2D(uMap, vUv + uDir * vec2(0.0055, 0.0045)).a;
+        float rimBand = clamp((c.a - aOut) * 1.8, 0.0, 1.0);
         vec3 col = c.rgb * (0.9 + vUv.y * 0.1);
         col = mix(col, col * uTint * 1.25, uTintAmt);
         col = mix(col, uRim, clamp(rimBand, 0.0, 1.0) * uRimAmt);
         gl_FragColor = vec4(col, c.a * uAlpha);
       }`,
     transparent: true,
-  }), [tex, style, s.alpha]);
+  }), [tex, light, set, s.alpha]);
   const breath = 1 + 0.011 * Math.sin((frame * Math.PI * 2) / 84 + (s.who === 'theo' ? 0 : 2.1));
   const sy = s.squash * breath * (1 - s.flat * 0.12);
   const sx = (1 - (sy - 1) * 0.65) * (1 + s.flat * 0.1);
@@ -557,15 +547,15 @@ const Character: React.FC<{s: CharState; frame: number; set: SetId;
   return (
     <group position={s.pos}>
       {/* penumbra + core contact + cast silhouette opposite dominant light */}
-      <mesh position={[shadowDir[0] * 0.36, 0.016, shadowDir[2] * 0.36]}
+      <mesh position={[shadowDir[0] * 0.2, 0.016, shadowDir[2] * 0.2]}
         rotation={[-Math.PI / 2, 0, shAng]} renderOrder={1} scale={[bobScale, bobScale, 1]}>
         <planeGeometry args={[w * 1.9, w * 0.95]} />
-        <meshBasicMaterial map={shadowTex} transparent opacity={0.32 * s.alpha} depthWrite={false} />
+        <meshBasicMaterial map={shadowTex} transparent opacity={light.contactPenumbra * s.alpha} depthWrite={false} />
       </mesh>
-      <mesh position={[shadowDir[0] * 0.16, 0.022, shadowDir[2] * 0.16]}
+      <mesh position={[shadowDir[0] * 0.1, 0.022, shadowDir[2] * 0.1]}
         rotation={[-Math.PI / 2, 0, shAng]} renderOrder={1} scale={[bobScale, bobScale, 1]}>
         <planeGeometry args={[w * 1.28, w * 0.58]} />
-        <meshBasicMaterial map={shadowTex} transparent opacity={0.6 * s.alpha} depthWrite={false} />
+        <meshBasicMaterial map={shadowTex} transparent opacity={light.contactCore * s.alpha} depthWrite={false} />
       </mesh>
       <mesh position={[shadowDir[0] * h * shadowLen, 0.02, shadowDir[2] * h * shadowLen]}
         rotation={[-Math.PI / 2, 0, shAng + Math.PI]} renderOrder={1}>
@@ -575,10 +565,10 @@ const Character: React.FC<{s: CharState; frame: number; set: SetId;
       </mesh>
       <group rotation={[0, s.rotY, s.lean]} position={[0, s.bob, 0]}>
         <group scale={[sx, sy, 1]}>
-          <mesh position={[-rimDir[0] * 0.05, h / 2, -0.05]} scale={[1.035, 1.026, 1]} renderOrder={2}>
+          <mesh position={[-rimDir[0] * 0.04, h / 2, -0.05]} scale={[1.028, 1.02, 1]} renderOrder={2}>
             <planeGeometry args={[w, h]} />
-            <meshBasicMaterial map={tex} color={new THREE.Color(style.rim).multiplyScalar(1.1)}
-              transparent opacity={style.glow * s.alpha} blending={THREE.AdditiveBlending} depthWrite={false} />
+            <meshBasicMaterial map={tex} color={new THREE.Color(light.keyColor)}
+              transparent opacity={light.glowCap * s.alpha} blending={THREE.AdditiveBlending} depthWrite={false} />
           </mesh>
           <mesh position={[0, h / 2, 0]} material={mat} renderOrder={4}>
             <planeGeometry args={[w, h]} />
@@ -644,21 +634,48 @@ const LAYER_STYLE: Record<string, {color: string; soft: number; add?: boolean; o
 };
 
 /* ================= set dressing helpers ================= */
-const signTex = (text: string, bg: string, fg: string, border = '#ffffff', sub?: string) =>
-  canvasTex(`sign|${text}|${bg}`, 640, sub ? 320 : 256, (c) => {
-    c.fillStyle = bg; c.fillRect(0, 0, 640, sub ? 320 : 256);
-    c.lineWidth = 16; c.strokeStyle = border; c.strokeRect(14, 14, 612, (sub ? 320 : 256) - 28);
-    c.fillStyle = fg; c.textAlign = 'center'; c.textBaseline = 'middle';
-    const lines = text.split('\n');
-    c.font = `900 ${lines.some((l) => l.length > 9) ? 74 : 104}px "Noto Sans", sans-serif`;
-    lines.forEach((l, i) => c.fillText(l, 320, (sub ? 118 : 128) + (i - (lines.length - 1) / 2) * 92));
-    if (sub) { c.font = '800 52px "Noto Sans", sans-serif'; c.fillText(sub, 320, 252); }
+/* Sign texture from SIGN_SPECS: canvas aspect = plane aspect (+-2%),
+ * font auto-fit by measureText so text <=84% canvas width (v1 MAPLEWOOD
+ * SCHOOL was 128% and clipped). Emissive signs get colour multiplier
+ * 1.15-1.35 in the Sign material; non-emissive bg luminance <=0.72. */
+const signTex = (spec: SignSpec) => {
+  const Wpx = 768, Hpx = Math.max(96, Math.round(Wpx / spec.aspect));
+  return canvasTex(`sign2|${spec.id}`, Wpx, Hpx, (c) => {
+    c.fillStyle = spec.bg; c.fillRect(0, 0, Wpx, Hpx);
+    c.lineWidth = Math.max(8, Hpx * 0.045); c.strokeStyle = spec.border;
+    c.strokeRect(c.lineWidth, c.lineWidth, Wpx - c.lineWidth * 2, Hpx - c.lineWidth * 2);
+    c.fillStyle = spec.fg; c.textAlign = 'center'; c.textBaseline = 'middle';
+    const lines = spec.text.split('\n');
+    const fit = (text: string, maxW: number, cap: number) => {
+      let size = cap;
+      c.font = `900 ${size}px "Noto Sans", sans-serif`;
+      const w = c.measureText(text).width;
+      if (w > maxW) size = Math.floor(size * maxW / w);
+      // glyph-model guard (font may differ on render host)
+      const em = [...text].reduce((a, ch) => a + glyphEm(ch), 0);
+      if (em * size > maxW) size = Math.floor(maxW / em);
+      return size;
+    };
+    const mainH = spec.sub ? Hpx * 0.66 : Hpx * 0.86;
+    const size = Math.min(...lines.map((l) => fit(l, Wpx * 0.84, mainH / lines.length * 1.25)));
+    c.font = `900 ${size}px "Noto Sans", sans-serif`;
+    lines.forEach((l, i) => c.fillText(l, Wpx / 2,
+      (spec.sub ? Hpx * 0.36 : Hpx / 2) + (i - (lines.length - 1) / 2) * size * 1.12));
+    if (spec.sub) {
+      const subSize = fit(spec.sub, Wpx * 0.84, Hpx * 0.2);
+      c.font = `800 ${subSize}px "Noto Sans", sans-serif`;
+      c.fillText(spec.sub, Wpx / 2, Hpx * 0.82);
+    }
   });
-const Sign: React.FC<{pos: [number, number, number]; size: [number, number]; tex: THREE.Texture;
-  rotY?: number; emissive?: number}> = ({pos, size, tex, rotY = 0, emissive = 0}) => (
+};
+const signSpec = (id: string) => SIGN_SPECS.find((x) => x.id === id)!;
+const Sign: React.FC<{pos: [number, number, number]; size: [number, number]; spec: SignSpec;
+  rotY?: number}> = ({pos, size, spec, rotY = 0}) => (
   <mesh position={pos} rotation={[0, rotY, 0]} renderOrder={3}>
     <planeGeometry args={size} />
-    <meshBasicMaterial map={tex} transparent toneMapped={emissive <= 0} />
+    <meshBasicMaterial map={signTex(spec)} transparent
+      color={spec.emissive > 0 ? new THREE.Color(spec.emissive, spec.emissive, spec.emissive) : '#ffffff'}
+      toneMapped={spec.emissive <= 0} />
   </mesh>
 );
 const Box: React.FC<{pos: [number, number, number]; size: [number, number, number]; color: string;
@@ -668,6 +685,38 @@ const Box: React.FC<{pos: [number, number, number]; size: [number, number, numbe
     <meshStandardMaterial color={color} map={map} roughness={rough} />
   </mesh>
 );
+/* Gable roof prism (NOT cone-4): two slabs at FACADE pitch + triangle ends,
+ * overhang on every side. Ridge runs along x. */
+const GableRoof: React.FC<{pos: [number, number, number]; w: number; d: number;
+  map?: THREE.Texture; color?: string}> = ({pos, w, d, map, color = '#8a4a52'}) => {
+  const pitch = (FACADE.roofPitchDeg * Math.PI) / 180;
+  const oh = FACADE.roofOverhang;
+  const half = d / 2 + oh;
+  const ridgeH = half * Math.tan(pitch);
+  const slabLen = half / Math.cos(pitch);
+  const tri = useMemo(() => {
+    const shape = new THREE.Shape();
+    shape.moveTo(-d / 2, 0); shape.lineTo(d / 2, 0); shape.lineTo(0, (d / 2) * Math.tan(pitch));
+    shape.closePath();
+    return new THREE.ShapeGeometry(shape);
+  }, [d, pitch]);
+  return (
+    <group position={pos}>
+      {[1, -1].map((sg) => (
+        <mesh key={sg} position={[0, ridgeH / 2, sg * half / 2]}
+          rotation={[sg * pitch, 0, 0]} castShadow>
+          <boxGeometry args={[w + oh * 2, 0.14, slabLen]} />
+          <meshStandardMaterial color={color} map={map} roughness={0.95} />
+        </mesh>
+      ))}
+      {[1, -1].map((sg) => (
+        <mesh key={sg} position={[sg * w / 2, 0, 0]} rotation={[0, sg * Math.PI / 2, 0]} geometry={tri}>
+          <meshStandardMaterial color={color} roughness={0.95} side={THREE.DoubleSide} />
+        </mesh>
+      ))}
+    </group>
+  );
+};
 const groundTex = (name: string, base: string, speck: string, seed: number, repeat: [number, number]) =>
   canvasTex(name, 512, 512, (c) => {
     c.fillStyle = base; c.fillRect(0, 0, 512, 512);
@@ -696,20 +745,28 @@ const brickTex = (name: string, base: string, mortar: string, seed: number, repe
       }
     }
   }, repeat);
-const graffitiTex = (text: string, color: string, seed: number) =>
-  canvasTex(`graf|${text}`, 1024, 320, (c) => {
+const graffitiTex = (spec: SignSpec, seed: number) => {
+  const Wpx = 1024, Hpx = Math.round(Wpx / spec.aspect);
+  return canvasTex(`graf2|${spec.id}`, Wpx, Hpx, (c) => {
     const rng = mulberry32(seed);
-    c.clearRect(0, 0, 1024, 320);
-    c.font = '900 148px "Noto Sans", sans-serif'; c.textAlign = 'center';
-    c.lineWidth = 26; c.strokeStyle = 'rgba(16,12,36,0.9)';
-    c.strokeText(text, 512, 190);
-    c.fillStyle = color; c.fillText(text, 512, 190);
+    c.clearRect(0, 0, Wpx, Hpx);
+    let size = Hpx * 0.52;
+    c.font = `900 ${size}px "Noto Sans", sans-serif`;
+    const w = c.measureText(spec.text).width;
+    if (w > Wpx * 0.84) size = Math.floor(size * Wpx * 0.84 / w);
+    const em = [...spec.text].reduce((a, ch) => a + glyphEm(ch), 0);
+    if (em * size > Wpx * 0.84) size = Math.floor(Wpx * 0.84 / em);
+    c.font = `900 ${size}px "Noto Sans", sans-serif`; c.textAlign = 'center';
+    c.lineWidth = size * 0.16; c.strokeStyle = 'rgba(16,12,36,0.92)';
+    c.strokeText(spec.text, Wpx / 2, Hpx * 0.62);
+    c.fillStyle = spec.fg; c.fillText(spec.text, Wpx / 2, Hpx * 0.62);
     for (let i = 0; i < 26; i++) { // drips
-      const x = 90 + rng() * 844;
-      c.fillStyle = color; c.globalAlpha = 0.55;
-      c.fillRect(x, 196, 7, 30 + rng() * 80); c.globalAlpha = 1;
+      const x = Wpx * 0.1 + rng() * Wpx * 0.8;
+      c.fillStyle = spec.fg; c.globalAlpha = 0.5;
+      c.fillRect(x, Hpx * 0.66, 7, 24 + rng() * Hpx * 0.24); c.globalAlpha = 1;
     }
   });
+};
 const Shaft: React.FC<{pos: [number, number, number]; r: number; h: number; color: string;
   opacity: number; tilt?: number}> = ({pos, r, h, color, opacity, tilt = 0}) => {
   const mat = useMemo(() => new THREE.ShaderMaterial({
@@ -815,7 +872,7 @@ const Set1: React.FC<{frame: number; state: FrameState; loop: boolean}> = ({fram
   const brick = brickTex('school-brick', '#b85a44', '#e0cdb4', 5104, [7, 3]);
   const plaster = plasterTex(), wood = woodTex('#96765a', '#4a3018'), shingle = shingleTex();
   const busX = 11.6 + Math.sin(frame * 0.05) * 0.04; // parked school bus, idle bob
-  const noteOnGround = !loop && frame < 52;
+  const noteOnGround = !loop && frame < warpFrame(42);
   const shadowWave = state.fx.alvarezShadowWave;
   const shadowFigure = canvasTex(`alv-shadow|${Math.round(Math.sin(frame * 0.55) * 4)}`, 300, 420, (c) => {
     c.fillStyle = 'rgba(24,20,54,0.92)';
@@ -854,30 +911,44 @@ const Set1: React.FC<{frame: number; state: FrameState; loop: boolean}> = ({fram
         </mesh>
       ))}
       <Box pos={[0, 0.09, 2.45]} size={[34, 0.18, 0.34]} color="#9aa6b4" />
-      {/* school building + signage + windows */}
+      {/* school building: facade grammar bay 2.0u x floor 2.6u, recessed
+          windows with frame + mullion inside, centre-bay door (no window
+          over it), gable roof pitch 30 overhang .35 */}
       <group position={[0, 0, -15]}>
-        <Box pos={[0, 2.9, 0]} size={[18, 5.8, 3]} color="#ffffff" map={brick} />
-        <mesh position={[0, 6.6, 0]} rotation={[0, Math.PI / 4, 0]} scale={[1.45, 1, 0.42]} castShadow>
-          <coneGeometry args={[7.4, 2.0, 4]} /><meshStandardMaterial map={shingle} roughness={0.95} flatShading />
-        </mesh>
-        <Sign pos={[0, 5.0, 1.56]} size={[8.2, 1.35]} tex={signTex('MAPLEWOOD SCHOOL', '#274a7a', '#ffffff', '#ffd968')} />
-        {Array.from({length: 8}, (_, i) => (
-          <group key={i} position={[-7.2 + i * 2.05, 3.1, 1.53]}>
-            <mesh><planeGeometry args={[1.25, 1.65]} />
-              <meshBasicMaterial color={i % 3 ? '#8fc8e8' : '#ffe9a8'} /></mesh>
-            <mesh position={[0, 0, 0.012]}><planeGeometry args={[0.09, 1.65]} />
-              <meshBasicMaterial color="#f4f8fc" /></mesh>
-            <mesh position={[0, 0, 0.01]}><planeGeometry args={[1.45, 0.12]} />
-              <meshBasicMaterial color="#f4f8fc" /></mesh>
-          </group>
-        ))}
-        <Box pos={[0, 1.25, 1.6]} size={[2.2, 2.5, 0.24]} color="#274a7a" />
+        <Box pos={[0, FACADE.floorH, 0]} size={[9 * FACADE.bay, 2 * FACADE.floorH, 3]} color="#ffffff" map={brick} />
+        <GableRoof pos={[0, 2 * FACADE.floorH, 0]} w={9 * FACADE.bay} d={3} map={shingle} />
+        <Sign pos={[0, 4.55, 1.56]} size={[8.2, 1.35]} spec={signSpec('school-name')} />
+        {Array.from({length: 9}, (_, bay) => {
+          const x = (bay - 4) * FACADE.bay;
+          return [0, 1].map((floor) => {
+            if (floor === 0 && bay === 4) return null; // door bay, no window
+            const y = floor * FACADE.floorH + 1.45;
+            return (
+              <group key={`${bay}-${floor}`} position={[x, y, 1.5]}>
+                <mesh position={[0, 0, 0.01]}><planeGeometry args={[1.3, 1.7]} />
+                  <meshStandardMaterial color="#4a3a34" roughness={1} /></mesh>
+                <mesh position={[0, 0, 0.045]}><planeGeometry args={[1.12, 1.52]} />
+                  <meshBasicMaterial color={(bay + floor) % 3 ? '#7fb6d4' : '#e8d9a8'} /></mesh>
+                <mesh position={[0, 0, 0.06]}><planeGeometry args={[0.07, 1.52]} />
+                  <meshBasicMaterial color="#e8e2d2" /></mesh>
+                <mesh position={[0, 0, 0.06]}><planeGeometry args={[1.12, 0.07]} />
+                  <meshBasicMaterial color="#e8e2d2" /></mesh>
+                <mesh position={[0, -0.9, 0.05]}><planeGeometry args={[1.44, 0.12]} />
+                  <meshBasicMaterial color="#e8e2d2" /></mesh>
+              </group>
+            );
+          });
+        })}
+        {/* centre-bay double door + steps */}
+        <Box pos={[-0.52, 1.15, 1.56]} size={[0.96, 2.3, 0.14]} color="#274a7a" />
+        <Box pos={[0.52, 1.15, 1.56]} size={[0.96, 2.3, 0.14]} color="#2e548a" />
+        <Box pos={[0, 0.09, 1.95]} size={[2.6, 0.18, 0.9]} color="#9aa6b4" />
         {/* flag pole + waving flag */}
         <mesh position={[6.4, 4.6, 2.2]}><cylinderGeometry args={[0.05, 0.07, 9.2, 8]} />
           <meshStandardMaterial color="#cfd6e2" roughness={0.5} metalness={0.5} /></mesh>
         <mesh position={[7.25, 8.55, 2.2]} rotation={[0, Math.sin(frame * 0.09) * 0.24, Math.sin(frame * 0.13) * 0.07]}>
           <planeGeometry args={[1.7, 0.95]} />
-          <meshBasicMaterial map={signTex('GO\nOWLS!', '#7a2a4a', '#ffd968')} side={THREE.DoubleSide} />
+          <meshBasicMaterial map={signTex(signSpec('go-owls'))} side={THREE.DoubleSide} />
         </mesh>
       </group>
       <Crowd frame={frame} spots={[[-4.6, 0, -6.4], [-3.4, 0, -6.9], [3.8, 0, -6.5], [5.0, 0, -6.9], [-6.0, 0, -5.8], [6.3, 0, -6.0]]} />
@@ -885,11 +956,17 @@ const Set1: React.FC<{frame: number; state: FrameState; loop: boolean}> = ({fram
       {([[-10.5, -8.5, '#f3e3c2'], [10.8, -8.8, '#d8e8f4']] as const).map(([x, z, col], i) => (
         <group key={i} position={[x, 0, z]} rotation={[0, i ? -0.3 : 0.3, 0]}>
           <Box pos={[0, 1.9, 0]} size={[4.6, 3.8, 3.6]} color={col} map={plaster} />
-          <mesh position={[0, 4.6, 0]} rotation={[0, Math.PI / 4, 0]} scale={[1, 1, 0.8]} castShadow>
-            <coneGeometry args={[3.7, 1.9, 4]} /><meshStandardMaterial map={shingle} roughness={0.95} flatShading />
-          </mesh>
-          <mesh position={[-1.1, 2.2, 1.83]}><planeGeometry args={[1, 1.2]} /><meshBasicMaterial color="#ffe9a8" /></mesh>
-          <mesh position={[1.1, 2.2, 1.83]}><planeGeometry args={[1, 1.2]} /><meshBasicMaterial color="#bfe6ff" /></mesh>
+          <GableRoof pos={[0, 3.8, 0]} w={4.6} d={3.6} map={shingle} />
+          {[-1.1, 1.1].map((x) => (
+            <group key={x} position={[x, 2.2, 1.8]}>
+              <mesh position={[0, 0, 0.01]}><planeGeometry args={[1.14, 1.34]} />
+                <meshStandardMaterial color="#4a3a34" roughness={1} /></mesh>
+              <mesh position={[0, 0, 0.04]}><planeGeometry args={[0.98, 1.18]} />
+                <meshBasicMaterial color={x < 0 ? '#e8d9a8' : '#a8cfe0'} /></mesh>
+              <mesh position={[0, 0, 0.055]}><planeGeometry args={[0.06, 1.18]} />
+                <meshBasicMaterial color="#e8e2d2" /></mesh>
+            </group>
+          ))}
         </group>
       ))}
       {([[-6.8, -4.2], [7.4, -4.6], [-9.5, -1.5], [9.8, -0.8]] as const).map(([x, z], i) => (
@@ -915,14 +992,16 @@ const Set1: React.FC<{frame: number; state: FrameState; loop: boolean}> = ({fram
           <meshStandardMaterial color="#8a96a8" metalness={0.5} roughness={0.5} /></mesh>
         <mesh position={[0, 3.55, 0]} rotation={[0, 0, Math.PI / 4]}>
           <planeGeometry args={[1.65, 1.65]} />
-          <meshBasicMaterial map={signTex('SCHOOL\nXING', '#ffd968', '#17142e', '#17142e')} side={THREE.DoubleSide} />
+          <meshBasicMaterial map={signTex(signSpec('school-xing'))} side={THREE.DoubleSide} />
         </mesh>
-        <Sign pos={[0, 2.15, 0.03]} size={[1.15, 0.72]} tex={signTex('SPEED\nLIMIT 15', '#ffffff', '#17142e', '#17142e')} />
       </group>
       <group position={[-4.3, 0, 1.9]}>
         <mesh position={[0, 1.4, 0]}><cylinderGeometry args={[0.06, 0.06, 2.8, 8]} />
           <meshStandardMaterial color="#8a96a8" metalness={0.5} roughness={0.5} /></mesh>
-        <Sign pos={[0, 2.9, 0.03]} size={[1.3, 0.82]} tex={signTex('NO\nPARKING', '#ffffff', '#c93b4a', '#c93b4a')} />
+        <mesh position={[0, 2.9, 0]}><circleGeometry args={[0.42, 24]} />
+          <meshBasicMaterial color="#c93b4a" side={THREE.DoubleSide} /></mesh>
+        <mesh position={[0, 2.9, 0.01]}><planeGeometry args={[0.62, 0.16]} />
+          <meshBasicMaterial color="#f4f8fc" side={THREE.DoubleSide} /></mesh>
       </group>
       {/* traffic light */}
       <group position={[5.6, 0, 2.6]}>
@@ -945,7 +1024,7 @@ const Set1: React.FC<{frame: number; state: FrameState; loop: boolean}> = ({fram
           <mesh key={i} position={[-2.5 + i * 1.0, 1.95, -1.06]} rotation={[0, Math.PI, 0]}>
             <planeGeometry args={[0.8, 0.75]} /><meshBasicMaterial color="#bfe6ff" /></mesh>
         ))}
-        <Sign pos={[0, 1.15, -1.08]} size={[3.4, 0.62]} tex={signTex('SCHOOL BUS', '#17142e', '#ffd968', '#ffd968')} rotY={Math.PI} />
+        <Sign pos={[0, 1.15, -1.08]} size={[3.4, 0.62]} spec={signSpec('school-bus')} rotY={Math.PI} />
         {[-2.2, 2.2].map((x) => (
           <mesh key={x} position={[x, 0.45, -1.0]} rotation={[Math.PI / 2, 0, 0]}>
             <cylinderGeometry args={[0.45, 0.45, 0.3, 18]} />
@@ -979,12 +1058,14 @@ const Set1: React.FC<{frame: number; state: FrameState; loop: boolean}> = ({fram
       {/* resignation note on the sidewalk (insert beat) */}
       {noteOnGround && (
         <group position={[-0.12, 0.04, 1.05]} rotation={[-Math.PI / 2 + 0.32, 0, -0.18]}>
+          <Halo position={[0, 0, -0.06]} scale={1.0 + state.fx.noteGlow * 0.25} color="#ffd968"
+            opacity={0.07 + state.fx.noteGlow * 0.05} />
           <mesh renderOrder={3}>
             <planeGeometry args={[0.72, 0.9]} />
-            <meshBasicMaterial map={canvasTex('note-ground', 320, 400, (c) => {
-              c.fillStyle = '#fff6dc'; c.fillRect(0, 0, 320, 400);
+            <meshStandardMaterial roughness={0.92} map={canvasTex('note-ground2', 320, 400, (c) => {
+              c.fillStyle = '#d8d2c2'; c.fillRect(0, 0, 320, 400); // albedo cap
               c.lineWidth = 10; c.strokeStyle = OUTLINE; c.strokeRect(8, 8, 304, 384);
-              c.textAlign = 'center'; c.fillStyle = '#c93b4a';
+              c.textAlign = 'center'; c.fillStyle = '#a11f31';
               c.font = '900 72px "Noto Sans", sans-serif'; c.fillText('I QUIT!', 160, 110);
               c.fillStyle = '#33406e'; c.font = '700 40px "Noto Sans", sans-serif';
               c.fillText('stop stepping', 160, 190); c.fillText('on me!!', 160, 244);
@@ -992,8 +1073,6 @@ const Set1: React.FC<{frame: number; state: FrameState; loop: boolean}> = ({fram
               c.fillText('— PIP', 160, 336);
             })} />
           </mesh>
-          <Halo position={[0, 0, 0.1]} scale={1.15 + state.fx.noteGlow * 0.4} color="#ffd968"
-            opacity={0.28 + state.fx.noteGlow * 0.22} />
         </group>
       )}
       {/* Mrs. Alvarez's shadow waves on its own (re-hook) */}
@@ -1003,9 +1082,11 @@ const Set1: React.FC<{frame: number; state: FrameState; loop: boolean}> = ({fram
           <meshBasicMaterial map={shadowFigure} transparent opacity={0.88 * shadowWave} depthWrite={false} />
         </mesh>
       )}
-      {/* sun shaft through trees + FG occluder post */}
+      {/* sun shaft through trees + FG occluder post (declared AABB) */}
       <Shaft pos={[-5.6, 4.6, -2.5]} r={2.6} h={9} color="#ffe9a8" opacity={0.1} tilt={0.42} />
-      <Box pos={[-4.9, 2.6, 4.6]} size={[0.34, 5.6, 0.34]} color="#2c3550" />
+      {FG_OCCLUDERS.filter((o) => o.set === 1).map((o) => (
+        <Box key={o.name} pos={o.pos} size={o.size} color="#2c3550" />
+      ))}
       <Mist frame={frame} color="#cfe8f7" y={0.8} opacity={0.08} />
     </group>
   );
@@ -1044,9 +1125,13 @@ const Set2: React.FC<{frame: number; state: FrameState}> = ({frame, state}) => {
       <mesh position={[0, 3.4, -3.4]} receiveShadow>
         <planeGeometry args={[30, 7.2]} /><meshStandardMaterial map={tile} roughness={0.9} />
       </mesh>
-      <mesh position={[0, 6.4, -0.6]} rotation={[Math.PI / 2.35, 0, 0]}>
-        <cylinderGeometry args={[6.2, 6.2, 30, 24, 1, true, Math.PI * 0.08, Math.PI * 0.5]} />
-        <meshStandardMaterial color="#3a3050" roughness={1} side={THREE.DoubleSide} />
+      {/* ceiling slab ONLY over the back area (z<3.3): v1 arched cylinder
+          crossed the dolly-back camera path and covered ~35-70% of the
+          frame diagonally around f570. Camera now exits under a clean
+          a clean ceiling edge instead of through geometry. */}
+      <mesh position={[0, 6.95, -0.2]} rotation={[0.06, 0, 0]} receiveShadow>
+        <boxGeometry args={[30, 0.35, 7.2]} />
+        <meshStandardMaterial color="#3a3050" roughness={1} />
       </mesh>
       {[-7.5, -3.8, 0.2, 4.2, 8.2].map((x) => (
         <group key={x} position={[x, 0, -3.05]}>
@@ -1055,14 +1140,20 @@ const Set2: React.FC<{frame: number; state: FrameState}> = ({frame, state}) => {
         </group>
       ))}
       {/* graffiti + posters + signage */}
-      <Sign pos={[0.4, 4.55, -3.32]} size={[6.4, 2.0]} tex={graffitiTex('NO FOLLOWING', '#ff4fd8', 6201)} />
-      <Sign pos={[-5.6, 2.5, -3.32]} size={[4.4, 1.4]} tex={graffitiTex('PIP WAS HERE', '#2fd4ec', 6202)} />
-      <Sign pos={[6.9, 4.9, -3.32]} size={[2.5, 1.25]}
-        tex={signTex('EXIT ↑', '#1d7a4a', '#ffffff', '#ffffff', 'mind the gap')} emissive={1} />
-      <Sign pos={[-2.2, 3.1, -3.32]} size={[1.5, 2.0]}
-        tex={signTex('LOST\nSHADOW?', '#ffd968', '#17142e', '#17142e', 'reward: hugs')} />
-      <Sign pos={[3.4, 2.7, -3.32]} size={[1.7, 1.1]}
-        tex={signTex('NO SHADOWS\nBEYOND HERE', '#ffffff', '#c93b4a', '#c93b4a')} />
+      {([['no-following', -1.7, 4.55, 5.6, 1.75, 6201], ['pip-was-here', -5.9, 2.5, 4.0, 1.27, 6202]] as const).map(
+        ([id, x, y, w, h, seed]) => {
+          const spec = signSpec(id);
+          return (
+            <mesh key={id} position={[x, y, -3.32]} renderOrder={3}>
+              <planeGeometry args={[w, h]} />
+              <meshBasicMaterial map={graffitiTex(spec, seed)} transparent
+                color={new THREE.Color(spec.emissive, spec.emissive, spec.emissive)} toneMapped={false} />
+            </mesh>
+          );
+        })}
+      <Sign pos={[6.9, 4.9, -3.32]} size={[2.5, 1.25]} spec={signSpec('exit')} />
+      <Sign pos={[-2.2, 3.1, -3.32]} size={[1.5, 2.0]} spec={signSpec('lost-shadow')} />
+      <Sign pos={[3.4, 2.7, -3.32]} size={[1.7, 1.1]} spec={signSpec('no-shadows')} />
       {/* hanging practical lamps + shafts + halos */}
       {[-5.5, -0.5, 4.5].map((x, i) => (
         <group key={x} position={[x, 0, -0.9]}>
@@ -1076,7 +1167,7 @@ const Set2: React.FC<{frame: number; state: FrameState}> = ({frame, state}) => {
             <meshBasicMaterial color="#ffd98a" /></mesh>
           <Halo position={[0, 4.95, 0.25]} scale={2.3 * lampFlicker} color="#ffab4a" opacity={0.5} />
           <Shaft pos={[0, 2.6, 0]} r={2.1} h={4.9} color="#ffb066" opacity={0.13} />
-          <pointLight position={[0, 4.8, 0.5]} intensity={26 * lampFlicker} distance={13} decay={1.8} color="#ffab4a" />
+          <pointLight position={[0, 4.8, 0.5]} intensity={LIGHTING[2].lampIntensity * lampFlicker} distance={13} decay={LIGHTING[2].lampDecay} color={LIGHTING[2].keyColor} />
           void i;
         </group>
       ))}
@@ -1169,9 +1260,11 @@ const Set2: React.FC<{frame: number; state: FrameState}> = ({frame, state}) => {
           <meshStandardMaterial color={i ? '#7a5a8a' : '#4a5a7a'} roughness={0.5} metalness={0.45} />
         </mesh>
       ))}
-      {/* FG occluder pillars at frame edges */}
-      <Box pos={[-5.4, 3.2, 4.4]} size={[0.9, 6.8, 0.9]} color="#241c3d" map={stone} />
-      <Box pos={[5.8, 3.2, 4.7]} size={[0.9, 6.8, 0.9]} color="#241c3d" map={stone} />
+      {/* FG occluder pillars: declared AABBs OUTSIDE the dolly path
+          (v1 right pillar x5.8/z4.7 covered ~70% of f~570) */}
+      {FG_OCCLUDERS.filter((o) => o.set === 2).map((o) => (
+        <Box key={o.name} pos={o.pos} size={o.size} color="#241c3d" map={stone} />
+      ))}
       <Mist frame={frame} color="#c9a8d8" y={0.7} opacity={0.11} />
     </group>
   );
@@ -1179,15 +1272,20 @@ const Set2: React.FC<{frame: number; state: FrameState}> = ({frame, state}) => {
 
 /* ================= SET 3: rooftop at dusk ================= */
 const Set3: React.FC<{frame: number; state: FrameState}> = ({frame, state}) => {
-  const gravel = groundTex('roof-gravel', '#75627c', 'rgba(24,16,36,0.55)', 7101, [7, 5]);
+  const gravel = groundTex('roof-gravel', '#8a7694', 'rgba(24,16,36,0.55)', 7101, [7, 5]);
   const brick = brickTex('roof-brick', '#8a4a52', '#5e4468', 7102, [6, 2]);
   const wood = woodTex('#7a5a40', '#3a2818'), stone = stoneTex();
   const buildings = useMemo(() => {
     const rng = mulberry32(7201);
-    return Array.from({length: 22}, (_, i) => ({
-      x: -26 + i * 2.5 + (rng() - 0.5), h: 3.5 + rng() * 8.5, w: 1.9 + rng() * 1.3,
-      z: -17 - rng() * 9, seed: Math.floor(rng() * 1e5), key: i,
-    }));
+    const out: {x: number; h: number; w: number; z: number; seed: number; key: number}[] = [];
+    let x = -27;
+    for (let i = 0; x < 27; i++) { // no overlap: advance by width + gap
+      const w = 2.0 + rng() * 1.2;
+      out.push({x: x + w / 2, h: 3.5 + rng() * 8.5, w,
+        z: -18 - rng() * 7, seed: Math.floor(rng() * 1e5), key: i});
+      x += w + 0.55;
+    }
+    return out;
   }, []);
   const winTex = (seed: number) => canvasTex(`win|${seed}`, 128, 256, (c) => {
     c.fillStyle = '#2c2a52'; c.fillRect(0, 0, 128, 256);
@@ -1221,10 +1319,16 @@ const Set3: React.FC<{frame: number; state: FrameState}> = ({frame, state}) => {
       </mesh>
       {/* skyline with lit windows */}
       {buildings.map((b) => (
-        <mesh key={b.key} position={[b.x, b.h / 2 - 1.4, b.z]}>
-          <boxGeometry args={[b.w, b.h, 2]} />
-          <meshBasicMaterial map={winTex(b.seed)} />
-        </mesh>
+        <group key={b.key} position={[b.x, 0, b.z]}>
+          <mesh position={[0, b.h / 2 - 1.4, 0]}>
+            <boxGeometry args={[b.w, b.h, 2]} />
+            <meshBasicMaterial map={winTex(b.seed)} />
+          </mesh>
+          <mesh position={[0, b.h - 1.32, 0]}> {/* parapet cap */}
+            <boxGeometry args={[b.w + 0.16, 0.18, 2.16]} />
+            <meshBasicMaterial color="#3a3660" />
+          </mesh>
+        </group>
       ))}
       {/* water tower */}
       <group position={[-5.4, 0, -7.2]}>
@@ -1238,7 +1342,7 @@ const Set3: React.FC<{frame: number; state: FrameState}> = ({frame, state}) => {
           <meshStandardMaterial map={wood} roughness={0.95} /></mesh>
         <mesh position={[0, 6.9, 0]} castShadow><coneGeometry args={[1.8, 1.2, 16]} />
           <meshStandardMaterial color="#4a3050" roughness={0.95} flatShading /></mesh>
-        <Sign pos={[0, 5.1, 1.47]} size={[2.3, 0.85]} tex={signTex('MAPLEWOOD', '#3a2a4a', '#ffd98a', '#ffd98a')} />
+        <Sign pos={[0, 5.1, 1.47]} size={[2.3, 0.85]} spec={signSpec('tower-name')} />
       </group>
       {/* FRIDAY sign + roof access hut + AC units + vents */}
       <group position={[3.05, 0, -3.6]} rotation={[0, -0.22, 0]}>
@@ -1246,14 +1350,13 @@ const Set3: React.FC<{frame: number; state: FrameState}> = ({frame, state}) => {
           <meshStandardMaterial color="#3a3558" /></mesh>
         <mesh position={[1.1, 1.5, 0]}><cylinderGeometry args={[0.06, 0.06, 3, 8]} />
           <meshStandardMaterial color="#3a3558" /></mesh>
-        <Sign pos={[0, 3.35, 0.05]} size={[3.0, 1.2]}
-          tex={signTex('FRIDAY →', '#7a2a6e', '#ffffff', '#ffd968', 'pip leads')} emissive={1} />
-        <Halo position={[0, 3.35, 0.4]} scale={3.4} color="#ff4fd8" opacity={0.3} />
+        <Sign pos={[0, 3.35, 0.05]} size={[3.0, 1.2]} spec={signSpec('friday')} />
+        <Halo position={[0, 3.35, 0.4]} scale={3.0} color="#ff4fd8" opacity={0.12} />
       </group>
       <group position={[-4.4, 0, -3.8]} rotation={[0, 0.3, 0]}>
         <Box pos={[0, 1.3, 0]} size={[2.6, 2.6, 2.2]} color="#ffffff" map={brick} />
         <Box pos={[0, 1.05, 1.13]} size={[1.1, 2.1, 0.1]} color="#274a7a" />
-        <Sign pos={[0, 2.45, 1.16]} size={[2.1, 0.62]} tex={signTex('ROOF ACCESS', '#ffffff', '#17142e', '#17142e')} />
+        <Sign pos={[0, 2.45, 1.16]} size={[2.1, 0.62]} spec={signSpec('roof-access')} />
         <Halo position={[0.85, 2.2, 1.35]} scale={0.9} color="#ffc46b" opacity={0.55} />
         <mesh position={[0.85, 2.2, 1.2]}><sphereGeometry args={[0.11, 10, 8]} />
           <meshBasicMaterial color="#ffd98a" /></mesh>
@@ -1345,7 +1448,9 @@ const Set3: React.FC<{frame: number; state: FrameState}> = ({frame, state}) => {
       ))}
       {/* crates + FG occluder vent */}
       <Box pos={[-6.3, 0.45, 1.6]} size={[0.9, 0.9, 0.9]} color="#ffffff" map={wood} rotY={0.4} />
-      <Box pos={[6.6, 0.8, 4.3]} size={[1.5, 1.6, 1.3]} color="#4a4258" map={stone} />
+      {FG_OCCLUDERS.filter((o) => o.set === 3).map((o) => (
+        <Box key={o.name} pos={o.pos} size={o.size} color="#4a4258" map={stone} />
+      ))}
       <Shaft pos={[4.6, 4.2, -3]} r={3.0} h={9} color="#ff9a5c" opacity={0.09} tilt={0.5} />
       <Mist frame={frame} color="#d98ca4" y={1.1} opacity={0.1} />
       void state;
@@ -1363,13 +1468,14 @@ const CameraRig: React.FC<{state: FrameState}> = ({state}) => {
 const SceneEnv: React.FC<{set: SetId}> = ({set}) => {
   const {gl, scene} = useThree();
   const env = set === 1
-    ? {bg: PALETTES.day.bg, fog: PALETTES.day.fog, near: 22, far: 70, exp: 1.04}
+    ? {bg: PALETTES.day.bg, fog: PALETTES.day.fog, near: 22, far: 70}
     : set === 2
-      ? {bg: '#241c3d', fog: '#2c2148', near: 16, far: 46, exp: 1.1}
-      : {bg: PALETTES.dusk.bg, fog: PALETTES.dusk.fog, near: 20, far: 66, exp: 1.08};
+      ? {bg: '#241c3d', fog: '#2c2148', near: 16, far: 46}
+      : {bg: PALETTES.dusk.bg, fog: PALETTES.dusk.fog, near: 20, far: 66};
   scene.background = new THREE.Color(env.bg);
   scene.fog = new THREE.Fog(env.fog, env.near, env.far);
-  gl.toneMappingExposure = env.exp;
+  gl.toneMapping = THREE.ACESFilmicToneMapping; // ACES, never Neutral
+  gl.toneMappingExposure = LIGHTING[set].exposure; // 1.00 / 1.05 / 1.02
   return null;
 };
 const CAPTION_COLOR: Record<Who, string> = {theo: '#7ae6f7', pip: '#ff8ae2', alvarez: '#ffb066'};
@@ -1379,10 +1485,10 @@ export const CerpungBenchmark: React.FC = () => {
   const {width, height} = useVideoConfig();
   const state = poseAt(frame);
   const set = state.set;
-  const loop = frame >= 836;
+  const loop = frame >= CUT_FRAMES[2];
   const layers = PARTICLE_LAYERS.filter((l) => l.set === set);
   const cap = state.caption;
-  const capScale = cap ? 1 + 0.26 * Math.exp(-Math.max(0, cap.wordAge) / 4.5) : 1;
+  const capScale = cap ? 1 + 0.12 * Math.max(0, 1 - cap.wordAge / 5) : 1; // pop 1.12->1.0, 5 frames, no rotation
   return (
     <AbsoluteFill style={{backgroundColor: '#1a2247'}}>
       <ThreeCanvas width={width} height={height} shadows
@@ -1394,27 +1500,15 @@ export const CerpungBenchmark: React.FC = () => {
         }}>
         <CameraRig state={state} />
         <SceneEnv set={set} />
-        {set === 1 && (<>
-          <hemisphereLight args={['#cfe8ff', '#8aa8c8', 1.05]} />
-          <directionalLight position={[12, 16, 9]} intensity={2.6} color="#fff0c4" castShadow
-            shadow-mapSize={[2048, 2048]} shadow-camera-left={-14} shadow-camera-right={14}
-            shadow-camera-top={16} shadow-camera-bottom={-10} shadow-bias={-0.0004} />
-          <directionalLight position={[-10, 8, -6]} intensity={0.35} color="#bfe6ff" />
-        </>)}
-        {set === 2 && (<>
-          <hemisphereLight args={['#9a7ac8', '#241c3d', 0.72]} />
-          <directionalLight position={[7, 10, 8]} intensity={1.1} color="#ffb066" castShadow
-            shadow-mapSize={[2048, 2048]} shadow-camera-left={-14} shadow-camera-right={14}
-            shadow-camera-top={16} shadow-camera-bottom={-10} shadow-bias={-0.0004} />
-          <directionalLight position={[-9, 6, 4]} intensity={0.5} color="#5f7fd6" />
-        </>)}
-        {set === 3 && (<>
-          <hemisphereLight args={['#b88ac8', '#33284a', 0.68]} />
-          <directionalLight position={[13, 6, 6]} intensity={1.95} color="#ff9a5c" castShadow
-            shadow-mapSize={[2048, 2048]} shadow-camera-left={-14} shadow-camera-right={14}
-            shadow-camera-top={16} shadow-camera-bottom={-10} shadow-bias={-0.0004} />
-          <directionalLight position={[-10, 8, -8]} intensity={0.42} color="#7a6ad8" />
-        </>)}
+        {/* one key + weak fill per set, all values from LIGHTING (key:fill >=4:1) */}
+        <hemisphereLight args={[set === 1 ? '#cfe8ff' : set === 2 ? '#9a7ac8' : '#b88ac8',
+          set === 1 ? '#8aa8c8' : set === 2 ? '#241c3d' : '#33284a', LIGHTING[set].hemiIntensity]} />
+        <directionalLight position={LIGHTING[set].keyPos} intensity={LIGHTING[set].keyIntensity}
+          color={LIGHTING[set].keyColor} castShadow
+          shadow-mapSize={[2048, 2048]} shadow-camera-left={-14} shadow-camera-right={14}
+          shadow-camera-top={16} shadow-camera-bottom={-10} shadow-bias={-0.0004} />
+        <directionalLight position={[-LIGHTING[set].keyPos[0], 8, -6]}
+          intensity={LIGHTING[set].fillIntensity} color={LIGHTING[set].fillColor} />
         {set === 1 && <Set1 frame={frame} state={state} loop={loop} />}
         {set === 2 && <Set2 frame={frame} state={state} />}
         {set === 3 && <Set3 frame={frame} state={state} />}
@@ -1439,7 +1533,7 @@ export const CerpungBenchmark: React.FC = () => {
           return <PointsLayer key={layer.name} layer={layer} frame={frame}
             color={st.color} softness={st.soft} additive={st.add} renderOrder={st.order} />;
         })}
-        <Post key={set} strength={set === 1 ? 0.2 : 0.46} threshold={set === 1 ? 0.86 : 0.78} vignette={0.32} />
+        <Post key={set} strength={LIGHTING[set].bloomStrength} threshold={LIGHTING[set].bloomThreshold} vignette={0.32} />
       </ThreeCanvas>
 
       {/* per-condition grade split + vignette (v4 layer, adapted) */}
@@ -1452,23 +1546,25 @@ export const CerpungBenchmark: React.FC = () => {
       <div style={{position: 'absolute', inset: 0, pointerEvents: 'none',
         background: 'radial-gradient(ellipse 92% 78% at 50% 44%, rgba(0,0,0,0) 58%, rgba(6,4,24,0.4) 100%)'}} />
 
-      {/* 1-word caption anchored to the speaker (no fixed capsule) */}
+      {/* 1-word caption FIXED at centre (540,1120), variance 0 — never
+          follows the character (user rule). 96px, auto-fit <=600px wide,
+          pop 1.12->1.0 over 5 frames, no rotation, 16px outline stroke. */}
       {cap && (
         <div style={{
-          position: 'absolute', left: `${Math.max(cap.word.length * 2.9 + 3, Math.min(97 - cap.word.length * 2.9, cap.anchor[0]))}%`, top: `${cap.anchor[1]}%`,
-          transform: `translate(-50%, -50%) scale(${capScale}) rotate(-1.5deg)`,
-          textAlign: 'center', pointerEvents: 'none', whiteSpace: 'nowrap',
+          position: 'absolute', left: 540, top: 1120, width: 720, height: 190,
+          transform: `translate(-50%, -50%) scale(${capScale})`,
+          pointerEvents: 'none',
         }}>
-          <span style={{
-            fontFamily: '"Noto Sans", sans-serif', fontWeight: 900, fontSize: 96,
-            letterSpacing: 1, color: CAPTION_COLOR[cap.speaker],
-            textShadow: '0 6px 0 #17142e, 6px 0 0 #17142e, -6px 0 0 #17142e, 0 -6px 0 #17142e,'
-              + ' 4px 4px 0 #17142e, -4px 4px 0 #17142e, 4px -4px 0 #17142e, -4px -4px 0 #17142e,'
-              + ' 0 16px 38px rgba(0,0,0,0.55)',
-          }}>{cap.word}</span>
-          <div style={{height: 10, borderRadius: 5, margin: '10px auto 0', width: '62%',
-            backgroundColor: CAPTION_COLOR[cap.speaker],
-            boxShadow: '0 4px 0 #17142e'}} />
+          <svg width={720} height={190} viewBox="0 0 720 190">
+            <text x={360} y={92} textAnchor="middle" dominantBaseline="middle"
+              fontFamily='"Noto Sans", sans-serif' fontWeight={900}
+              fontSize={Math.min(96, 600 / Math.max(1,
+                [...cap.word].reduce((a, ch) => a + glyphEm(ch), 0)))}
+              fill={CAPTION_COLOR[cap.speaker]} stroke="#17142e" strokeWidth={16}
+              strokeLinejoin="round" paintOrder="stroke">{cap.word}</text>
+          </svg>
+          <div style={{height: 10, borderRadius: 5, margin: '-34px auto 0', width: 180,
+            backgroundColor: CAPTION_COLOR[cap.speaker], boxShadow: '0 4px 0 #17142e'}} />
         </div>
       )}
     </AbsoluteFill>

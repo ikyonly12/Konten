@@ -1,0 +1,330 @@
+{
+ "01": [
+  {
+   "file": "01-theo-p0.wav",
+   "text": "My shadow quit",
+   "pause_after": 0.5,
+   "speech_s": 0.582,
+   "takes_s": [
+    0.562,
+    0.582,
+    0.588
+   ],
+   "chosen": 0
+  },
+  {
+   "file": "01-theo-p1.wav",
+   "text": "this morning!",
+   "pause_after": 0,
+   "speech_s": 0.45,
+   "takes_s": [
+    0.397,
+    0.45,
+    0.535
+   ],
+   "chosen": 0
+  }
+ ],
+ "02": [
+  {
+   "file": "02-theo-p0.wav",
+   "text": "It left a note.",
+   "pause_after": 0.55,
+   "speech_s": 0.693,
+   "takes_s": [
+    0.605,
+    0.693,
+    0.709
+   ],
+   "chosen": 1
+  },
+  {
+   "file": "02-theo-p1.wav",
+   "text": "Stop stepping on me!",
+   "pause_after": 0,
+   "speech_s": 0.774,
+   "takes_s": [
+    0.742,
+    0.774,
+    0.83
+   ],
+   "chosen": 2
+  }
+ ],
+ "03": [
+  {
+   "file": "03-mrs_alvarez-p0.wav",
+   "text": "Theo, shadows don't quit.",
+   "pause_after": 0,
+   "speech_s": 1.642,
+   "takes_s": [
+    1.396,
+    1.642,
+    2.031
+   ],
+   "chosen": 0
+  }
+ ],
+ "04": [
+  {
+   "file": "04-theo-p0.wav",
+   "text": "Why is yours waving?!",
+   "pause_after": 0,
+   "speech_s": 0.977,
+   "takes_s": [
+    0.922,
+    0.977,
+    1.368
+   ],
+   "chosen": 0
+  }
+ ],
+ "05": [
+  {
+   "file": "05-theo-p0.wav",
+   "text": "Pip!",
+   "pause_after": 0.42,
+   "speech_s": 0.217,
+   "takes_s": [
+    0.208,
+    0.217,
+    0.268
+   ],
+   "chosen": 1
+  },
+  {
+   "file": "05-theo-p1.wav",
+   "text": "Wait!",
+   "pause_after": 0.38,
+   "speech_s": 0.372,
+   "takes_s": [
+    0.302,
+    0.372,
+    0.373
+   ],
+   "chosen": 0
+  },
+  {
+   "file": "05-theo-p2.wav",
+   "text": "I'm sorry!",
+   "pause_after": 0,
+   "speech_s": 0.575,
+   "takes_s": [
+    0.49,
+    0.575,
+    0.785
+   ],
+   "chosen": 1
+  }
+ ],
+ "06": [
+  {
+   "file": "06-pip-p0.wav",
+   "text": "You said,",
+   "pause_after": 0.3,
+   "speech_s": 0.515,
+   "takes_s": [
+    0.498,
+    0.515,
+    0.529
+   ],
+   "chosen": 1
+  },
+  {
+   "file": "06-pip-p1.wav",
+   "text": "stop following me!",
+   "pause_after": 0,
+   "speech_s": 1.234,
+   "takes_s": [
+    1.179,
+    1.234,
+    1.287
+   ],
+   "chosen": 1
+  }
+ ],
+ "07": [
+  {
+   "file": "07-theo-p0.wav",
+   "text": "Kids laughed",
+   "pause_after": 0.5,
+   "speech_s": 0.44,
+   "takes_s": [
+    0.398,
+    0.44,
+    0.446
+   ],
+   "chosen": 0
+  },
+  {
+   "file": "07-theo-p1.wav",
+   "text": "when I fell.",
+   "pause_after": 0,
+   "speech_s": 0.561,
+   "takes_s": [
+    0.549,
+    0.561,
+    0.634
+   ],
+   "chosen": 1
+  }
+ ],
+ "08": [
+  {
+   "file": "08-pip-p0.wav",
+   "text": "I fell too.",
+   "pause_after": 0.42,
+   "speech_s": 0.964,
+   "takes_s": [
+    0.951,
+    0.964,
+    1.179
+   ],
+   "chosen": 1
+  },
+  {
+   "file": "08-pip-p1.wav",
+   "text": "Every day.",
+   "pause_after": 0,
+   "speech_s": 0.91,
+   "takes_s": [
+    0.86,
+    0.91,
+    0.986
+   ],
+   "chosen": 2
+  }
+ ],
+ "09": [
+  {
+   "file": "09-theo-p0.wav",
+   "text": "I didn't know... it hurt.",
+   "pause_after": 0,
+   "speech_s": 1.787,
+   "takes_s": [
+    1.75,
+    1.787,
+    1.887
+   ],
+   "chosen": 2
+  }
+ ],
+ "10": [
+  {
+   "file": "10-pip-p0.wav",
+   "text": "Shadows feel everything.",
+   "pause_after": 0.5,
+   "speech_s": 1.675,
+   "takes_s": [
+    1.514,
+    1.675,
+    1.806
+   ],
+   "chosen": 2
+  },
+  {
+   "file": "10-pip-p1.wav",
+   "text": "We can't cry.",
+   "pause_after": 0,
+   "speech_s": 1.274,
+   "takes_s": [
+    1.268,
+    1.274,
+    1.33
+   ],
+   "chosen": 1
+  }
+ ],
+ "11": [
+  {
+   "file": "11-theo-p0.wav",
+   "text": "Walk beside me.",
+   "pause_after": 0.5,
+   "speech_s": 0.45,
+   "takes_s": [
+    0.43,
+    0.45,
+    0.466
+   ],
+   "chosen": 2
+  },
+  {
+   "file": "11-theo-p1.wav",
+   "text": "Side by side.",
+   "pause_after": 0,
+   "speech_s": 0.606,
+   "takes_s": [
+    0.509,
+    0.606,
+    0.63
+   ],
+   "chosen": 2
+  }
+ ],
+ "12": [
+  {
+   "file": "12-pip-p0.wav",
+   "text": "Beside you?",
+   "pause_after": 0,
+   "speech_s": 0.912,
+   "takes_s": [
+    0.888,
+    0.912,
+    0.943
+   ],
+   "chosen": 1
+  }
+ ],
+ "13": [
+  {
+   "file": "13-theo-p0.wav",
+   "text": "Beside me.",
+   "pause_after": 0.55,
+   "speech_s": 0.439,
+   "takes_s": [
+    0.371,
+    0.439,
+    0.444
+   ],
+   "chosen": 2
+  },
+  {
+   "file": "13-theo-p1.wav",
+   "text": "Forever.",
+   "pause_after": 0,
+   "speech_s": 0.186,
+   "takes_s": [
+    0.171,
+    0.186,
+    0.363
+   ],
+   "chosen": 1
+  }
+ ],
+ "14": [
+  {
+   "file": "14-pip-p0.wav",
+   "text": "Fine.",
+   "pause_after": 0.45,
+   "speech_s": 0.617,
+   "takes_s": [
+    0.547,
+    0.617,
+    0.634
+   ],
+   "chosen": 1
+  },
+  {
+   "file": "14-pip-p1.wav",
+   "text": "Fridays, I lead!",
+   "pause_after": 0,
+   "speech_s": 1.743,
+   "takes_s": [
+    1.672,
+    1.743,
+    2.132
+   ],
+   "chosen": 2
+  }
+ ]
+}

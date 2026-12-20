@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
-"""Cerpung EP1 audio mix: Pocket TTS VO + procedural music/SFX/ambience, ducking.
-Deterministic (seeded). Output premaster 48k stereo 30.0s; loudnorm done by ffmpeg after."""
+"""Cerpung EP1 benchmark v2 audio mix: Pocket TTS phrase VO + procedural
+music/SFX/ambience, ducking. Deterministic (seeded).
+Pacing v2 (66 words): phrase-level emotional pauses, NO gap squeeze
+(gap_scale removed; gaps are explicit and asserted), Theo tempo 0.94
+pitch +2st, Pip tempo 1.00, Pip internal silences capped at 0.28 s.
+Output premaster 48k stereo 30.0s; loudnorm done by ffmpeg after."""
 import json, os, subprocess, math
 import numpy as np
 import soundfile as sf
@@ -10,47 +14,77 @@ SR = 48000; DUR = 30.0; N = int(SR*DUR)
 HERE = os.path.dirname(os.path.abspath(__file__))
 rng = np.random.default_rng(20261220)
 
-LINES = [  # id, file, speaker, set, gap_after
- ("01","01-theo.wav","THEO",1,0.22),("02","02-theo.wav","THEO",1,0.28),
- ("03","03-mrs_alvarez.wav","MRS_ALVAREZ",1,0.18),("04","04-theo.wav","THEO",1,0.42),
- ("05","05-theo.wav","THEO",2,0.22),("06","06-pip.wav","PIP",2,0.32),
- ("07","07-theo.wav","THEO",2,0.28),("08","08-pip.wav","PIP",2,0.48),
- ("09","09-theo.wav","THEO",2,0.32),("10","10-pip.wav","PIP",2,0.65),
- ("11","11-theo.wav","THEO",3,0.28),("12","12-pip.wav","PIP",3,0.22),
- ("13","13-theo.wav","THEO",3,0.42),("14","14-pip.wav","PIP",3,0.0),
+# id, speaker, set, gap_after (explicit emotional gaps, median ~0.32,
+# pre-payoff gap after line 10 = 0.85; never squeezed)
+LINES = [
+ ("01","THEO",1,0.28),("02","THEO",1,0.32),("03","MRS_ALVAREZ",1,0.24),
+ ("04","THEO",1,0.30),("05","THEO",2,0.26),("06","PIP",2,0.28),
+ ("07","THEO",2,0.34),("08","PIP",2,0.30),("09","THEO",2,0.30),
+ ("10","PIP",2,0.72),("11","THEO",3,0.26),("12","PIP",3,0.22),
+ ("13","THEO",3,0.32),("14","PIP",3,0.0),
 ]
 POST = {  # rubberband pitch ratio, tempo, gain dB
- "THEO": (2**(2.0/12), 1.12, 1.5),
- "PIP": (2**(1.0/12), 1.10, 2.0),
- "MRS_ALVAREZ": (1.0, 1.10, 0.0),
+ "THEO": (2**(2.0/12), 0.94, 1.5),
+ "PIP": (2**(1.0/12), 1.00, 2.0),
+ "MRS_ALVAREZ": (1.0, 1.00, 0.0),
 }
+PAUSE_SCALE = {"THEO": 0.82, "PIP": 0.50, "MRS_ALVAREZ": 0.65}  # per-speaker phrase-pause scale
+SILENCE_CAP = {"PIP": 0.15, "THEO": 0.34, "MRS_ALVAREZ": 0.30}  # cap javert internal silences
 
-def process_line(fn, spk):
-    src = os.path.join(HERE,"audio-lines",fn); dst = f"/tmp/ep1-{fn}"
+def cap_silence(x, cap_s):
+    """Shrink silent runs longer than cap_s to cap_s (keeps breath, cuts drawl)."""
+    thr = 0.015; cap = int(cap_s*SR)
+    loud = np.abs(x) > thr
+    out = []; i = 0; n = len(x)
+    while i < n:
+        if loud[i]:
+            j = i
+            while j < n and loud[j]: j += 1
+            out.append(x[i:j]); i = j
+        else:
+            j = i
+            while j < n and not loud[j]: j += 1
+            run = x[i:j]
+            if len(run) > cap:
+                keep = cap//2
+                run = np.concatenate([run[:keep], run[-keep:]])
+            out.append(run); i = j
+    return np.concatenate(out) if out else x
+
+def process_phrase(fn, spk):
+    src = os.path.join(HERE, "audio-phrases-v2", fn); dst = f"/tmp/ep1v2-{fn}"
     pitch, tempo, gdb = POST[spk]
-    formant = "preserved"
     subprocess.run(["ffmpeg","-y","-v","error","-i",src,"-af",
-        f"rubberband=pitch={pitch:.4f}:tempo={tempo}:formant={formant}:pitchq=quality,aresample={SR},volume={gdb}dB",
+        f"rubberband=pitch={pitch:.4f}:tempo={tempo}:formant=preserved:pitchq=quality,aresample={SR},volume={gdb}dB",
         dst], check=True)
     x,_ = sf.read(dst); x = x.astype(np.float64)
     idx = np.where(np.abs(x) > 0.015)[0]
-    a = max(0, idx[0]-int(0.05*SR)); b = min(len(x), idx[-1]+int(0.09*SR))
+    a = max(0, idx[0]-int(0.01*SR)); b = min(len(x), idx[-1]+int(0.025*SR))
     x = x[a:b]
-    # gentle fades
+    if spk in SILENCE_CAP: x = cap_silence(x, SILENCE_CAP[spk])
+    # per-phrase onset/RMS normalise (fixes soft "Pip!"/"Walk" onsets)
+    rms = float(np.sqrt(np.mean(x**2))) + 1e-9
+    gain = min(2.0, max(0.7, 0.16/rms))
+    x = x*gain
     f = int(0.008*SR); x[:f]*=np.linspace(0,1,f); x[-f:]*=np.linspace(1,0,f)
     return x
 
+phrases = json.load(open(os.path.join(HERE,"audio-phrases-v2","phrases.json")))
 vo = np.zeros(N); timeline=[]; t=0.06
 clips={}
-for lid,fn,spk,st,gap in LINES:
-    clips[lid]=process_line(fn,spk)
+for lid,spk,st,gap in LINES:
+    parts=[]
+    for p in phrases[lid]:
+        parts.append(process_phrase(p["file"], spk))
+        if p["pause_after"]:
+            parts.append(np.zeros(int(p["pause_after"]*PAUSE_SCALE[spk]*SR)))
+    clips[lid]=np.concatenate(parts)
 speech=sum(len(c) for c in clips.values())/SR
-gaps=sum(g for *_,g in LINES)
-target_end=28.55
-scale=max(0.7,(target_end-0.06-speech)/gaps) if gaps else 1
-print(f"speech {speech:.2f}s gaps {gaps:.2f} scale {scale:.2f}")
+gaps=[g for *_,g in LINES[:-1]]
+print(f"speech {speech:.2f}s gaps sum {sum(gaps):.2f} median {sorted(gaps)[len(gaps)//2]:.2f} "
+      f"articulation {66/speech*60:.1f} wpm span {(speech+sum(gaps)):.2f}s {66/(speech+sum(gaps))*60:.1f} wpm")
 set_bounds={}
-for lid,fn,spk,st,gap in LINES:
+for lid,spk,st,gap in LINES:
     c=clips[lid]; s=int(t*SR)
     if st not in set_bounds: set_bounds[st]=t
     seg=c.copy()
@@ -58,8 +92,10 @@ for lid,fn,spk,st,gap in LINES:
         d=int(0.095*SR); echo=np.zeros(len(seg)+d); echo[:len(seg)]+=seg; echo[d:]+=seg*0.16; seg=echo
     vo[s:s+len(seg)]+=seg[:N-s]
     timeline.append({"id":lid,"speaker":spk,"set":st,"start":round(t,3),"end":round(t+len(c)/SR,3)})
-    t+=len(c)/SR+gap*scale
+    print(lid, spk, round(t,2), round(t+len(c)/SR,2), f"gap->{gap}")
+    t+=len(c)/SR+gap
 print("last end",timeline[-1]["end"],"set_bounds",set_bounds)
+assert timeline[-1]["end"] < 29.2, "VO overruns loop tail"
 
 def lp(x,fc,order=2):
     return sosfilt(butter(order,fc,btype="low",fs=SR,output="sos"),x)
@@ -104,7 +140,7 @@ while bt < DUR:
         place(music,pluck(f),bt+i*step,0.34,pan=(-0.25 if i%2 else 0.25))
     bt+=bar; bi+=1
 # shadow motif chime at payoff (line 11) + final
-for st0 in (28.62,):
+for st0 in (timeline[-1]["end"]+0.12,):
     for i,f in enumerate([659.25,783.99,1046.5]):
         place(music,pluck(f,0.9),st0+i*0.13,0.5)
 
@@ -163,12 +199,14 @@ for ft in np.arange(b3+0.2,DUR-0.6,0.55):  # gravel steps rooftop, slow
     place(sfx,th,ft,1,pan=rng.uniform(-0.4,0.4))
 
 mix=np.zeros((N,2))
-mix[:,0]+=vo*1.18; mix[:,1]+=vo*1.18
+mix[:,0]+=vo*0.92; mix[:,1]+=vo*0.92
 mix+=music*0.50+amb*0.7+sfx*0.9
 # tail: gentle decay last 0.5s, no hard cut (loop-friendly)
 mix[int(29.5*SR):]*=np.linspace(1,0.25,int(0.5*SR))[:,None]
 sf.write(os.path.join(HERE,"premaster.wav"),mix,SR,subtype="PCM_16")
 json.dump({"timeline":timeline,"set_bounds":{str(k):round(v,3) for k,v in set_bounds.items()},
-           "speech_s":round(speech,2),"gap_scale":round(scale,3)},
+           "speech_s":round(speech,2),"gap_scale":1.0,"gaps":gaps,
+           "post":{k:{"pitch_st":round(12*math.log2(v[0]),2),"tempo":v[1]} for k,v in POST.items()},
+           "words":66},
           open(os.path.join(HERE,"timeline.json"),"w"),indent=1)
 print("premaster written, peak",round(float(np.max(np.abs(mix))),3))
