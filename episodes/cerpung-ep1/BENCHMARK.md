@@ -125,3 +125,55 @@ turnaround, (3) longgarkan tempo VO ke ±135 wpm + perjelas onset
 Atribusi suara (wajib menyertai publikasi): "Voice synthesis: Pocket TTS
 by Kyutai (CC BY 4.0); preset voice 'alba' from recordings by Alba
 MacKenna (CC BY 4.0); 'marius'/'javert' CC0 voice donations."
+
+## V2 — perbaikan kritik user (2026-12-20 malam)
+
+Render: GitHub Actions run 50639928466 (40 shard, commit `8f7bfe4`),
+master sha256 `805ab0fdde0289f4fbdd283b9f8463299492d52943e42f66142a5b76b221fa5b`,
+24,06 Mbps, 30,000 dtk, −14,00 LUFS-I, TP −1,42. Gate
+`cerpung-benchmark-gate.mjs` (data + MP4) **PASS semua**.
+Frame-diff mean **11,13** (v1 9,88; pachinko 12,83), near-static 0%,
+5 dtk terakhir 9,81. Saturasi 167/255 (pachinko 136), value 92/255
+(pachinko 176 — set interior/senja memang gelap; gap value masih ada).
+
+Bug diperbaiki terukur:
+1. **Lighting satu sumber kebenaran** per set (`LIGHTING` di data):
+   rimDir/rimColor/shadowDir diturunkan dari keyPos/keyColor; ACES,
+   exposure 1,00/1,05/1,02; bloom threshold 1,0; kertas catatan albedo
+   #d8d2c2 roughness 0,92 halo di belakang ≤0,12 — frame 0 piksel
+   >235 = **0,0%** (v1 4,13%); sign non-emissive luminansi ≤0,72,
+   emissive 1,20–1,30; rim pita 3–5px sisi key; glow cap 0,05/0,18;
+   contact core 0,45/penumbra 0,35 di ≤0,12u; point lamp decay 2;
+   key:fill 4,27/4,15/4,14 : 1.
+2. **World building**: fasad bay 2,0u × lantai 2,6u, jendela recess+
+   frame+mullion, pintu bay tengah tanpa jendela tertimpa, atap prisma
+   gable 30° overhang 0,35 (cone-4 dibuang), skyline tanpa overlap +
+   parapet, signage auto-fit measureText ≤84% (MAPLEWOOD SCHOOL v1
+   128% clipping → sekarang muat), aspek canvas=plane, ≤5 sign/set
+   (5/5/3), kontras ≥4,5:1.
+3. **Subtitle tetap tengah** (540,1120) variansi 0, 96px auto-fit
+   ≤600px (maks 566px), pop 1,12→1,0 5 frame tanpa rotasi, outline
+   16px, timing round, dwell min 4 frame, offset maks 2,2 frame.
+4. **Fokus beda kedalaman saja**: spread ≤0,012 dioptri = semua tajam
+   (blur maks 0 terukur); pull dioptri smootherstep monoton tiba
+   action−2 (arrival error −2, tidak pernah positif); blur proporsional
+   error dioptri maks 0,8. Pull aktif 464/900 frame.
+5. **Pacing**: naskah 80→**66 kata**, VO Pocket per frasa + jeda emosi,
+   span **136,8 wpm**, artikulasi **159,6 wpm**, jeda median 0,30 dtk,
+   pra-payoff 0,72 dtk, gap_scale 1,0 (squeeze dihapus), Theo tempo
+   0,94 pitch +2st, Pip 1,00. Whisper 64/66 kata (Pip!/Walk hilang).
+6. **Bug detik 19**: penyebab = lengkung plafon silinder tunnel
+   menembus jalur dolly-back kamera (±35% f570, membesar sesudahnya),
+   bukan pilar FG. Plafon jadi slab di atas area belakang; pilar FG
+   dipindah keluar jalur. Gate anti-occlusion per frame (clipping
+   near-plane + self-test kelas bug v1 = 100% tertangkap): cover FG
+   maks **21,66%** (plafon f636), subjek tertutup 0, jarak kamera–
+   occluder min 5,36u. Frame 570 v2 bersih (bukti still).
+7. **Transisi match-on-action**: interpolasi kamera/karakter
+   mempertahankan kecepatan ujung; kecepatan di cut f218/f651/f836 =
+   kamera 0,12/0,04/0,10 dan karakter 0,16/0,03/0,02 u/frame —
+   tidak ada hold diam sebelum cut.
+
+Masih di bawah pachinko: value/kecerahan (92 vs 176), hitungan shot
+(4 long-take vs 36), jumlah set/cast, turnaround/OTS, viseme.
+Verdict akhir tetap mata user.
