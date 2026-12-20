@@ -1,0 +1,109 @@
+{
+ "timeline": [
+  {
+   "id": "01",
+   "speaker": "THEO",
+   "set": 1,
+   "start": 0.06,
+   "end": 1.064
+  },
+  {
+   "id": "02",
+   "speaker": "THEO",
+   "set": 1,
+   "start": 1.222,
+   "end": 3.485
+  },
+  {
+   "id": "03",
+   "speaker": "MRS_ALVAREZ",
+   "set": 1,
+   "start": 3.687,
+   "end": 5.481
+  },
+  {
+   "id": "04",
+   "speaker": "THEO",
+   "set": 1,
+   "start": 5.611,
+   "end": 6.862
+  },
+  {
+   "id": "05",
+   "speaker": "THEO",
+   "set": 2,
+   "start": 7.165,
+   "end": 8.898
+  },
+  {
+   "id": "06",
+   "speaker": "PIP",
+   "set": 2,
+   "start": 9.057,
+   "end": 11.067
+  },
+  {
+   "id": "07",
+   "speaker": "THEO",
+   "set": 2,
+   "start": 11.298,
+   "end": 12.513
+  },
+  {
+   "id": "08",
+   "speaker": "PIP",
+   "set": 2,
+   "start": 12.715,
+   "end": 15.98
+  },
+  {
+   "id": "09",
+   "speaker": "THEO",
+   "set": 2,
+   "start": 16.326,
+   "end": 17.147
+  },
+  {
+   "id": "10",
+   "speaker": "PIP",
+   "set": 2,
+   "start": 17.378,
+   "end": 20.461
+  },
+  {
+   "id": "11",
+   "speaker": "THEO",
+   "set": 3,
+   "start": 20.93,
+   "end": 22.573
+  },
+  {
+   "id": "12",
+   "speaker": "PIP",
+   "set": 3,
+   "start": 22.775,
+   "end": 23.673
+  },
+  {
+   "id": "13",
+   "speaker": "THEO",
+   "set": 3,
+   "start": 23.832,
+   "end": 25.059
+  },
+  {
+   "id": "14",
+   "speaker": "PIP",
+   "set": 3,
+   "start": 25.362,
+   "end": 28.55
+  }
+ ],
+ "set_bounds": {
+  "1": 0.06,
+  "2": 7.165,
+  "3": 20.93
+ },
+ "speech_s": 25.39,
+ "gap_scale": 0.722
+}

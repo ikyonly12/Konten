@@ -1,0 +1,468 @@
+{
+ "model": "faster-whisper small.en int8",
+ "language": "en",
+ "words": [
+  {
+   "word": "My",
+   "start": 0.0,
+   "end": 0.22,
+   "prob": 0.539
+  },
+  {
+   "word": "shadow",
+   "start": 0.22,
+   "end": 0.42,
+   "prob": 0.897
+  },
+  {
+   "word": "quit",
+   "start": 0.42,
+   "end": 0.64,
+   "prob": 0.981
+  },
+  {
+   "word": "this",
+   "start": 0.64,
+   "end": 0.76,
+   "prob": 0.993
+  },
+  {
+   "word": "morning,",
+   "start": 0.76,
+   "end": 1.0,
+   "prob": 0.991
+  },
+  {
+   "word": "and",
+   "start": 1.26,
+   "end": 1.36,
+   "prob": 0.726
+  },
+  {
+   "word": "left",
+   "start": 1.36,
+   "end": 1.5,
+   "prob": 0.882
+  },
+  {
+   "word": "me",
+   "start": 1.5,
+   "end": 1.66,
+   "prob": 0.998
+  },
+  {
+   "word": "a",
+   "start": 1.66,
+   "end": 1.74,
+   "prob": 0.94
+  },
+  {
+   "word": "note.",
+   "start": 1.74,
+   "end": 1.88,
+   "prob": 0.995
+  },
+  {
+   "word": "Stop",
+   "start": 2.54,
+   "end": 2.7,
+   "prob": 0.917
+  },
+  {
+   "word": "steppin'",
+   "start": 2.7,
+   "end": 3.02,
+   "prob": 0.75
+  },
+  {
+   "word": "on",
+   "start": 3.02,
+   "end": 3.14,
+   "prob": 0.999
+  },
+  {
+   "word": "me!",
+   "start": 3.14,
+   "end": 3.4,
+   "prob": 0.992
+  },
+  {
+   "word": "Theo,",
+   "start": 3.92,
+   "end": 3.92,
+   "prob": 0.884
+  },
+  {
+   "word": "honey,",
+   "start": 4.26,
+   "end": 4.38,
+   "prob": 0.861
+  },
+  {
+   "word": "shadows",
+   "start": 4.7,
+   "end": 4.74,
+   "prob": 0.983
+  },
+  {
+   "word": "don't",
+   "start": 4.74,
+   "end": 5.12,
+   "prob": 0.997
+  },
+  {
+   "word": "quit.",
+   "start": 5.12,
+   "end": 5.32,
+   "prob": 0.998
+  },
+  {
+   "word": "Then",
+   "start": 5.68,
+   "end": 5.76,
+   "prob": 0.799
+  },
+  {
+   "word": "why",
+   "start": 5.76,
+   "end": 5.96,
+   "prob": 0.96
+  },
+  {
+   "word": "is",
+   "start": 5.96,
+   "end": 6.08,
+   "prob": 0.847
+  },
+  {
+   "word": "yours",
+   "start": 6.08,
+   "end": 6.16,
+   "prob": 0.988
+  },
+  {
+   "word": "waving",
+   "start": 6.16,
+   "end": 6.44,
+   "prob": 0.917
+  },
+  {
+   "word": "at",
+   "start": 6.44,
+   "end": 6.66,
+   "prob": 0.996
+  },
+  {
+   "word": "me?",
+   "start": 6.66,
+   "end": 6.86,
+   "prob": 0.999
+  },
+  {
+   "word": "Whoop,",
+   "start": 7.26,
+   "end": 7.46,
+   "prob": 0.439
+  },
+  {
+   "word": "wait",
+   "start": 7.6,
+   "end": 7.8,
+   "prob": 0.853
+  },
+  {
+   "word": "for",
+   "start": 7.8,
+   "end": 7.94,
+   "prob": 0.999
+  },
+  {
+   "word": "me,",
+   "start": 7.94,
+   "end": 8.12,
+   "prob": 0.999
+  },
+  {
+   "word": "I'm",
+   "start": 8.3,
+   "end": 8.48,
+   "prob": 0.99
+  },
+  {
+   "word": "sorry!",
+   "start": 8.48,
+   "end": 8.72,
+   "prob": 0.998
+  },
+  {
+   "word": "You",
+   "start": 9.1,
+   "end": 9.22,
+   "prob": 0.973
+  },
+  {
+   "word": "said,",
+   "start": 9.22,
+   "end": 9.5,
+   "prob": 0.999
+  },
+  {
+   "word": "stop",
+   "start": 10.1,
+   "end": 10.22,
+   "prob": 0.468
+  },
+  {
+   "word": "following",
+   "start": 10.22,
+   "end": 10.56,
+   "prob": 0.984
+  },
+  {
+   "word": "me.",
+   "start": 10.56,
+   "end": 11.02,
+   "prob": 0.999
+  },
+  {
+   "word": "The",
+   "start": 11.28,
+   "end": 11.4,
+   "prob": 0.769
+  },
+  {
+   "word": "other",
+   "start": 11.4,
+   "end": 11.52,
+   "prob": 0.998
+  },
+  {
+   "word": "kids",
+   "start": 11.52,
+   "end": 11.66,
+   "prob": 0.992
+  },
+  {
+   "word": "laughed",
+   "start": 11.66,
+   "end": 11.94,
+   "prob": 0.91
+  },
+  {
+   "word": "when",
+   "start": 11.94,
+   "end": 12.14,
+   "prob": 0.977
+  },
+  {
+   "word": "I",
+   "start": 12.14,
+   "end": 12.24,
+   "prob": 0.995
+  },
+  {
+   "word": "fell.",
+   "start": 12.24,
+   "end": 12.42,
+   "prob": 0.945
+  },
+  {
+   "word": "I",
+   "start": 12.74,
+   "end": 12.9,
+   "prob": 0.993
+  },
+  {
+   "word": "tripped",
+   "start": 12.9,
+   "end": 13.26,
+   "prob": 0.997
+  },
+  {
+   "word": "too.",
+   "start": 13.26,
+   "end": 13.62,
+   "prob": 0.572
+  },
+  {
+   "word": "Every",
+   "start": 14.74,
+   "end": 15.02,
+   "prob": 0.978
+  },
+  {
+   "word": "single",
+   "start": 15.02,
+   "end": 15.36,
+   "prob": 0.969
+  },
+  {
+   "word": "day.",
+   "start": 15.36,
+   "end": 15.78,
+   "prob": 1.0
+  },
+  {
+   "word": "I",
+   "start": 16.36,
+   "end": 16.46,
+   "prob": 0.939
+  },
+  {
+   "word": "didn't",
+   "start": 16.46,
+   "end": 16.58,
+   "prob": 0.989
+  },
+  {
+   "word": "know",
+   "start": 16.58,
+   "end": 16.74,
+   "prob": 0.902
+  },
+  {
+   "word": "it",
+   "start": 16.74,
+   "end": 16.78,
+   "prob": 0.953
+  },
+  {
+   "word": "hurt",
+   "start": 16.78,
+   "end": 16.94,
+   "prob": 0.921
+  },
+  {
+   "word": "you.",
+   "start": 16.94,
+   "end": 17.12,
+   "prob": 0.997
+  },
+  {
+   "word": "Shadows",
+   "start": 17.52,
+   "end": 17.72,
+   "prob": 0.966
+  },
+  {
+   "word": "feel",
+   "start": 17.72,
+   "end": 17.98,
+   "prob": 0.995
+  },
+  {
+   "word": "everything,",
+   "start": 17.98,
+   "end": 18.42,
+   "prob": 0.996
+  },
+  {
+   "word": "we",
+   "start": 18.92,
+   "end": 19.24,
+   "prob": 0.874
+  },
+  {
+   "word": "just",
+   "start": 19.24,
+   "end": 19.46,
+   "prob": 0.995
+  },
+  {
+   "word": "can't",
+   "start": 19.46,
+   "end": 19.92,
+   "prob": 0.998
+  },
+  {
+   "word": "cry.",
+   "start": 19.92,
+   "end": 20.24,
+   "prob": 0.999
+  },
+  {
+   "word": "Side",
+   "start": 21.66,
+   "end": 22.14,
+   "prob": 0.884
+  },
+  {
+   "word": "by",
+   "start": 22.14,
+   "end": 22.28,
+   "prob": 0.853
+  },
+  {
+   "word": "side.",
+   "start": 22.28,
+   "end": 22.5,
+   "prob": 0.998
+  },
+  {
+   "word": "Beside",
+   "start": 22.76,
+   "end": 23.2,
+   "prob": 0.957
+  },
+  {
+   "word": "you.",
+   "start": 23.2,
+   "end": 23.5,
+   "prob": 0.996
+  },
+  {
+   "word": "Beside",
+   "start": 23.82,
+   "end": 24.08,
+   "prob": 0.953
+  },
+  {
+   "word": "me.",
+   "start": 24.08,
+   "end": 24.36,
+   "prob": 0.988
+  },
+  {
+   "word": "Forever.",
+   "start": 24.68,
+   "end": 24.84,
+   "prob": 0.987
+  },
+  {
+   "word": "Fine.",
+   "start": 25.42,
+   "end": 25.72,
+   "prob": 0.993
+  },
+  {
+   "word": "But",
+   "start": 26.92,
+   "end": 27.06,
+   "prob": 0.995
+  },
+  {
+   "word": "on",
+   "start": 27.06,
+   "end": 27.26,
+   "prob": 0.989
+  },
+  {
+   "word": "Fridays,",
+   "start": 27.26,
+   "end": 27.62,
+   "prob": 0.975
+  },
+  {
+   "word": "I",
+   "start": 27.86,
+   "end": 27.98,
+   "prob": 0.998
+  },
+  {
+   "word": "lead.",
+   "start": 27.98,
+   "end": 28.28,
+   "prob": 0.962
+  }
+ ]
+}
