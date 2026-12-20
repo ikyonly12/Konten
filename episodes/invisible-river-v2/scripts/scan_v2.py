@@ -64,6 +64,10 @@ for beat in T['beats']:
         if (len(groups[i]) <= 2 and len(groups[i-1]) + len(groups[i]) <= 4) or \
            (last in FUNC and len(groups[i-1]) + len(groups[i]) <= 5):
             groups[i-1] = groups[i-1] + groups[i]; groups.pop(i)
+    for i in range(len(groups) - 1, -1, -1):
+        if len(' '.join(groups[i])) > 25 and len(groups[i]) >= 4:
+            half = -(-len(groups[i]) // 2)
+            groups[i:i+1] = [groups[i][:half], groups[i][half:]]
     weights = [len(' '.join(g)) + 3 for g in groups]
     acc = beat['start']
     for g, wt in zip(groups, weights):

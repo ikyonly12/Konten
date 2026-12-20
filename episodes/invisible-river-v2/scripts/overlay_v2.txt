@@ -43,6 +43,12 @@ const CHUNKS: Chunk[] = (() => {
         groups[i - 1] = groups[i - 1].concat(groups[i]); groups.splice(i, 1);
       }
     }
+    for (let i = groups.length - 1; i >= 0; i--) {
+      if (groups[i].join(' ').length > 25 && groups[i].length >= 4) {
+        const half = Math.ceil(groups[i].length / 2);
+        groups.splice(i, 1, groups[i].slice(0, half), groups[i].slice(half));
+      }
+    }
     const weights = groups.map((g) => g.join(' ').length + 3);
     const total = weights.reduce((a, b) => a + b, 0);
     let acc = beat.start;

@@ -26,14 +26,14 @@ BEATS = [
 MEMORY = 10
 GAP = 0.16          # tight gaps -> pace
 HUSH = 0.46         # gap before memory line (0.3s+ of true hush after decay)
-HEAD, TAIL = 0.25, 2.6   # tail: music/rain resolve + loop breath
+HEAD, TAIL = 0.25, 1.7   # tail: music/rain resolve + loop breath
 
 def synth():
     k = Kokoro(os.path.expanduser('~/workspace/tools/kokoro/kokoro-v1.0.onnx'),
                os.path.expanduser('~/workspace/tools/kokoro/voices-v1.0.bin'))
     clips = []
     for i, text in enumerate(BEATS):
-        s, sr = k.create(text, voice='am_michael', speed=0.98, lang='en-us')
+        s, sr = k.create(text, voice='am_michael', speed=0.90, lang='en-us')
         s = np.asarray(s, dtype=np.float64)
         # trim near-silence edges, keep 30ms
         env = np.abs(s)
@@ -196,7 +196,7 @@ def main():
     premaster *= 0.89 / peak
     sf.write('audio/premaster.wav', premaster, SR, subtype='PCM_16')
     json.dump({'duration': dur, 'words': words, 'pace_wpm': round(words / speech * 60, 1),
-               'beats': beats, 'voice': 'Kokoro am_michael speed 0.98',
+               'beats': beats, 'voice': 'Kokoro am_michael speed 0.90',
                'music_amb_foley': 'procedural original (numpy), no samples'},
               open('audio/timing.json', 'w'), indent=1)
     # loudnorm two-pass to -14 LUFS, TP -1.5

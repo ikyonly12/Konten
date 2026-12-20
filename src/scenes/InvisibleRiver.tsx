@@ -282,7 +282,7 @@ const stormCurve = new THREE.CatmullRomCurve3(STORM_PTS.map((p) => V(...p)));
 const sewerCurve = new THREE.CatmullRomCurve3(SEWER_PTS.map((p) => V(...p)));
 
 // rain intensity over story time (0..1); returns to hook level at the end for the loop
-const rainAt = (t: number) => 0.45 + 0.55 * ss(10.06, 14.85, t) - 0.3 * ss(23.11, 28.74, t) - 0.55 * ss(34.94, 39.44, t) + 0.3 * ss(42.0, 44.5, t);
+const rainAt = (t: number) => 0.45 + 0.55 * ss(10.03, 14.72, t) - 0.3 * ss(22.87, 28.39, t) - 0.55 * ss(34.32, 38.87, t) + 0.3 * ss(42.0, 44.5, t);
 
 // ---------- set pieces ----------
 type Tex = ReturnType<typeof useTextures>;
@@ -469,15 +469,15 @@ const Rain: React.FC<{t: number; tex: THREE.Texture}> = ({t, tex}) => {
 
 // ---------- hero raindrop + fellow travellers ----------
 const DROP_KEYS: [number, P3][] = [
-  [0, [-3.0, 3.42, -0.9]], [3.81, [-3.0, 3.42, -0.9]], [4.91, [-0.3, 2.68, -0.35]],
-  [6.15, [-0.3, 0.32, -0.35]], [10.46, [-0.38, 0.2, 0.95]], [14.45, [-0.4, 0.14, 2.0]],
-  [15.75, [-0.4, -1.0, 2.62]],
+  [0, [-3.0, 3.42, -0.9]], [3.75, [-3.0, 3.42, -0.9]], [4.85, [-0.3, 2.68, -0.35]],
+  [6.07, [-0.3, 0.32, -0.35]], [10.43, [-0.38, 0.2, 0.95]], [14.32, [-0.4, 0.14, 2.0]],
+  [15.62, [-0.4, -1.0, 2.62]],
 ];
-const heroU = (t: number) => t < 15.75 ? -1 : lerp(0.035, 0.985, ss(15.75, 30.95, t));
+const heroU = (t: number) => t < 15.62 ? -1 : lerp(0.035, 0.985, ss(15.62, 30.46, t));
 const dropPos = (t: number): P3 => {
   if (t >= 42.9) return DROP_KEYS[0][1];
-  if (t > 30.95) return [15.75, -0.72, 1.75];
-  if (t >= 15.75) { const p = stormCurve.getPointAt(heroU(t)); return [p.x, p.y + 0.05, p.z + 0.24]; }
+  if (t > 30.46) return [15.75, -0.72, 1.75];
+  if (t >= 15.62) { const p = stormCurve.getPointAt(heroU(t)); return [p.x, p.y + 0.05, p.z + 0.24]; }
   for (let i = 0; i < DROP_KEYS.length - 1; i++) {
     const [t0, p0] = DROP_KEYS[i], [t1, p1] = DROP_KEYS[i + 1];
     if (t <= t1) { const u = ss(t0, t1, t); return [lerp(p0[0], p1[0], u), lerp(p0[1], p1[1], u), lerp(p0[2], p1[2], u)]; }
@@ -487,7 +487,7 @@ const dropPos = (t: number): P3 => {
 const HeroDrop: React.FC<{t: number; tex: Tex}> = ({t, tex}) => {
   const pos = dropPos(t);
   const grow = t >= 42.9 ? ss(42.9, 44.5, t) : 1;
-  const merge = 1 - ss(30.95 + 0.6, 30.95 + 3, t) * (t < 42.9 ? 1 : 0);
+  const merge = 1 - ss(30.46 + 0.6, 30.46 + 3, t) * (t < 42.9 ? 1 : 0);
   const s = Math.max(0.001, grow * merge) * (1 + Math.sin(t * 5.2242) * 0.05);
   return (
     <group>
@@ -506,8 +506,8 @@ const HeroDrop: React.FC<{t: number; tex: Tex}> = ({t, tex}) => {
       <Glow tex={tex.glow} pos={pos} scale={1.15 * s + 0.15} color="#4fc3ee" opacity={0.42 * s} />
       {/* splash ripples where the drop becomes the creek */}
       {[0, 1, 2].map((i) => {
-        const u = fract((t - 30.95) / 2.6 + i / 3);
-        const on = t > 30.95 && t < 30.95 + 9 ? (1 - u) * 0.75 : 0;
+        const u = fract((t - 30.46) / 2.6 + i / 3);
+        const on = t > 30.46 && t < 30.46 + 9 ? (1 - u) * 0.75 : 0;
         return on > 0.01 ? (
           <mesh key={i} position={[15.75, -0.86, 1.75]} rotation={[-Math.PI / 2, 0, 0]} scale={[1, 0.62, 1]}>
             <ringGeometry args={[0.24 + u * 1.15, 0.3 + u * 1.15, 36]} />
@@ -581,9 +581,9 @@ const World: React.FC<{t: number; tex: Tex}> = ({t, tex}) => {
   }), []);
   const carX = -13 + fract(t / (DURATION_S / 4) + 0.24) * 34; // same place at t=0 and t=end: loop
   const leafPile = 1;
-  const sheenS = ss(31.35, 34.94, t) * (1 - ss(42.5, 44.5, t));
+  const sheenS = ss(30.86, 34.32, t) * (1 - ss(42.5, 44.5, t));
   const fishU = fract(t / 3.71);
-  const fishOn = t > 31.35;
+  const fishOn = t > 30.86;
   return (
     <group>
       {/* sky, sun, hills, clouds */}
@@ -887,16 +887,16 @@ const World: React.FC<{t: number; tex: Tex}> = ({t, tex}) => {
       </group>
       {/* hero drop + what rides along */}
       <HeroDrop t={t} tex={tex} />
-      <Follower t={t} start={[0.72, 0.24, 1.98]} joinT={15.55} lag={0.028} floatPos={[16.7, -0.82, 1.85]}>
+      <Follower t={t} start={[0.72, 0.24, 1.98]} joinT={15.42} lag={0.028} floatPos={[16.7, -0.82, 1.85]}>
         <Leaf color="#c96a24" />
       </Follower>
-      <Follower t={t} start={[0.3, 0.2, 1.9]} joinT={16.35} lag={0.045} floatPos={[17.4, -0.82, 1.2]} spin={-0.8}>
+      <Follower t={t} start={[0.3, 0.2, 1.9]} joinT={16.22} lag={0.045} floatPos={[17.4, -0.82, 1.2]} spin={-0.8}>
         <Leaf color="#7a9a3a" />
       </Follower>
-      <Follower t={t} start={[-0.55, 0.16, 0.3]} joinT={17.15} lag={0.062} floatPos={[17.15, -0.84, 1.55]} spin={0.5}>
+      <Follower t={t} start={[-0.55, 0.16, 0.3]} joinT={17.02} lag={0.062} floatPos={[17.15, -0.84, 1.55]} spin={0.5}>
         <Sph pos={[0, 0, 0]} r={0.19} color="#14161c" scale={[1.25, 0.55, 1]} rough={0.12} emissive="#2a2a4a" ei={0.5} />
       </Follower>
-      <Follower t={t} start={[0.98, 0.14, 0.42]} joinT={18.33} lag={0.08} floatPos={[18.1, -0.86, 1.7]} spin={1.4}>
+      <Follower t={t} start={[0.98, 0.14, 0.42]} joinT={18.23} lag={0.08} floatPos={[18.1, -0.86, 1.7]} spin={1.4}>
         <group>
           {[[0, 0, 0], [0.14, 0.05, 0.06], [-0.12, 0.04, -0.05], [0.05, -0.06, 0.1]].map((p, i) => (
             <Sph key={i} pos={p as P3} r={0.065} color="#f4f1e8" rough={0.6} />
@@ -921,16 +921,16 @@ const World: React.FC<{t: number; tex: Tex}> = ({t, tex}) => {
 const CAM_KEYS: {t: number; pos: P3; tgt: P3; fov: number}[] = [
   {t: 0, pos: [-2.2, 2.6, 16.5], tgt: [0.2, 1.15, 0], fov: 44},
   {t: 0.7, pos: [-2.35, 2.65, 14.9], tgt: [-0.1, 1.25, 0], fov: 44},
-  {t: 3.81, pos: [-2.6, 2.7, 14.5], tgt: [-0.6, 1.3, 0], fov: 44},
-  {t: 6.55, pos: [-3.6, 3.0, 10.8], tgt: [-1.7, 2.0, -0.3], fov: 43},
-  {t: 10.06, pos: [-1.4, 1.7, 11.5], tgt: [-0.7, 0.8, 0.4], fov: 44},
-  {t: 15.65, pos: [0.4, 0.1, 12.8], tgt: [2.0, -0.85, 0.8], fov: 44},
-  {t: 20.33, pos: [4.8, -0.3, 12.2], tgt: [6.6, -1.0, 0.8], fov: 44},
-  {t: 25.84, pos: [7.6, 1.6, 14.8], tgt: [9.2, -0.1, 0.5], fov: 44},
-  {t: 31.35, pos: [13.2, 2.8, 15.0], tgt: [16.8, -0.6, 0.7], fov: 44},
-  {t: 34.24, pos: [13.5, 3.0, 15.3], tgt: [16.8, -0.55, 0.7], fov: 44},
-  {t: 39.44, pos: [6.5, 2.8, 17.5], tgt: [6.0, 0.8, 0], fov: 45},
-  {t: 40.44, pos: [1.5, 2.7, 16.8], tgt: [1.2, 1.05, 0], fov: 44},
+  {t: 3.75, pos: [-2.6, 2.7, 14.5], tgt: [-0.6, 1.3, 0], fov: 44},
+  {t: 6.47, pos: [-3.6, 3.0, 10.8], tgt: [-1.7, 2.0, -0.3], fov: 43},
+  {t: 10.03, pos: [-1.4, 1.7, 11.5], tgt: [-0.7, 0.8, 0.4], fov: 44},
+  {t: 15.52, pos: [0.4, 0.1, 12.8], tgt: [2.0, -0.85, 0.8], fov: 44},
+  {t: 20.17, pos: [4.8, -0.3, 12.2], tgt: [6.6, -1.0, 0.8], fov: 44},
+  {t: 25.55, pos: [7.6, 1.6, 14.8], tgt: [9.2, -0.1, 0.5], fov: 44},
+  {t: 30.86, pos: [13.2, 2.8, 15.0], tgt: [16.8, -0.6, 0.7], fov: 44},
+  {t: 33.62, pos: [13.5, 3.0, 15.3], tgt: [16.8, -0.55, 0.7], fov: 44},
+  {t: 38.87, pos: [6.5, 2.8, 17.5], tgt: [6.0, 0.8, 0], fov: 45},
+  {t: 39.87, pos: [1.5, 2.7, 16.8], tgt: [1.2, 1.05, 0], fov: 44},
   {t: 44.5, pos: [-2.2, 2.6, 16.5], tgt: [0.2, 1.15, 0], fov: 44},
 ];
 const camPosCurve = new THREE.CatmullRomCurve3(CAM_KEYS.map((k) => V(...k.pos)), false, 'catmullrom', 0.32);
@@ -947,10 +947,10 @@ const sampleCam = (t: number) => {
 type Phase = {t: number; key: string; keyI: number; keyPos: P3; hemiI: number; fog: string; expo: number};
 const PHASES: Phase[] = [
   {t: 0, key: '#ffe2b8', keyI: 2.7, keyPos: [-14, 16, 12], hemiI: 0.95, fog: '#f2ddc0', expo: 1.1},
-  {t: 10.06, key: '#ffe6c4', keyI: 2.6, keyPos: [-13, 15, 12], hemiI: 0.9, fog: '#ecdcc4', expo: 1.08},
-  {t: 23.11, key: '#ffe9cc', keyI: 2.35, keyPos: [-10, 13, 13], hemiI: 0.78, fog: '#dfe4cc', expo: 1.03},
-  {t: 31.35, key: '#ffd9a0', keyI: 3.0, keyPos: [-19, 8, 10], hemiI: 0.98, fog: '#f6d9ae', expo: 1.14},
-  {t: 39.44, key: '#ffe2b8', keyI: 2.7, keyPos: [-14, 16, 12], hemiI: 0.95, fog: '#f2ddc0', expo: 1.1},
+  {t: 10.03, key: '#ffe6c4', keyI: 2.6, keyPos: [-13, 15, 12], hemiI: 0.9, fog: '#ecdcc4', expo: 1.08},
+  {t: 22.87, key: '#ffe9cc', keyI: 2.35, keyPos: [-10, 13, 13], hemiI: 0.78, fog: '#dfe4cc', expo: 1.03},
+  {t: 30.86, key: '#ffd9a0', keyI: 3.0, keyPos: [-19, 8, 10], hemiI: 0.98, fog: '#f6d9ae', expo: 1.14},
+  {t: 38.87, key: '#ffe2b8', keyI: 2.7, keyPos: [-14, 16, 12], hemiI: 0.95, fog: '#f2ddc0', expo: 1.1},
   {t: 44.5, key: '#ffe2b8', keyI: 2.7, keyPos: [-14, 16, 12], hemiI: 0.95, fog: '#f2ddc0', expo: 1.1},
 ];
 const phaseAt = (t: number) => {
@@ -1002,7 +1002,7 @@ const Scene: React.FC<{t: number}> = ({t}) => {
 // ---------- captions + living infographic overlay (DOM, safe margins) ----------
 // Beats from audio/timing.json (Kokoro am_michael). Labels live here, never as
 // 3D sprites: left/top safe zone, subtitle capsule pinned low, no overlap.
-const BEATS: {start: number; end: number; text: string}[] = [{"start": 0.27, "end": 3.632, "text": "There's a river under your street, and it's not the sewer."}, {"start": 3.805, "end": 5.381, "text": "Follow one raindrop."}, {"start": 5.553, "end": 7.262, "text": "Your house has two exits."}, {"start": 7.435, "end": 9.885, "text": "Toilet and sink water goes to treatment."}, {"start": 10.058, "end": 14.673, "text": "But rain on your driveway? Different pipe. No filter. No treatment."}, {"start": 14.846, "end": 17.554, "text": "Leaves, oil, and fertilizer ride along."}, {"start": 17.727, "end": 22.938, "text": "In most towns with separate pipes, it runs straight to a creek, river, or lake."}, {"start": 23.111, "end": 28.57, "text": "Some older cities combine both pipes. About forty million people live there."}, {"start": 28.743, "end": 31.179, "text": "So your curb drain isn't a trash can."}, {"start": 31.351, "end": 34.443, "text": "It's the front door \u2014 of the water your kids play in."}, {"start": 34.94, "end": 39.267, "text": "Only rain down the drain, because that drain is already a river."}, {"start": 39.439, "end": 42.671, "text": "Does your street flood when it rains? Tell me your city."}];
+const BEATS: {start: number; end: number; text: string}[] = [{"start": 0.25, "end": 3.588, "text": "There's a river under your street, and it's not the sewer."}, {"start": 3.748, "end": 5.312, "text": "Follow one raindrop."}, {"start": 5.472, "end": 7.123, "text": "Your house has two exits."}, {"start": 7.283, "end": 9.87, "text": "Toilet and sink water goes to treatment."}, {"start": 10.03, "end": 14.56, "text": "But rain on your driveway? Different pipe. No filter. No treatment."}, {"start": 14.72, "end": 17.466, "text": "Leaves, oil, and fertilizer ride along."}, {"start": 17.626, "end": 22.706, "text": "In most towns with separate pipes, it runs straight to a creek, river, or lake."}, {"start": 22.866, "end": 28.23, "text": "Some older cities combine both pipes. About forty million people live there."}, {"start": 28.39, "end": 30.697, "text": "So your curb drain isn't a trash can."}, {"start": 30.857, "end": 33.864, "text": "It's the front door \u2014 of the water your kids play in."}, {"start": 34.324, "end": 38.709, "text": "Only rain down the drain, because that drain is already a river."}, {"start": 38.869, "end": 42.056, "text": "Does your street flood when it rains? Tell me your city."}];
 type Chunk = {start: number; end: number; text: string};
 const CHUNKS: Chunk[] = (() => {
   // clause-first balanced chunking: never end a chunk on your/the/a/of
@@ -1042,6 +1042,12 @@ const CHUNKS: Chunk[] = (() => {
       if ((groups[i].length <= 2 && groups[i - 1].length + groups[i].length <= 4)
           || (FUNC.has(last) && groups[i - 1].length + groups[i].length <= 5)) {
         groups[i - 1] = groups[i - 1].concat(groups[i]); groups.splice(i, 1);
+      }
+    }
+    for (let i = groups.length - 1; i >= 0; i--) {
+      if (groups[i].join(' ').length > 25 && groups[i].length >= 4) {
+        const half = Math.ceil(groups[i].length / 2);
+        groups.splice(i, 1, groups[i].slice(0, half), groups[i].slice(half));
       }
     }
     const weights = groups.map((g) => g.join(' ').length + 3);
@@ -1135,7 +1141,7 @@ const ChipLabel: React.FC<{children: React.ReactNode}> = ({children}) => (
 const countTo = (t: number, a: number, b: number, target: number) =>
   Math.round(target * ss(a, b, t));
 // depth ruler: dot travels surface -> storm pipe -> sewer -> creek -> surface
-const DEPTH_KEYS: [number, number][] = [[0, 0], [10.06, 0], [14.85, -4], [17.55, -6], [25.84, -10], [31.35, -3], [34.94, 0], [44.5, 0]];
+const DEPTH_KEYS: [number, number][] = [[0, 0], [10.03, 0], [14.72, -4], [17.47, -6], [25.55, -10], [30.86, -3], [34.32, 0], [44.5, 0]];
 const depthAt = (t: number) => {
   for (let i = 0; i < DEPTH_KEYS.length - 1; i++) {
     const [t0, d0] = DEPTH_KEYS[i], [t1, d1] = DEPTH_KEYS[i + 1];
@@ -1144,7 +1150,7 @@ const depthAt = (t: number) => {
   return 0;
 };
 const DepthRuler: React.FC<{t: number}> = ({t}) => {
-  const o = fadeIO(t, 10.06, 10.06 + 0.6, 31.35, 31.35 + 0.8);
+  const o = fadeIO(t, 10.03, 10.03 + 0.6, 30.86, 30.86 + 0.8);
   if (o <= 0.01) return null;
   const depth = depthAt(t); // 0..-10 ft
   const H = 410;
@@ -1168,9 +1174,9 @@ const DepthRuler: React.FC<{t: number}> = ({t}) => {
 };
 // route line drawn as the drop travels: HOUSE -> DRAIN -> PIPE -> CREEK
 const RouteLine: React.FC<{t: number}> = ({t}) => {
-  const o = fadeIO(t, 3.81, 3.81 + 0.6, 32.55, 32.55 + 0.8);
+  const o = fadeIO(t, 3.75, 3.75 + 0.6, 32.06, 32.06 + 0.8);
   if (o <= 0.01) return null;
-  const p = ss(3.81, 32.55 - 1.2, t);
+  const p = ss(3.75, 32.06 - 1.2, t);
   const stops = ['HOUSE', 'DRAIN', 'PIPE', 'CREEK'];
   return (
     <div style={{position: 'absolute', left: 150, right: 250, top: 1046, opacity: o,
@@ -1204,27 +1210,27 @@ const Overlay: React.FC<{t: number}> = ({t}) => (
     }}>UNDER AMERICA</div>
     <BigText t={t} a={-0.5} b={0} c={2.0} d={2.5}
       lines={['A RIVER', 'UNDERFOOT']} accent="RIVER" compact />
-    <BigText t={t} a={34.94} b={34.94 + 0.45} c={40.64} d={40.64 + 0.8}
+    <BigText t={t} a={34.32} b={34.32 + 0.45} c={40.07} d={40.07 + 0.8}
       lines={['ONLY RAIN', 'down the drain']} accent="RAIN" />
-    <Chip t={t} top={580} a={5.55} b={5.55 + 0.4} c={9.88} d={9.88 + 0.5}>
-      <BigNum>{countTo(t, 5.55, 5.55 + 0.9, 2)}</BigNum>{' '}
+    <Chip t={t} top={580} a={5.47} b={5.47 + 0.4} c={9.87} d={9.87 + 0.5}>
+      <BigNum>{countTo(t, 5.47, 5.47 + 0.9, 2)}</BigNum>{' '}
       <ChipLabel>EXITS<br />ONE HOUSE</ChipLabel>
     </Chip>
-    <Chip t={t} top={580} a={12.6} b={12.6 + 0.4} c={14.95} d={14.95 + 0.5}>
+    <Chip t={t} top={580} a={12.52} b={12.52 + 0.4} c={14.82} d={14.82 + 0.5}>
       <BigNum>{0}</BigNum>{' '}
       <ChipLabel>FILTERS · {0} TREATMENT<br />ON THE RAIN PIPE</ChipLabel>
     </Chip>
-    <Chip t={t} top={580} a={15.65} b={15.65 + 0.5} c={17.03} d={17.03 + 0.6}>
+    <Chip t={t} top={580} a={15.52} b={15.52 + 0.5} c={16.93} d={16.93 + 0.6}>
       <ChipLabel><span style={{color: '#0e8fc4'}}>━ STORM → CREEK</span><br />
       <span style={{color: '#9a5f36'}}>━ SEWER → TREATMENT</span></ChipLabel>
     </Chip>
-    <Chip t={t} top={580} a={17.73} b={17.73 + 0.5} c={22.51} d={22.51 + 0.6}>
+    <Chip t={t} top={580} a={17.63} b={17.63 + 0.5} c={22.27} d={22.27 + 0.6}>
       <ChipLabel>SEPARATE PIPES<br />STORMWATER → WATERWAY</ChipLabel>
       <div style={{fontSize: 28, fontWeight: 700, color: '#5a7a8a', marginTop: 6}}>Source: U.S. EPA</div>
     </Chip>
-    <Chip t={t} top={580} a={23.51} b={23.51 + 0.5} c={31.18} d={31.18 + 0.6}>
-      <BigNum>{countTo(t, 23.51, 23.51 + 1.6, 40)}M</BigNum>{' '}
-      <ChipLabel>PEOPLE · {countTo(t, 23.51, 23.51 + 1.6, 772)}<br />
+    <Chip t={t} top={580} a={23.27} b={23.27 + 0.5} c={30.7} d={30.7 + 0.6}>
+      <BigNum>{countTo(t, 23.27, 23.27 + 1.6, 40)}M</BigNum>{' '}
+      <ChipLabel>PEOPLE · {countTo(t, 23.27, 23.27 + 1.6, 772)}<br />
       COMBINED-SEWER TOWNS</ChipLabel>
       <div style={{fontSize: 28, fontWeight: 700, color: '#5a7a8a', marginTop: 6}}>Source: U.S. EPA</div>
     </Chip>

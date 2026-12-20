@@ -6,7 +6,7 @@ Updates audio/timing.json (scaled beats, duration padded to whole 0.5s)."""
 import json, math, subprocess
 import numpy as np
 import soundfile as sf
-STRETCH = 1.08
+STRETCH = 1.0  # voice synth at final pace, no atempo artifact
 subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', 'audio/premaster.wav',
                 '-filter:a', f'atempo={1/STRETCH:.6f}', 'audio/premaster_slow.wav'], check=True)
 x, sr = sf.read('audio/premaster_slow.wav')
@@ -43,10 +43,14 @@ x = np.tanh(x * 1.9) / np.tanh(1.9) * 0.86  # peak control -> linear loudnorm, k
 sf.write('audio/premaster2.wav', x, sr, subtype='PCM_16')
 words = T['words']; speech = beats[-1]['end'] - beats[0]['start']
 T.update({'duration': dur, 'beats': beats, 'pace_wpm': round(words / speech * 60, 1),
-          'voice': 'Kokoro am_michael speed 0.98, atempo x1.08'})
+          'voice': 'Kokoro am_michael speed 0.90'})
 json.dump(T, open('audio/timing.json', 'w'), indent=1)
 print(f"duration={dur} pace={T['pace_wpm']}wpm")
-r = subprocess.run(['ffmpeg', '-i', 'audio/premaster2.wav', '-af',
+subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', 'audio/premaster2.wav', '-af',
+                'highpass=f=80,equalizer=f=3200:width_type=o:width=1.6:gain=3.5,'
+                'equalizer=f=6500:width_type=o:width=1.2:gain=2,alimiter=limit=0.72:level=false',
+                '-ar', str(sr), 'audio/premaster3.wav'], check=True)
+r = subprocess.run(['ffmpeg', '-i', 'audio/premaster3.wav', '-af',
                     'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json',
                     '-f', 'null', '-'], capture_output=True, text=True)
 stats = json.loads(r.stderr[r.stderr.rindex('{'):r.stderr.rindex('}') + 1])
@@ -54,7 +58,7 @@ print('measured:', stats)
 af = (f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={stats['input_i']}"
       f":measured_TP={stats['input_tp']}:measured_LRA={stats['input_lra']}"
       f":measured_thresh={stats['input_thresh']}:offset={stats['target_offset']}:linear=true")
-subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', 'audio/premaster2.wav',
+subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', 'audio/premaster3.wav',
                 '-af', af, '-ar', str(sr), 'audio/master.wav'], check=True)
 subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', 'audio/master.wav',
                 '-c:a', 'aac', '-b:a', '192k', 'public/invisible-river-v2-master.m4a'], check=True)
