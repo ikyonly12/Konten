@@ -31,3 +31,22 @@ Amerika, diceritakan mengikuti satu benda kecil (tetes air, dsb).
 5. Scanner/gate `core/gates/` hijau sebelum render.
 6. Render via Actions workflow `render.yml` shard paralel; verifikasi MP4 final.
 7. Paket upload di `episodes/<episode>/` (judul, deskripsi, pin, sampul, hashtag).
+
+## Struktur narasi (rumus seri)
+1. **Hook (0-3 dtk):** klaim mengejutkan tentang hal di bawah kaki penonton
+   ("There's a river running under your street right now"), benda kecil
+   mulai bergerak di frame pertama.
+2. **Ikuti satu benda:** kamera menempel pada satu subjek kecil (tetes air,
+   koin, sinyal) sepanjang perjalanan; penonton tidak pernah kehilangan arah.
+3. **Dua jalur / kontras:** tunjukkan sistem yang dikira penonton vs sistem
+   sebenarnya (sewer diolah vs storm langsung ke creek). Label selalu terbaca.
+4. **Eskalasi kotor:** apa yang ikut terbawa di perjalanan (oli, pupuk,
+   sampah) — taruhan naik secara visual, bukan cuma kata.
+5. **Payoff personal:** sistem tersembunyi itu menyentuh hidup penonton
+   ("the front door of the creek your kids play in").
+6. **Kalimat memori:** satu kalimat yang bisa diulang penonton
+   ("Only rain down the drain, because that drain is already a river").
+7. **CTA bahan bakar seri:** minta kota/kasus penonton untuk episode berikut.
+8. **Loop:** frame akhir kembali ke frame awal.
+Naskah 120-160 kata, fakta terverifikasi terpisah dari dramatisasi,
+satu sistem tersembunyi per episode, tidak mengulang sistem episode lalu.
