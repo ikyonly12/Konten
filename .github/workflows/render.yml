@@ -1,0 +1,106 @@
+name: Render episode (shard paralel)
+
+on:
+  workflow_dispatch:
+    inputs:
+      composition:
+        description: "Composition id (src/Root.tsx)"
+        required: true
+        default: "InvisibleRiver"
+      start_frame:
+        description: "Frame awal rentang render"
+        required: true
+        default: "456"
+      end_frame:
+        description: "Frame akhir rentang render"
+        required: true
+        default: "1823"
+      shards:
+        description: "Jumlah shard (maks 40)"
+        required: true
+        default: "40"
+      audio_b64:
+        description: "Path master audio .b64 di repo"
+        required: true
+        default: "public/invisible-river-master.m4a.b64"
+      audio_out:
+        description: "Nama file audio hasil decode di public/"
+        required: true
+        default: "invisible-river-master.m4a"
+
+permissions:
+  contents: read
+
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Hitung rentang frame shard ini
+        id: range
+        run: |
+          python3 - <<'PY'
+          import os, math
+          first=int("${{ inputs.start_frame }}"); last=int("${{ inputs.end_frame }}")
+          total=last-first+1; shards=min(int("${{ inputs.shards }}"),40)
+          idx=int("${{ matrix.shard }}")
+          per=math.ceil(total/shards); start=first+idx*per; end=min(start+per,last+1)-1
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:
+              f.write(f"skip={'true' if start>last or idx>=shards else 'false'}\n")
+              f.write(f"start={start}\nend={end}\n")
+          PY
+      - uses: actions/setup-node@v4
+        if: steps.range.outputs.skip == 'false'
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependensi + browser Remotion
+        if: steps.range.outputs.skip == 'false'
+        run: |
+          npm ci --no-audit --no-fund
+          npx remotion browser ensure
+          base64 -d "${{ inputs.audio_b64 }}" > "public/${{ inputs.audio_out }}"
+      - name: Render shard ${{ matrix.shard }} (frame ${{ steps.range.outputs.start }}-${{ steps.range.outputs.end }})
+        if: steps.range.outputs.skip == 'false'
+        run: |
+          mkdir -p out
+          npx remotion render src/index.ts "${{ inputs.composition }}" "out/shard-${{ matrix.shard }}.mp4" \
+            --frames=${{ steps.range.outputs.start }}-${{ steps.range.outputs.end }} \
+            --gl=angle --concurrency=2 --muted --overwrite
+      - uses: actions/upload-artifact@v4
+        if: steps.range.outputs.skip == 'false'
+        with:
+          name: shard-${{ matrix.shard }}
+          path: out/shard-${{ matrix.shard }}.mp4
+          retention-days: 3
+
+  merge:
+    needs: shard
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: shard-*
+          path: shards
+          merge-multiple: true
+      - name: Gabung shard + mux audio master
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          ls shards/ | sort -t- -k2 -n | sed "s|^|file '$PWD/shards/|;s|$|'|" > list.txt
+          cat list.txt
+          base64 -d "${{ inputs.audio_b64 }}" > master-audio.m4a
+          ffmpeg -y -f concat -safe 0 -i list.txt -i master-audio.m4a \
+            -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -shortest \
+            -movflags +faststart episode-final.mp4
+          ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate \
+            -show_entries format=duration -of default=noprint_wrappers=1 episode-final.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: episode-final
+          path: episode-final.mp4
+          retention-days: 14
