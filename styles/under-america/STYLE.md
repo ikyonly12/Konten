@@ -15,8 +15,9 @@ Amerika, diceritakan mengikuti satu benda kecil (tetes air, dsb).
   bata/air), partikel hujan/aliran, label pipa/sistem selalu terbaca.
 - Subtitle Inggris burned-in, chunk 2-4 kata, plate kontras tinggi, zona aman;
   hook teks di frame pertama.
-- Suara: Piper TTS lokal en_US-libritts_r-medium, speaker disesuaikan naskah;
-  atribusi CC BY 4.0 di paket upload (lihat LICENSES/LibriTTS-R.md).
+- Suara (casting terkunci): Kokoro-82M lokal, voice `am_michael` (cowok,
+  dokumenter) — satu voice narator tetap untuk seluruh seri Under America.
+  Lisensi Apache 2.0 (kode + weights), aman komersial.
 - CTA komentar yang jadi bahan bakar episode berikutnya (mis. sebut kotamu).
 
 ## Still contoh
@@ -27,7 +28,7 @@ Amerika, diceritakan mengikuti satu benda kecil (tetes air, dsb).
 2. Naskah Inggris 120-160 kata, hook detik pertama, satu kalimat memori, CTA.
 3. Scene baru di `src/scenes/`, daftarkan composition di `src/Root.tsx`
    (1080x1920, 30fps), deterministik fungsi murni frame.
-4. Audio Piper lokal, master -14 LUFS, simpan `public/<episode>-master.m4a.b64`.
+4. Audio Kokoro-82M lokal voice `am_michael`, master -14 LUFS, simpan `public/<episode>-master.m4a.b64`.
 5. Scanner/gate `core/gates/` hijau sebelum render.
 6. Render via Actions workflow `render.yml` shard paralel; verifikasi MP4 final.
 7. Paket upload di `episodes/<episode>/` (judul, deskripsi, pin, sampul, hashtag).
