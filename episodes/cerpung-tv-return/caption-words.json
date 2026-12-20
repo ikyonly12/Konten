@@ -449,15 +449,15 @@
  },
  {
   "word": "I",
-  "start": 24.18,
-  "end": 24.26,
+  "start": 24.12,
+  "end": 24.24,
   "speaker": "DAN",
   "line": "07",
   "highlight": false
  },
  {
   "word": "returned",
-  "start": 24.18,
+  "start": 24.24,
   "end": 24.5,
   "speaker": "DAN",
   "line": "07",
@@ -481,15 +481,15 @@
  },
  {
   "word": "bought",
-  "start": 25.66,
-  "end": 25.74,
+  "start": 25.54,
+  "end": 25.7,
   "speaker": "MAYA",
   "line": "08",
   "highlight": false
  },
  {
   "word": "this",
-  "start": 25.68,
+  "start": 25.7,
   "end": 25.86,
   "speaker": "MAYA",
   "line": "08",
@@ -873,15 +873,15 @@
  },
  {
   "word": "It",
-  "start": 49.32,
-  "end": 49.4,
+  "start": 49.27,
+  "end": 49.46,
   "speaker": "MAYA",
   "line": "14",
   "highlight": false
  },
  {
   "word": "finally",
-  "start": 49.34,
+  "start": 49.46,
   "end": 49.76,
   "speaker": "MAYA",
   "line": "14",
@@ -945,15 +945,15 @@
  },
  {
   "word": "first",
-  "start": 52.9,
-  "end": 52.98,
+  "start": 52.67,
+  "end": 52.96,
   "speaker": "DAN",
   "line": "15",
   "highlight": true
  },
  {
   "word": "TV",
-  "start": 52.9,
+  "start": 52.96,
   "end": 53.26,
   "speaker": "DAN",
   "line": "15",
@@ -1001,15 +1001,15 @@
  },
  {
   "word": "No",
-  "start": 55.24,
-  "end": 55.32,
+  "start": 55.09,
+  "end": 55.33,
   "speaker": "MAYA",
   "line": "16",
   "highlight": false
  },
  {
   "word": "questions.",
-  "start": 55.28,
+  "start": 55.33,
   "end": 55.64,
   "speaker": "MAYA",
   "line": "16",
@@ -1025,8 +1025,8 @@
  },
  {
   "word": "deadline.",
-  "start": 56.82,
-  "end": 56.9,
+  "start": 56.58,
+  "end": 57.14,
   "speaker": "MAYA",
   "line": "16",
   "highlight": true
@@ -1050,14 +1050,14 @@
  {
   "word": "you",
   "start": 58.22,
-  "end": 58.32,
+  "end": 58.38,
   "speaker": "DAN",
   "line": "17",
   "highlight": false
  },
  {
   "word": "next",
-  "start": 58.32,
+  "start": 58.38,
   "end": 58.5,
   "speaker": "DAN",
   "line": "17",
@@ -1074,7 +1074,7 @@
  {
   "word": "Maya.",
   "start": 59.06,
-  "end": 59.14,
+  "end": 59.17,
   "speaker": "DAN",
   "line": "17",
   "highlight": false

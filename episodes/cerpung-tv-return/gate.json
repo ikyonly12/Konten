@@ -417,9 +417,9 @@
   }
  ],
  "loudness": {
-  "lufs_i": -14.21,
-  "true_peak_dbtp": -1.78,
-  "lra": 2.0
+  "lufs_i": -14.01,
+  "true_peak_dbtp": -1.57,
+  "lra": 3.5
  },
  "master_duration_s": 60.0,
  "highlight_post_plan": {

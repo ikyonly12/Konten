@@ -158,6 +158,27 @@ def main():
                 caption[k]["start"] = round(st+(en-st)*(k-i)/(j-i+1), 3)
                 caption[k]["end"] = round(st+(en-st)*(k-i+1)/(j-i+1), 3)
         i = j+1
+    # monotonic starts, min 0.12 s spacing (overnight audit: whisper
+    # near-identical spans shadowed "I"/"first" at 30 fps -- a word
+    # whose successor starts at the same instant is never displayed).
+    # Borrow from the previous word's span first, push later only if
+    # there is no room; sync_scene_data.py then refines degenerate
+    # onsets against the VO envelope.
+    for i in range(1, len(caption)):
+        gap = caption[i]["start"]-caption[i-1]["start"]
+        if gap < 0.12:
+            need = 0.12-gap
+            room = caption[i-1]["start"]-(caption[i-2]["start"]+0.12) \
+                if i >= 2 else caption[i-1]["start"]
+            back = min(need, max(0.0, room))
+            caption[i-1]["start"] = round(caption[i-1]["start"]-back, 3)
+            caption[i]["start"] = round(
+                min(caption[i]["start"]+(need-back),
+                    caption[i]["end"]-0.04), 3)
+    for i in range(len(caption)-1):
+        if caption[i]["end"] > caption[i+1]["start"]:
+            caption[i]["end"] = round(max(caption[i]["start"]+0.04,
+                                          caption[i+1]["start"]), 3)
     json.dump(caption, open(os.path.join(HERE, "caption-words.json"), "w"), indent=1)
 
     # absolute casting gate: F0 distribution + RMS parity per speaker on stem

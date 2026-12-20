@@ -10,9 +10,14 @@ Optional highlight-post.json (from gate.py) applies LOCAL post on
 highlight-word segments only: tempo-only and pitch-only rubberband as
 SEPARATE passes (never combined), plus gain, 40 ms crossfades.
 Music/store ambience/diegetic SFX procedural (seeded), music ducked
-under VO, pre-payoff hush before line 13. Outputs vo-stem.wav,
-premaster.wav, timeline.json (lines + structured beats) and loudnorm
-master-60s.wav/.mp3 (exactly 60.000 s, -14 LUFS, TP <= -1.5).
+under VO (attack/release follower), pre-payoff hush before line 13.
+Macro-dynamics arc (overnight audit 2026-12-21): whole-mix gain per
+narrative segment (quiet flashback/setup, loud payoff) so LRA widens
+without changing VO/music ratio inside a line; mastering is peak
+limiter + ONE linear gain to -14 LUFS (dynamic loudnorm rode the gain
+and squashed premaster LRA 2.9 -> master 2.0). Outputs vo-stem.wav,
+vo-envelope.json (30 fps per speaker, for mouth flap), premaster.wav,
+timeline.json and master-60s.wav/.mp3/.m4a (60.000 s, TP <= -1.5).
 Run: ~/workspace/tools/tts-torch-venv/bin/python mix.py
 """
 import json, math, os, subprocess
@@ -238,6 +243,28 @@ for li, rec in enumerate(phrases["lines"]):
           f"gain {20*math.log10(gain):+.1f}dB pause_scale={pause_scale:.2f}")
 sf.write(os.path.join(HERE, "vo-stem.wav"), vo, SR, subtype="PCM_16")
 
+# VO envelope 30 fps per speaker (mouth flap source of truth; scene
+# VO_ENVELOPE is synced from this file by sync_scene_data.py).
+# Frame RMS normalized /0.22, causal decay smoothing, zero outside the
+# speaker's own lines so the listener's mouth stays neutral.
+FPS = 30; FRAMES = int(DUR*FPS); spf = SR//FPS
+frame_rms = np.sqrt(np.mean(vo[:FRAMES*spf].reshape(FRAMES, spf)**2, axis=1))
+envelope = {}
+for spk in ("DAN", "MAYA"):
+    vals = np.zeros(FRAMES)
+    for t in timeline:
+        if t["speaker"] != spk: continue
+        a, b = int(t["start"]*FPS), min(FRAMES, int(math.ceil(t["end"]*FPS)))
+        seg = np.clip(frame_rms[a:b]/0.22, 0, 1)
+        for i in range(1, len(seg)): seg[i] = max(seg[i], 0.6*seg[i-1])
+        vals[a:b] = seg  # decay inside the line only, zero outside
+    envelope[spk] = [round(float(v), 3) for v in vals]
+json.dump({"fps": FPS, "frames": FRAMES, "source": "vo-stem.wav frame RMS/0.22",
+           "speakers": envelope},
+          open(os.path.join(HERE, "vo-envelope.json"), "w"), indent=1)
+print("vo-envelope.json written", {k: sum(v > 0.06 for v in vals)
+                                   for k, vals in envelope.items()})
+
 def lp(x, fc, o=2): return sosfilt(butter(o, fc, btype="low", fs=SR, output="sos"), x)
 def hp(x, fc, o=2): return sosfilt(butter(o, fc, btype="high", fs=SR, output="sos"), x)
 def env(n, a=0.01, d=None):
@@ -282,14 +309,35 @@ while bt < DUR:
     bt += bar; bi += 1
 for i, f in enumerate([587.33, 783.99, 1174.66]):  # payoff sparkle, line 15
     place(music, pluck(f, 0.9), T["15"]["start"]+0.05+i*0.13, 0.5)
-# duck under VO + arc: hush before payoff line 13, lift payoff, settle callback
-vo_env = lp(np.abs(vo), 18); vo_env /= (vo_env.max()+1e-9)
-music *= (1-0.72*np.clip(vo_env*2.6, 0, 1))[:, None]
+# payoff-entrance stinger out of the hush (line 13 "biggest" ~45.88):
+# soft low pluck chord, under the voice, one shot only (not per joke)
+for f in (196.0, 293.66, 392.0):
+    place(music, pluck(f, 1.1), T["13"]["start"]+0.02, 0.34)
+# Duck under VO: attack/release follower (attack ~12 ms so the first
+# syllable is clear, release ~350 ms so music does not pump between
+# words; depth 0.80, follower normalized /0.35 so music swells back
+# in inter-line gaps instead of staying pinned down).
+vo_abs = np.abs(vo)
+follow = np.zeros(N); level = 0.0
+a_att = 1-math.exp(-1/(0.012*SR)); a_rel = 1-math.exp(-1/(0.250*SR))
+# block follower at 1 ms hops (deterministic, cheap)
+hop = SR//1000
+for i in range(0, N, hop):
+    peak = float(vo_abs[i:i+hop].max()) if i < N else 0.0
+    level += (a_att if peak > level else a_rel)*(peak-level)
+    follow[i:i+hop] = level
+music *= (1-0.80*np.clip(follow/0.35, 0, 1))[:, None]
+# music arc: intro low, flashback intimate, escalation build, hush
+# before payoff, payoff lift, callback settle BELOW payoff (line 17
+# residual was only -2.5 dB under VO), drop-out before "Ever."
 tt = np.arange(N)/SR; arc = np.ones(N)*0.85
 arc[tt < 7.7] = 0.66
-hush = (tt > T["12"]["end"]-0.1) & (tt < T["13"]["start"]+0.3); arc[hush] = 0.10
+arc[(tt >= T["04"]["start"]) & (tt < T["07"]["start"])] = 0.62
+arc[(tt >= T["09"]["start"]) & (tt < T["12"]["start"])] = 0.95
+hush = (tt > T["12"]["end"]-0.1) & (tt < T["13"]["start"]+0.3); arc[hush] = 0.12
 arc[tt >= T["15"]["start"]] = 1.32
-arc[tt >= T["16"]["start"]] = 1.0
+arc[tt >= T["16"]["start"]] = 0.82
+arc[(tt >= T["16"]["end"]) & (tt < T["17"]["start"]+0.1)] = 0.25
 music *= lp(arc, 2.0)[:, None]
 
 # ---- store ambience + diegetic SFX (seeded, synthesized)
@@ -302,6 +350,10 @@ for t0 in rng.uniform(2, 58, 10):                            # distant cart sque
     n = int(0.12*SR); t2 = np.arange(n)/SR; f0 = rng.uniform(1800, 2600)
     place(amb, np.sin(2*np.pi*(f0*t2-500*t2**2))*env(n, 0.02, 0.05)*0.012,
           t0, 1, pan=rng.uniform(-0.8, 0.8))
+
+amb_gain = np.ones(N)  # room tone thins in the hush, never digital-zero
+amb_gain[(tt > T["12"]["end"]) & (tt < T["13"]["start"])] = 0.5
+amb *= lp(amb_gain, 3.0)[:, None]
 
 def beep(f=1568, dur=0.14, gain=0.055):
     t2 = np.arange(int(dur*SR))/SR
@@ -337,14 +389,44 @@ place(sfx, beep(1568, 0.14, 0.055), T["15"]["start"]+1.5, 1, pan=0.35)  # regist
 place(sfx, beep(2093, 0.18, 0.05), T["15"]["end"]-0.25, 1, pan=0.35)    # sale done
 for i in range(5):                                           # cart wheels out 17
     place(sfx, hp(rng.standard_normal(int(0.05*SR)), 1200)
-          * env(int(0.05*SR), 0.005, 0.035)*0.05,
+          * env(int(0.05*SR), 0.005, 0.035)*0.032,
           T["17"]["start"]+0.9+i*0.28, 1, pan=-0.3+0.12*i)
-sliding_door(59.05)                                          # door, loop echo
+sliding_door(59.32)                                          # door after Maya tail, loop echo
 
 mix = np.zeros((N, 2))
 mix[:, 0] += vo*0.92; mix[:, 1] += vo*0.92
 mix += music*0.50 + amb*0.7 + sfx*0.9
+# Macro-dynamics arc (dB per line, whole mix: VO/music ratio inside a
+# line is untouched, so intelligibility margin is preserved while the
+# 3 s short-term loudness distribution widens -> LRA). Ramps sit in the
+# inter-line gaps; the pre-payoff hush dips further, then line 13
+# enters hot out of the hole. Quiet lines are acting dynamics
+# (flashback/setup), loud lines are the payoff -- not random riding.
+ARC_DB = {"01": 1.0, "02": 0.5, "03": -0.5, "04": -1.6, "05": -0.5,
+          "06": -1.3, "07": -1.2, "08": -0.2, "09": 0.0, "10": 0.5,
+          "11": -1.0, "12": 0.7, "13": 1.7, "14": 1.9, "15": 2.1,
+          "16": -0.3, "17": 0.9}
+pts = [(0.0, ARC_DB["01"])]
+for i, t in enumerate(timeline):
+    v = ARC_DB[t["id"]]
+    if i == 0:
+        pts.append((t["end"], v)); continue
+    prev = timeline[i-1]; mid = (prev["end"]+t["start"])/2
+    if t["id"] == "13":
+        pts += [(prev["end"]+0.05, -1.2), (t["start"]-0.18, -1.2),
+                (t["start"], v), (t["end"], v)]
+    else:
+        pts += [(mid-0.12, ARC_DB[prev["id"]]), (mid+0.12, v), (t["end"], v)]
+pts.append((DUR, ARC_DB["17"]))
+arc_db = np.interp(tt, [p[0] for p in pts], [p[1] for p in pts])
+kernel = np.ones(2401)/2401  # 50 ms smoothing, no zipper/clicks
+arc_db = np.convolve(np.pad(arc_db, (1200, 1200), mode="edge"),
+                     kernel, mode="valid")[:N]
+mix *= (10**(arc_db/20))[:, None]
 mix[int(59.55*SR):] *= np.linspace(1, 0.3, int(0.45*SR))[:, None]
+# constant peak headroom so premaster PCM16 never clips the payoff
+peak = float(np.max(np.abs(mix)))
+if peak > 0.89: mix *= 0.89/peak
 sf.write(os.path.join(HERE, "premaster.wav"), mix, SR, subtype="PCM_16")
 json.dump({"timeline": timeline, "words": 135, "duration_s": DUR,
            "casting": phrases["casting"],
@@ -354,20 +436,41 @@ json.dump({"timeline": timeline, "words": 135, "duration_s": DUR,
           open(os.path.join(HERE, "timeline.json"), "w"), indent=1)
 print("premaster peak", round(float(np.max(np.abs(mix))), 3))
 
-# ---- loudnorm two-pass -> master exactly 60.000 s, -14 LUFS, TP <= -1.5
+# ---- mastering: peak limiter + ONE linear gain -> exactly 60.000 s,
+# -14 LUFS, TP <= -1.5. (Dynamic loudnorm fell back from linear=true
+# because the +5 dB gain would breach TP, then rode gain on a 3 s
+# window and squashed LRA 2.9 -> 2.0; a peak-only limiter + constant
+# gain preserves the macro arc.) Iterate limit so predicted TP lands
+# <= -1.6 dBTP (alimiter overshoots its ceiling by ~0.5 dB).
 pre = os.path.join(HERE, "premaster.wav"); master = os.path.join(HERE, "master-60s.wav")
-meas = subprocess.run(["ffmpeg", "-i", pre, "-af",
-                       "loudnorm=I=-14:TP=-1.8:LRA=11:print_format=json",
-                       "-f", "null", "-"], capture_output=True, text=True).stderr
-m = json.loads(meas[meas.rindex("{"):meas.rindex("}")+1])
-af = (f"loudnorm=I=-14:TP=-1.8:LRA=11:measured_I={m['input_i']}:"
-      f"measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:"
-      f"measured_thresh={m['input_thresh']}:offset={m['target_offset']}:"
-      f"linear=true,aresample={SR},apad,atrim=0:{DUR}")
-subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", pre, "-af", af,
+def measure(path):
+    out = subprocess.run(["ffmpeg", "-i", path, "-af",
+                          "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json",
+                          "-f", "null", "-"], capture_output=True, text=True).stderr
+    m = json.loads(out[out.rindex("{"):out.rindex("}")+1])
+    return float(m["input_i"]), float(m["input_tp"]), float(m["input_lra"])
+limit = 0.42
+for _ in range(4):
+    limited = "/tmp/tv-limited.wav"
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", pre, "-af",
+                    f"alimiter=limit={limit}:attack=2:release=80:level=false",
+                    "-c:a", "pcm_s16le", limited], check=True)
+    li, ltp, llra = measure(limited)
+    gain_db = -14.0-li
+    print(f"limited limit={limit:.3f} I={li:.2f} TP={ltp:.2f} LRA={llra:.2f} "
+          f"-> gain {gain_db:+.2f} dB, predicted TP {ltp+gain_db:.2f}")
+    if ltp+gain_db <= -1.6: break
+    limit *= 10**((-1.6-(ltp+gain_db))/20)
+subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", limited, "-af",
+                f"volume={gain_db:.3f}dB,aresample={SR},apad,atrim=0:{DUR}",
                 "-c:a", "pcm_s16le", master], check=True)
 x, _ = sf.read(master)
 assert len(x) == N, f"master samples {len(x)} != {N}"
+mi, mtp, mlra = measure(master)
+print(f"master I={mi:.2f} LUFS TP={mtp:.2f} dBTP LRA={mlra:.2f} LU")
+assert mtp <= -1.5, f"master TP {mtp} > -1.5"
 subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", master, "-c:a", "libmp3lame",
                 "-b:a", "192k", os.path.join(HERE, "master-60s.mp3")], check=True)
-print("master + mp3 written")
+subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", master, "-c:a", "aac",
+                "-b:a", "192k", os.path.join(HERE, "master-60s.m4a")], check=True)
+print("master + mp3 + m4a written")

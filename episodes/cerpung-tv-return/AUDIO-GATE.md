@@ -90,3 +90,8 @@ Post lokal highlight terpasang: {"04": [{"word": "smallest", "start": 2.23, "end
   sempit — kontras dibuat register/jeda/highlight, bukan volume).
   Musik ducking envelope VO, ambience toko kontinu, SFX diegetik
   (pintu geser, kardus, struk/stempel, beep kasir, troli).
+
+## Update audit overnight 2026-12-21
+Master di-mix ulang (stem VO identik, hash sama): -14,01 LUFS-I,
+TP -1,57 dBTP, LRA 3,5 LU (dari 2,0). Whisper master tetap 145/150
+(96,7%). Detail: AUDIT-OVERNIGHT-AUDIO.md.

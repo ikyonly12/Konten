@@ -18,16 +18,17 @@ match-on-action 3 cut zona; signage fit <=84%.
 Casting absolut Kokoro blend: Dan F0 median 130,4 Hz (target
 100-140 PASS), Maya 213,3 Hz (180-230 PASS), beda 8,52 semitone
 arah benar. Transkrip whisper master 96,7% token. Highlight triple
-12/16 baris PASS. Master -14,21 LUFS, TP -1,78. LRA 2,0 sempit.
+12/16 baris PASS. Master sesudah audit overnight 2026-12-21
+(AUDIT-OVERNIGHT-AUDIO.md): -14,01 LUFS, TP -1,57, LRA 3,5.
 
 ## Vs pachinko (jujur)
 Setara/unggul: hook paradoks return #47, beat sheet interaksi
 (grandma gagal total di sini), caption 1 kata tengah, SFX+ambience
 per zona, signage kebijakan bercerita + counter dinamis, payoff
 burst struk/konfeti, encode 1080x1920.
-Kalah: bitrate master 9,44 vs target internal; LRA 2,0 vs 3,8;
-highlight 12/16 belum penuh; caption timing proporsional per baris
-(131 kata tampil vs 135 naskah; envelope VO belum diisi ke data,
-flap dari timing kata); turnaround/OTS/viseme belum; jumlah
-shot/set di bawah pachinko 36 shot/8 set.
+Kalah: bitrate master 9,44 vs target internal; LRA 3,5 vs 3,8
+(naik dari 2,0, audit overnight); highlight 12/16 belum penuh;
+caption kini 135/135 timing VO asli + envelope terisi (dwell kamera
+b09b/b16 terungkap mustahil 0,8 dtk, lihat audit); turnaround/OTS/
+viseme belum; jumlah shot/set di bawah pachinko 36 shot/8 set.
 Verdict akhir mata user. Ini benchmark, bukan klaim episode final.
