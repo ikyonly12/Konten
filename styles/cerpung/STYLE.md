@@ -410,3 +410,13 @@ scene (`src/scenes/cerpungV3Data.ts`: `V3_FRAMES`, `V3_FPS`, `poseV3At(frame)`).
   tidak seragam, TANPA gap squeeze (scale ≥0,95). Tempo post Theo
   0,94–0,98 pitch +2st, Pip 1,00; pilih take/frasa yang durasinya masuk
   jendela (frasa + jeda terkontrol bila preset intrinsik terlalu cepat).
+
+## Aturan user 2026-12-21 (semalaman)
+- Uji coba/benchmark video TIDAK PERNAH memakai naskah yang sama: tiap uji
+  cerita/naskah BARU (tetap berbobot kelas pachinko). Perbaikan sistem/gate
+  dari audit diterapkan ke cerita baru, bukan mengulang cerita lama.
+- Audit wajib dua peran independen dari pembuat: (1) penonton awam Reels
+  (bingung di detik mana, bosan di mana, mau scroll kapan), (2) PEMBACA
+  ALGORITMA (sinyal hook 1-3 dtk, retention curve, completion, loop,
+  share/save/comment trigger, watch time, sinyal negatif scroll-away).
+  Temuan keduanya masuk loop perbaikan.
