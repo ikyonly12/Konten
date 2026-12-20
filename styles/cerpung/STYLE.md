@@ -64,3 +64,94 @@ Frame-diff antar 0,5 dtk mean 25,8 — gerakan hidup terus, tidak ada diam.
 Rim per karakter terlihat · contact shadow ada · partikel bergerak tiap
 detik · frame-diff akhir >2 · hook pertanyaan ≤1 dtk · reveal setelah
 tahan ≥3 dtk · loudness −14±1 LUFS TP ≤−1,5 · palet dua suhu terukur.
+
+## Storytelling (bukan game) — lapisan di atas DNA visual
+Riset penuh: `core/dissection/cerpung-storytelling-research.md` (741 baris,
+27 sumber). Vonis awal: visual siap, sistem cerita dibangun di bagian ini.
+JANGAN produksi episode cerita sebelum checklist di bawah terbukti lewat
+still uji + animatic uji bisu. Tidak setengah-setengah.
+
+### Struktur 30-60 dtk
+Satu want, satu halangan, satu perubahan. Maks 2 karakter utama +1
+pendukung, 1 lokasi. Anggaran kata: 30dtk≤65, 45dtk≤95, 60dtk≤130
+(≥25% durasi reaksi/hening). Hook = gambar pertanyaan, lulus uji bisu
+3 detik. Re-hook tengah. Loop cerita = echo loop: komposisi frame 1,
+satu hal berubah. Beat: hook→want jelas→halangan→usaha gagal→titik
+rendah/hening→payoff→echo.
+
+### Akting kartu
+Kartu berlapis: badan swap per pose (pivot kaki), wajah alis/mata/mulut
+terpisah, tangan swap. Varian sudut wajib: depan, 3/4 kiri, 3/4 kanan,
+profil, belakang-bahu (tanpa ini OTS mustahil). Pose library min 12,
+ekspresi min 8. Idle: breathing periode 2,4-3,2 dtk amplitudo ~1,2%,
+blink interval 2,2-4,5 dtk durasi 120-180 ms terseed. Squash dialog
+k=0,96-1,04 area terjaga. Anticipation 3-6 frame. Lip-sync: wajah kecil
+amplitudo RMS; CU wajib viseme 6-9 bentuk, M/B/P tertutup ±1 frame,
+mulut non-pembicara rest.
+
+### Shot, kontinuitas, transisi
+Katalog: wide/MS/MCU/CU/OTS/two-shot bertumpuk/reaction/insert/
+cutaway/POV; 11-15 shot per 45 dtk. Sumbu 180° dideklarasikan di shot
+list, eyeline konsisten. **Hue rim = identitas karakter, tidak pernah
+berubah antar shot (selisih ≤10°); intensitas/sisi rim = motivasi
+cahaya.** Rim pendengar diredupkan 20-30% (fokus). Transisi termotivasi:
+cut on action, match, gelap hanya bila dunia menggelap.
+
+### Dialog + suara
+Kokoro maks 3 voice, narator ≤25% kata. Emosi bukan dari token TTS:
+dari jeda eksplisit (120 ms-1,5 dtk), speed per baris, wajah, cahaya,
+suara. Casting dibedakan pitch/tempo/rim/subtitle, uji buta ≥90%.
+Sound 4 stem: dialog raja, musik duck 3-6 dB, ambience -30..-25 dBFS
+kontinu lintas cut, foley memberi berat, hening pra-payoff 0,8-1,5 dtk
+dengan ambience tipis. Motif 2-4 nada per karakter terikat warna rim.
+
+### Color script emosi
+Rasio biru:oranye bergerak per fase: hook biru + 1 titik oranye →
+titik rendah biru total → payoff oranye dominan. 6-8 color key sebelum
+render; perubahan cahaya selalu termotivasi sumber di dunia.
+
+## Matriks adaptasi kondisi (sebab-akibat)
+Referensi malam: glow masuk akal. Dunia berubah, resep cahaya WAJIB
+beradaptasi — glow tidak boleh ditempel membabi buta.
+
+| Kondisi | Rim karakter | Glow | Contact shadow | Dua suhu | Partikel | Palet |
+|---|---|---|---|---|---|---|
+| Malam eksterior | rim berwarna kuat sisi lampu/bulan | bloom lampu/bulan/neon | gelap pekat di salju/tanah | biru malam vs oranye lampu | salju/steam/debu cahaya | biru gelap + aksen emas |
+| Siang cerah | rim matahari putih-emas tipis sisi matahari, hue identitas hanya aksen kecil di tepi bayangan | TANPA glow karakter; bloom hanya specular air/logam | bayangan arah matahari jelas, lebih terang/lembut | biru langit vs hangat matahari (kontras lebih rendah) | debu/pollen/daun, bukan salju kecuali musim | pastel terang, saturasi naik mengganti glow |
+| Senja | rim oranye-merah kuat sisi matahari rendah | glow matahari rendah + lampu mulai menyala | bayangan panjang arah | ungu-biru vs oranye senja (kontras maks) | debu emas | gradasi ungu-oranye |
+| Hujan | rim basah: highlight specular di outline atas | glow lampu memantul di permukaan basah | bayangan difus, genangan refleksi | abu-biru vs lampu hangat terpantul | hujan miring + cipratan + steam napas | desaturasi, kontras lokal naik |
+| Kabut | rim lembut menyebar, intensitas turun jarak | halo besar lampu, karakter jauh memudar | hampir hilang, diganti gradasi tanah | abu dingin vs titik hangat | kabut volumetrik lapis | low-contrast, kedalaman dari nilai |
+| Interior lampu | rim sisi lampu praktis, hue identitas aksen | bloom lampu praktis/jendela | bayangan perabot + kontak kaki | hangat interior vs biru jendela | debu di berkas cahaya | hangat dominan, biru aksen jendela |
+| Interior siang | rim jendela terang | tanpa glow, god-ray jendela bila berdebu | lembut arah jendela | netral hangat vs biru langit jendela | debu berkas | terang bersih |
+| Salju badai | rim dingin + highlight salju menempel outline | lampu halo tertutup salju | tertutup salju, jejak kaki | putih-biru vs titik lampu | salju rapat miring | putih-biru, karakter harus kontras nilai |
+
+Aturan turunan:
+- Glow hanya bila ada sumber cahaya titik/area di dunia yang
+  memotivasinya; siang cerah glow karakter = cacat.
+- Hue identitas rim tetap; yang berubah intensitas, sisi, ketebalan.
+- Contact shadow selalu ada; bentuknya mengikuti difusi cahaya kondisi.
+- Partikel mengikuti cuaca/musim/lokasi; partikel salah musim = cacat.
+- Karakter jauh/kecil: rim+outline menjaga keterbacaan; CU: ekspresi
+  dan viseme yang bekerja, rim menipis.
+
+## Variasi karakter & world (risiko sebab-akibat)
+- Usia/ukuran: anak vs tua vs raksasa — skala kartu vs world dijaga
+  konsisten per shot (ppm), rim ketebalan relatif ukuran layar.
+- Spesies/hewan: pose library dan ekspresi per spesies; lip-sync hewan
+  cukup amplitudo kecuali CU.
+- Pakaian: outline mengikuti siluet pakaian; warna pakaian tidak boleh
+  bertabrakan hue rim identitas.
+- Aksi: lari/lompat/jatuh — anticipation, arc, contact frame, debu/
+  salju reaksi; kartu tidak boleh meluncur tanpa gerak kaki/pose.
+- World lokasi/musim: tiap lokasi color key + partikel + ambience
+  sendiri; pindah lokasi = transisi termotivasi + sumbu baru.
+- Narasi berubah tiap episode: sistem beat/pose/shot yang tetap,
+  isi cerita yang berganti. World tidak sama terus dengan referensi.
+
+## Gate storytelling
+Naskah: story spine + but/therefore lulus sebelum gambar. Animatic:
+uji bisu ≥4/5 penonton bisa menceritakan kembali. Produksi otomatis:
+sumbu, eyeline ≤5%, rim hue ≤10°, blink ada, lip-sync CU viseme,
+jeda dialog, ducking, loop echo ≤5% beda, glow hanya termotivasi,
+partikel sesuai kondisi, frame-diff akhir >2. Belum terbukti = belum
+produksi.
