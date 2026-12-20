@@ -1,0 +1,393 @@
+[
+ {
+  "id": "01",
+  "speaker": "MAYA",
+  "start": 0.15,
+  "end": 2.63,
+  "window": [
+   0.15,
+   2.6
+  ],
+  "text": "Two hundred forty-one thousand dollars. For one book.",
+  "highlights": [
+   {
+    "word": "Two",
+    "occ": 0
+   }
+  ],
+  "gain_class": "hook",
+  "speech_s": 2.523,
+  "pauses_s": [
+   0
+  ],
+  "fit_tempo": 1.017
+ },
+ {
+  "id": "02",
+  "speaker": "BEN",
+  "start": 2.85,
+  "end": 3.911,
+  "window": [
+   2.85,
+   4.95
+  ],
+  "text": "It was ten cents a day!",
+  "highlights": [
+   {
+    "word": "ten",
+    "occ": 0
+   }
+  ],
+  "gain_class": "excited",
+  "speech_s": 1.061,
+  "pauses_s": [
+   0
+  ],
+  "fit_tempo": 1.0
+ },
+ {
+  "id": "03",
+  "speaker": "MAYA",
+  "start": 5.25,
+  "end": 6.975,
+  "window": [
+   5.25,
+   7.25
+  ],
+  "text": "In nineteen eighty-six. Watch.",
+  "highlights": [
+   {
+    "word": "eighty-six",
+    "occ": 0
+   }
+  ],
+  "gain_class": "excited",
+  "speech_s": 1.725,
+  "pauses_s": [
+   0
+  ],
+  "fit_tempo": 1.0
+ },
+ {
+  "id": "04",
+  "speaker": "BEN",
+  "start": 7.5,
+  "end": 8.956,
+  "window": [
+   7.5,
+   9.35
+  ],
+  "text": "I borrowed it for one weekend!",
+  "highlights": [
+   {
+    "word": "weekend",
+    "occ": 0
+   }
+  ],
+  "gain_class": "neutral",
+  "speech_s": 1.456,
+  "pauses_s": [
+   0
+  ],
+  "fit_tempo": 1.0
+ },
+ {
+  "id": "05",
+  "speaker": "MAYA",
+  "start": 9.6,
+  "end": 12.03,
+  "window": [
+   9.6,
+   12.9
+  ],
+  "text": "The charter adds five hundred dollars. Every month.",
+  "highlights": [
+   {
+    "word": "five",
+    "occ": 0
+   }
+  ],
+  "gain_class": "neutral",
+  "speech_s": 2.43,
+  "pauses_s": [
+   0
+  ],
+  "fit_tempo": 1.0
+ },
+ {
+  "id": "06",
+  "speaker": "BEN",
+  "start": 13.15,
+  "end": 14.844,
+  "window": [
+   13.15,
+   15.65
+  ],
+  "text": "Five hundred? For forty years?",
+  "highlights": [
+   {
+    "word": "forty",
+    "occ": 0
+   }
+  ],
+  "gain_class": "excited",
+  "speech_s": 1.694,
+  "pauses_s": [
+   0
+  ],
+  "fit_tempo": 1.0
+ },
+ {
+  "id": "07",
+  "speaker": "MAYA",
+  "start": 15.9,
+  "end": 17.68,
+  "window": [
+   15.9,
+   18.45
+  ],
+  "text": "Four hundred eighty months of fees.",
+  "highlights": [
+   {
+    "word": "eighty",
+    "occ": 0
+   }
+  ],
+  "gain_class": "neutral",
+  "speech_s": 1.78,
+  "pauses_s": [
+   0
+  ],
+  "fit_tempo": 1.0
+ },
+ {
+  "id": "08",
+  "speaker": "CEO",
+  "start": 19.05,
+  "end": 21.733,
+  "window": [
+   19.05,
+   22.2
+  ],
+  "text": "Stop! That fine is worth more than this building!",
+  "highlights": [
+   {
+    "word": "building",
+    "occ": 0
+   }
+  ],
+  "gain_class": "payoff",
+  "speech_s": 2.683,
+  "pauses_s": [
+   0
+  ],
+  "fit_tempo": 1.0
+ },
+ {
+  "id": "09",
+  "speaker": "BEN",
+  "start": 22.45,
+  "end": 23.648,
+  "window": [
+   22.45,
+   24.2
+  ],
+  "text": "More than the library?",
+  "highlights": [
+   {
+    "word": "library",
+    "occ": 0
+   }
+  ],
+  "gain_class": "excited",
+  "speech_s": 1.198,
+  "pauses_s": [
+   0
+  ],
+  "fit_tempo": 1.0
+ },
+ {
+  "id": "10",
+  "speaker": "CEO",
+  "start": 24.45,
+  "end": 26.978,
+  "window": [
+   24.45,
+   27.15
+  ],
+  "text": "This building? Two hundred thousand dollars.",
+  "highlights": [
+   {
+    "word": "Two",
+    "occ": 0
+   }
+  ],
+  "gain_class": "neutral",
+  "speech_s": 2.528,
+  "pauses_s": [
+   0
+  ],
+  "fit_tempo": 1.0
+ },
+ {
+  "id": "11",
+  "speaker": "MAYA",
+  "start": 27.4,
+  "end": 28.393,
+  "window": [
+   27.4,
+   29.3
+  ],
+  "text": "So we waive the fine?",
+  "highlights": [
+   {
+    "word": "waive",
+    "occ": 0
+   }
+  ],
+  "gain_class": "neutral",
+  "speech_s": 0.993,
+  "pauses_s": [
+   0
+  ],
+  "fit_tempo": 1.0
+ },
+ {
+  "id": "12",
+  "speaker": "CEO",
+  "start": 29.95,
+  "end": 32.642,
+  "window": [
+   29.95,
+   33.35
+  ],
+  "text": "The charter forbids it. The town must collect.",
+  "highlights": [
+   {
+    "word": "collect",
+    "occ": 0
+   }
+  ],
+  "gain_class": "payoff",
+  "speech_s": 2.692,
+  "pauses_s": [
+   0
+  ],
+  "fit_tempo": 1.0
+ },
+ {
+  "id": "13",
+  "speaker": "BEN",
+  "start": 33.6,
+  "end": 34.73,
+  "window": [
+   33.6,
+   35.35
+  ],
+  "text": "I have eleven dollars.",
+  "highlights": [
+   {
+    "word": "eleven",
+    "occ": 0
+   }
+  ],
+  "gain_class": "excited",
+  "speech_s": 1.13,
+  "pauses_s": [
+   0
+  ],
+  "fit_tempo": 1.0
+ },
+ {
+  "id": "14",
+  "speaker": "CEO",
+  "start": 35.6,
+  "end": 37.588,
+  "window": [
+   35.6,
+   37.9
+  ],
+  "text": "Then we pay you... with the library.",
+  "highlights": [
+   {
+    "word": "library",
+    "occ": 0
+   }
+  ],
+  "gain_class": "payoff",
+  "speech_s": 1.988,
+  "pauses_s": [
+   0
+  ],
+  "fit_tempo": 1.0
+ },
+ {
+  "id": "15",
+  "speaker": "MAYA",
+  "start": 38.15,
+  "end": 39.399,
+  "window": [
+   38.15,
+   39.95
+  ],
+  "text": "Walter, you own the library.",
+  "highlights": [
+   {
+    "word": "own",
+    "occ": 0
+   }
+  ],
+  "gain_class": "warm",
+  "speech_s": 1.249,
+  "pauses_s": [
+   0
+  ],
+  "fit_tempo": 1.0
+ },
+ {
+  "id": "16",
+  "speaker": "BEN",
+  "start": 40.5,
+  "end": 43.471,
+  "window": [
+   40.5,
+   42.45
+  ],
+  "text": "First rule: fines are gone. Forever.",
+  "highlights": [
+   {
+    "word": "gone",
+    "occ": 0
+   }
+  ],
+  "gain_class": "payoff",
+  "speech_s": 2.971,
+  "pauses_s": [
+   0
+  ],
+  "fit_tempo": 1.0
+ },
+ {
+  "id": "17",
+  "speaker": "MAYA",
+  "start": 44.0,
+  "end": 44.653,
+  "window": [
+   44.0,
+   45.45
+  ],
+  "text": "Who owes who?",
+  "highlights": [
+   {
+    "word": "owes",
+    "occ": 0
+   }
+  ],
+  "gain_class": "payoff",
+  "speech_s": 0.653,
+  "pauses_s": [
+   0
+  ],
+  "fit_tempo": 1.0
+ }
+]
