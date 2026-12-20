@@ -238,3 +238,101 @@ bila ragu pasang label). Lisensi musik tercatat per trek di ledger;
 trek tanpa baris lisensi tidak masuk render. Ekonomi Shorts/FB
 realistis dicatat di dokumen; angka pihak ketiga wajib verifikasi
 resmi sebelum keputusan bisnis.
+
+## Aturan keras v3 — tangan, fokus, long take, shadow, tekstur, prop
+Dari kritik user 2026-12-20. Bagian ini **mengalahkan** aturan shot/transisi
+di atas bila bertentangan (khususnya katalog 11-15 shot dan cut on action
+rutin): keduanya sekarang hanya berlaku bila long take memang tidak bisa.
+Gate data: `scripts/cerpung-v3-gate.mjs` membaca modul data yang sama dengan
+scene (`src/scenes/cerpungV3Data.ts`: `V3_FRAMES`, `V3_FPS`, `poseV3At(frame)`).
+
+### Tangan & layering kartu
+- Urutan layer WAJIB, tidak boleh ditukar demi kemudahan gambar:
+  **far-arm < torso < near-arm < prop2D < jari depan**. Lengan jauh selalu
+  di belakang torso, lengan dekat di depan torso, prop yang dipegang di
+  depan lengan dekat, dan jari depan menutup prop dari sisi penonton —
+  urutan inilah yang membuat genggaman terbaca membungkus prop.
+- Pivot bahu tertutup cap: sendi bahu selalu tertutup cap bahu/lengan baju
+  pada semua sudut ayun; tidak boleh ada celah, garis potong, atau lengan
+  yang tampak terlepas dari torso saat bergerak.
+- Tangan grip terbaca: jari membungkus prop (jari depan di satu sisi,
+  ibu jari/jari belakang mengimbangi di sisi lain), titik kontak tangan-prop
+  jelas, prop tidak melayang di dekat tangan tanpa disentuh.
+- Tangan wave terbaca: telapak + jari terbuka terbaca sebagai siluet pada
+  ukuran ponsel, ayunan berasal dari bahu/siku (bukan tangan lepas yang
+  bergeser sendiri), jari tidak menyatu jadi gumpalan.
+- Larangan tangan melayang: setiap tangan selalu terhubung pergelangan →
+  lengan → bahu, atau menempel kontak pada prop/permukaan. Tangan yang
+  terpisah dari lengan, menembus torso/prop, atau mengambang tanpa kontak
+  dan tanpa bayangan/oklusi penjelas = cacat, termasuk di frame freeze.
+
+### Fokus rack tiba bersama aksi
+- Rack focus dideklarasikan di data per beat: target fokus, `amount`
+  0→1, dan `actionFrame` (frame aksi/dialog/reveal yang harus tajam).
+- Fokus WAJIB tiba bersama aksi: frame pertama `amount >= 0,95` harus
+  memenuhi **|frame − actionFrame| ≤ 3 frame**. Rack dimulai cukup awal
+  (durasi rack 12-24 frame) supaya ketajaman mendarat tepat saat aksi,
+  bukan sesudah penonton melewatkannya.
+- Tanpa hunting: `amount` bergerak monoton menuju target, tidak berosilasi,
+  tidak mundur-naik mencari fokus, dan setelah tiba ditahan tajam selama
+  aksi berlangsung. DOF berbasis kedalaman dunia, bukan band blur layar.
+
+### LONG TAKE adalah default
+- Selama set sama (lokasi, waktu, dan keadaan dunia yang sama dan dapat
+  ditempuh kamera/karakter), **tanpa cut**: satu long take kontinu.
+  Perubahan ukuran shot dicapai dengan kamera bergerak — wide → CU lewat
+  truck/pedestal/push-in/pull-back, reframing, staging karakter, parallax,
+  dan rack focus — bukan dengan memotong.
+- Cut/dissolve hanya untuk pindah set yang signifikan: lokasi/waktu/
+  keadaan dunia berubah dan tidak dapat ditempuh dalam satu gerakan kamera
+  yang masuk akal. Ganti pembicara, reaksi, atau kebutuhan CU saja BUKAN
+  alasan cut.
+- Bila cut terpaksa: match-on-action — pose, arah gerak, kecepatan,
+  eyeline, posisi prop, dan arah layar berlanjut melintasi cut (cut pada
+  60-80% gerak), sumbu 180° dan arah cahaya/bayangan tidak melompat.
+- Gate: `cut` false di semua frame long take, posisi/look kamera kontinu
+  antar frame (tanpa teleport), yaw kartu tetap dalam budget selama
+  kamera bergerak.
+
+### Shadow: satu sumber dominan, konsisten, kaki menapak
+- Sumber cahaya dominan dinyatakan eksplisit per shot/take (matahari,
+  bulan, lampu praktis, jendela): posisi/arah, suhu warna, dan intensitas.
+  Fill/rim tidak boleh melahirkan bayangan kedua yang bersaing.
+- Arah dan panjang bayangan konsisten dengan sumber itu untuk semua
+  karakter dan prop di set yang sama; di data, `shadowDir` =
+  `-lightDir` ternormalisasi. Arah bayangan hanya berubah bila sumbernya
+  memang bergerak/berubah dan termotivasi di dunia.
+- Contact shadow dua lapis wajib: **core** gelap rapat tepat di bawah
+  tapak (elips 0,9-1,3× tapak, alpha inti 0,35-0,55) + **penumbra**
+  lembut memanjang searah bayangan dominan. Core tanpa penumbra terasa
+  tempelan; penumbra tanpa core terasa melayang.
+- Kaki menapak: tapak, core shadow, dan permukaan tanah bertemu di titik
+  yang sama; saat lompat, core mengecil/memudar tetapi tetap di bawah
+  karakter dan kembali rapat saat mendarat. Karakter/prop melayang di
+  atas bayangannya sendiri = cacat.
+
+### Tekstur semua permukaan utama + uji siang
+- Semua permukaan utama wajib bertekstur: tanah/lantai, dinding, kayu,
+  batu, kain, logam, dedaunan, atap, jalan. Variasi warna/roughness/bump
+  berskala konsisten dengan dunia; bidang besar warna polos/flat tanpa
+  tekstur = cacat, sekecil apa pun alasannya.
+- Tekstur harus terbaca pada ukuran ponsel tanpa jadi noise: detail
+  cukup besar untuk terbaca, kontras cukup rendah untuk tidak bergetar
+  antar frame (tekstur menempel di dunia, tidak berenang mengikuti kamera).
+- Uji siang wajib: still kondisi siang cerah harus lulus sebelum produksi,
+  sekalipun episode-nya malam — cahaya siang membuka permukaan flat,
+  glow tak termotivasi, dan bayangan yang salah arah yang disembunyikan
+  gelap malam. Gagal uji siang = belum siap, bukan "nanti tertutup malam".
+
+### Prop dipegang = 2D; 3D hanya set tak dipegang
+- Prop yang dipegang, disentuh, dibawa, dilambaikan, atau berinteraksi
+  kontak dengan karakter WAJIB kartu 2D dengan outline sama (ketebalan,
+  warna, gaya) dan rim/palet yang sama dengan karakter, mengikuti urutan
+  layer di atas (di depan near-arm, di belakang jari depan).
+- 3D hanya untuk set yang tidak dipegang: lingkungan, bangunan,
+  perabot latar, elemen dunia yang tidak kontak tangan karakter.
+- Bila karakter mengambil benda dari set, benda itu berganti ke versi
+  kartu 2D pada momen kontak (swap disembunyikan tangan/okluder/gerak),
+  dan kembali jadi set hanya setelah dilepas dan tidak lagi disentuh.
+  Prop 3D di tangan karakter 2D — beda outline, beda cahaya, beda dunia —
+  adalah cacat, bukan variasi gaya.
