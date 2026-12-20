@@ -362,3 +362,9 @@ scene (`src/scenes/cerpungV3Data.ts`: `V3_FRAMES`, `V3_FPS`, `poseV3At(frame)`).
   (dunia tetap bernapas), morph/transformasi sebagai payoff cerita,
   karaoke kata-per-kata mengikuti VO. Orbit lebar dan top-down tetap
   dilarang (yaw budget anti-gepeng).
+- Benchmark melebihi referensi (pachinko/savana/kereta): densitas set
+  tiga lapis, refleksi basah + glow termotivasi, partikel payoff,
+  ekspresi ekstrem terbaca ponsel, beat visual 2–4 dtk, caption
+  kata-per-kata, audio −14 LUFS LRA≥4. Detail + angka di
+  REGRESSION-AUDIT-V2-V3.md. Keputusan teknis wajib berdasar sumber/
+  ukuran tercatat; tidak tahu = riset dulu, bukan tebakan.

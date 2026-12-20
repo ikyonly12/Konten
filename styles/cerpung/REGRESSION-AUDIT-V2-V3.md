@@ -70,3 +70,39 @@ Tidak diambil: badge UI "layer checklist" (gimmick meta, cepat basi),
 karakter fotoreal hewan (di luar gaya kartu + risiko IP/aset), orbit
 kamera lebar (melanggar yaw budget anti-gepeng), jatuh top-down
 (karakter kartu terlihat gepeng dari atas).
+
+## Benchmark referensi ketiga (pachinko, 64,3 dtk, 720×1280, −14,41 LUFS, LRA 3,8)
+
+Bedah forensik (contact sheet 1fps + ffprobe + loudnorm); karakter/IP/
+cerita pachinko tidak ditiru. Standar "melebihi referensi" per aspek:
+- **Densitas set**: interior padat mesin/signage/prop di semua lapis →
+  gate kita: set dressing foreground+mid+background terisi, tidak ada
+  bidang kosong >⅓ frame; prop bercerita per shot.
+- **Refleksi basah + neon glow/bloom**: jalan basah memantulkan neon →
+  kita: refleksi streak permukaan basah/berkilau wajib bila ada sumber
+  cahaya praktis; bloom threshold HDR, glow termotivasi sumber.
+- **Partikel masif** (bola/uang/confetti) → lantai partikel gate v4 +
+  momen partikel payoff (burst termotivasi cerita).
+- **Ekspresi**: wajah besar, mata/mulut ekstrem terbaca ponsel →
+  ekspresi ≥8, CU reaction per beat emosi.
+- **Pacing**: beat visual baru tiap 2–4 dtk, set berganti mengikuti
+  cerita → shot/beat 11–15 per 45 dtk, cut hanya pindah set signifikan.
+- **Caption kata-per-kata** highlight → kapsul + highlight kata aktif
+  sinkron VO, gate verbatim.
+- **Audio**: −14,4 LUFS, LRA 3,8 → target kita −14 LUFS, LRA ≥4,
+  ducking + hening pra-payoff (melebihi, bukan menyamai).
+- **Kamera**: push/orbit ringan → kita push/truck/pedestal dalam yaw
+  budget; orbit lebar tetap dilarang (gepeng).
+Diterapkan di v4: densitas set basis v2 dipulihkan, refleksi dek basah,
+glow praktis+bloom, partikel berlapis, CU gasp, kapsul dialog.
+Belum: highlight kata-per-kata (butuh VO), burst partikel payoff,
+multi-set (klip bukti satu set) — masuk gate episode produksi.
+
+## Prinsip keputusan teknis
+Setiap keputusan teknis (bloom/refleksi/instancing/DOF/encode) wajib
+berdasar sumber atau ukuran tercatat, bukan tebakan: bloom threshold
+dari riset upgrade-v2, refleksi streak terukur di still, instancing
+partikel dihitung gate, DOF semu blur tekstur + halo (tercatat sebagai
+keterbatasan), encode CRF13 shard/master ≥16 Mbps + WhatsApp CRF17
+terukur bitrate. Tidak tahu → riset internet dulu; butuh dari user →
+laporkan ke parent, jangan mengarang.
