@@ -37,13 +37,13 @@ export const CURVE = new THREE.CatmullRomCurve3([
   new THREE.Vector3(2, 0, -118),
   new THREE.Vector3(22, 0, -158),
 ]);
-const curvePoint = (u: number, lateral = 0, height = 0) => {
+export const curvePoint = (u: number, lateral = 0, height = 0) => {
   const p = CURVE.getPointAt(clamp01(u));
   const tan = CURVE.getTangentAt(clamp01(u));
   const side = new THREE.Vector3(-tan.z, 0, tan.x).normalize();
   return p.clone().add(side.multiplyScalar(lateral)).add(new THREE.Vector3(0, height, 0));
 };
-const curveYaw = (u: number) => {
+export const curveYaw = (u: number) => {
   const tan = CURVE.getTangentAt(clamp01(u));
   return Math.atan2(tan.x, tan.z);
 };
@@ -130,18 +130,18 @@ const woodTex = () => canvasTex('wood', 512, 256, (c, rng) => {
 }, [2, 1]);
 
 /* ---------------- character card in world ---------------- */
-const CardChar: React.FC<{
+export const CardChar: React.FC<{
   who: string; position: THREE.Vector3; height: number; camPos: THREE.Vector3;
-  frame: number; back?: boolean; poseSeed?: number; faceYaw?: number;
-}> = ({who, position, height, camPos, frame, back, poseSeed = 0, faceYaw}) => {
+  frame: number; back?: boolean; poseSeed?: number; faceYaw?: number; speaking?: number; lookX?: number;
+}> = ({who, position, height, camPos, frame, back, poseSeed = 0, faceYaw, speaking, lookX}) => {
   const spec = FILM_CAST[who];
   const sway = Math.sin((frame + poseSeed * 40) * 0.045) * 0.08;
   const tex = makeCharacterTexture(spec, {
     armL: 0.55 + sway, armR: -0.4 - sway,
     elbowL: 0.85 + Math.sin(frame * 0.06 + poseSeed) * 0.18,
     elbowR: 0.7 + Math.cos(frame * 0.05 + poseSeed) * 0.15,
-    lean: sway * 0.6, lookX: Math.sin(frame * 0.02 + poseSeed) * 0.7,
-    mouth: 0.25 + 0.2 * Math.sin(frame * 0.11 + poseSeed),
+    lean: sway * 0.6, lookX: lookX ?? Math.sin(frame * 0.02 + poseSeed) * 0.7,
+    mouth: speaking !== undefined ? 0.08 + speaking * (0.28 + 0.24 * Math.abs(Math.sin(frame * 0.55))) : 0.25 + 0.2 * Math.sin(frame * 0.11 + poseSeed),
     blink: (frame + poseSeed * 17) % 97 < 4,
   }, back);
   // cylindrical billboard, limited ±35° from facing direction
@@ -165,10 +165,10 @@ const CardChar: React.FC<{
         <meshBasicMaterial map={tex} transparent alphaTest={0.08} side={THREE.DoubleSide} />
       </mesh>
       {/* salju menumpuk di kepala & bahu */}
-      {[[0, 0.97, 0.30], [-0.26, 0.79, 0.24], [0.26, 0.79, 0.24]].map(([ox, oy, ow], i) => (
+      {[[0, 0.90, 0.16]].map(([ox, oy, ow], i) => (
         <mesh key={i} position={[ox * w, oy * height - height * (42 / 768), 0.03]} scale={[1, 0.24, 0.45]}>
           <sphereGeometry args={[ow * w * 0.20, 12, 8]} />
-          <meshBasicMaterial color="#cddcf4" transparent opacity={0.88} />
+          <meshBasicMaterial color="#b9cbe8" transparent opacity={0.8} />
         </mesh>
       ))}
       {/* pool cahaya berwarna + contact shadow menempel permukaan */}
@@ -187,7 +187,7 @@ const CardChar: React.FC<{
 
 /* ---------------- train car (volume) ---------------- */
 const CAR_L = 17, CAR_W = 2.95, CAR_H = 3.1, ROOF_Y = 3.85;
-const Car: React.FC<{u: number; color: string; trim: string; lit?: number; frame: number}> = ({u, color, trim, lit = 1, frame}) => {
+export const Car: React.FC<{u: number; color: string; trim: string; lit?: number; frame: number}> = ({u, color, trim, lit = 1, frame}) => {
   const pos = curvePoint(u, 0, 0);
   const yaw = curveYaw(u);
   const side = useMemo(() => carSideTex(color, trim), [color, trim]);
@@ -283,7 +283,7 @@ const Car: React.FC<{u: number; color: string; trim: string; lit?: number; frame
   );
 };
 
-const Loco: React.FC<{u: number; frame: number}> = ({u, frame}) => {
+export const Loco: React.FC<{u: number; frame: number}> = ({u, frame}) => {
   const pos = curvePoint(u, 0, 0);
   const yaw = curveYaw(u);
   return (
@@ -342,7 +342,7 @@ const Loco: React.FC<{u: number; frame: number}> = ({u, frame}) => {
 };
 
 /* ---------------- viaduct, rails, lamps ---------------- */
-const Viaduct: React.FC = () => {
+export const Viaduct: React.FC = () => {
   const segs = useMemo(() => Array.from({length: 34}, (_, i) => 0.015 + (i / 33) * 0.97), []);
   const stone = useMemo(() => stoneTex(), []);
   return (
@@ -388,7 +388,7 @@ const Viaduct: React.FC = () => {
     </group>
   );
 };
-const Rails: React.FC = () => {
+export const Rails: React.FC = () => {
   const {railL, railR, sleepers} = useMemo(() => {
     const mk = (lat: number) => {
       const pts = Array.from({length: 60}, (_, i) => curvePoint(i / 59, lat, 0.14));
@@ -417,7 +417,7 @@ const Rails: React.FC = () => {
     </group>
   );
 };
-const Lamps: React.FC<{frame: number}> = ({frame}) => {
+export const Lamps: React.FC<{frame: number}> = ({frame}) => {
   const us = useMemo(() => Array.from({length: 13}, (_, i) => 0.04 + i * 0.078), []);
   return (
     <group>
@@ -447,9 +447,9 @@ const Lamps: React.FC<{frame: number}> = ({frame}) => {
               <pointLight position={[-sd * 1.05, 4.7, 0]} intensity={55 * flicker}
                 distance={21} decay={1.9} color="#ffab4a" />
             )}
-            <mesh position={[-sd * 0.9, 0.75, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-              <planeGeometry args={[5.2, 5.2]} />
-              <meshBasicMaterial map={makePoolTexture('#ff9a3c')} transparent opacity={0.17}
+            <mesh position={[-sd * 1.7, 0.72, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+              <planeGeometry args={[3.1, 3.1]} />
+              <meshBasicMaterial map={makePoolTexture('#ff9a3c')} transparent opacity={0.10}
                 blending={THREE.AdditiveBlending} depthWrite={false} />
             </mesh>
           </group>
@@ -460,7 +460,7 @@ const Lamps: React.FC<{frame: number}> = ({frame}) => {
 };
 
 /* ---------------- landscape: ground, river, pines, town, mountains ---------------- */
-const Landscape: React.FC<{frame: number}> = ({frame}) => {
+export const Landscape: React.FC<{frame: number}> = ({frame}) => {
   const pines = useMemo(() => {
     const rng = mulberry(4242);
     const arr: {p: THREE.Vector3; s: number; r: number}[] = [];
@@ -505,8 +505,8 @@ const Landscape: React.FC<{frame: number}> = ({frame}) => {
               <meshStandardMaterial color={k === 2 ? '#3a5a7a' : '#24455f'} roughness={0.95} flatShading />
             </mesh>
           ))}
-          <mesh position={[0, 6.1, 0]}><coneGeometry args={[0.5, 1.1, 9]} />
-            <meshStandardMaterial color="#c9d8f2" roughness={0.95} flatShading /></mesh>
+          <mesh position={[0, 6.1, 0]}><coneGeometry args={[0.3, 0.9, 9]} />
+            <meshStandardMaterial color="#7e97c2" roughness={0.95} flatShading /></mesh>
         </group>
       ))}
       {/* landmark town + ferris wheel, jauh berkabut */}
@@ -611,15 +611,15 @@ const birdsTex = () => canvasTex('birds-silhouette', 512, 256, (c, rng) => {
     c.quadraticCurveTo(x + s * 0.35, y + 5, x + s, y - flap); c.stroke();
   }
 });
-const SkyLife: React.FC<{frame: number}> = ({frame}) => {
+export const SkyLife: React.FC<{frame: number}> = ({frame}) => {
   const clouds = useMemo(() => {
     const rng = mulberry(4242);
     return Array.from({length: 52}, (_, i) => ({
       ang: (i / 52) * Math.PI * 2 + rng() * 0.22,
       r: 195 + rng() * 105, y: 34 + rng() * 46,
       w: 62 + rng() * 88, h: 13 + rng() * 17,
-      op: 0.22 + rng() * 0.26, sp: 0.00016 + rng() * 0.0003,
-      tint: rng() > 0.45 ? '#46598c' : '#2c3d6b',
+      op: 0.10 + rng() * 0.13, sp: 0.00016 + rng() * 0.0003,
+      tint: rng() > 0.45 ? '#33477a' : '#26365e',
     }));
   }, []);
   // Santa melintasi bulan: periodik 720 frame, tepat di depan bulan pada
@@ -757,7 +757,7 @@ const SnowLayerMesh: React.FC<{frame: number; camPos: THREE.Vector3;
   }, [frame, camPos, right, up, fwd, camQuat, layer, seeds, factor]);
   return <instancedMesh ref={ref} args={[geo, mat, layer.n]} frustumCulled={false} renderOrder={20} />;
 };
-const SnowStreaks: React.FC<{frame: number; camPos: THREE.Vector3; look: THREE.Vector3;
+export const SnowStreaks: React.FC<{frame: number; camPos: THREE.Vector3; look: THREE.Vector3;
   density: number; near: number}> =
 ({frame, camPos, look, density, near}) => {
   const fwd = look.clone().sub(camPos).normalize();
@@ -775,7 +775,7 @@ const SnowStreaks: React.FC<{frame: number; camPos: THREE.Vector3; look: THREE.V
     </group>
   );
 };
-const Steam: React.FC<{frame: number; origin: THREE.Vector3}> = ({frame, origin}) => {
+export const Steam: React.FC<{frame: number; origin: THREE.Vector3}> = ({frame, origin}) => {
   const puffs = useMemo(() => Array.from({length: 40}, (_, i) => i), []);
   return (
     <group>
@@ -925,9 +925,9 @@ const Interior: React.FC<{frame: number; camPos: THREE.Vector3}> = ({frame, camP
 
 /* ---------------- shot grammar: kamera ruang penuh ---------------- */
 type Shot = {name: string; from: THREE.Vector3; to: THREE.Vector3; lookFrom: THREE.Vector3; lookTo: THREE.Vector3};
-const roofSurfaceY = (lat: number) =>
+export const roofSurfaceY = (lat: number) =>
   3.05 + Math.sqrt(Math.max(0, 1.66 * 1.66 - lat * lat)) + 0.02;
-const roofChar = (u: number, lat = 0) => curvePoint(u, lat, roofSurfaceY(lat));
+export const roofChar = (u: number, lat = 0) => curvePoint(u, lat, roofSurfaceY(lat));
 function shots(): Shot[] {
   const c = (u: number, lat: number, h: number) => curvePoint(u, lat, h);
   return [
