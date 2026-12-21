@@ -87,3 +87,10 @@ Glitter sparkle dan bokeh flake besar (referensi nyaris tanpa keduanya —
 menambahnya justru menjauh), bloom dari material non-emissive, rim satu sisi
 fisik (referensi full perimeter), contact shadow elips hitam (referensi
 berwarna hue karakter).
+
+## Catatan user 2026-12-21: kamera satu sisi
+Kamera kita hanya dari depan, tidak pernah menjelajahi 180° sisanya,
+sehingga separuh world building tidak tereksplorasi. Aturan baru: dunia
+dibangun sebagai ruang penuh, kamera berani orbit/reverse/OTS melintasi
+sumbu dengan eyeline terjaga, turnaround karakter + set belakang wajib,
+gate cakupan sudut kamera per episode.
