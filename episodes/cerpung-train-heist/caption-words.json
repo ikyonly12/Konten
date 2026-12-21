@@ -1,0 +1,1024 @@
+{
+ "words": [
+  {
+   "line": "01",
+   "speaker": "VEX",
+   "word": "Take",
+   "start": 0.03,
+   "end": 0.2,
+   "prob": 0.872,
+   "highlight": false
+  },
+  {
+   "line": "01",
+   "speaker": "VEX",
+   "word": "us",
+   "start": 0.2,
+   "end": 0.36,
+   "prob": 0.999,
+   "highlight": false
+  },
+  {
+   "line": "01",
+   "speaker": "VEX",
+   "word": "to",
+   "start": 0.36,
+   "end": 0.5,
+   "prob": 0.997,
+   "highlight": false
+  },
+  {
+   "line": "01",
+   "speaker": "VEX",
+   "word": "the",
+   "start": 0.5,
+   "end": 0.58,
+   "prob": 0.993,
+   "highlight": false
+  },
+  {
+   "line": "01",
+   "speaker": "VEX",
+   "word": "old",
+   "start": 0.58,
+   "end": 0.8,
+   "prob": 0.974,
+   "highlight": true
+  },
+  {
+   "line": "01",
+   "speaker": "VEX",
+   "word": "bridge.",
+   "start": 0.8,
+   "end": 1.08,
+   "prob": 0.98,
+   "highlight": false
+  },
+  {
+   "line": "01",
+   "speaker": "VEX",
+   "word": "Nobody",
+   "start": 1.4,
+   "end": 1.56,
+   "prob": 0.977,
+   "highlight": false
+  },
+  {
+   "line": "01",
+   "speaker": "VEX",
+   "word": "moves.",
+   "start": 1.56,
+   "end": 2.04,
+   "prob": 0.996,
+   "highlight": false
+  },
+  {
+   "line": "02",
+   "speaker": "ELIAS",
+   "word": "That",
+   "start": 2.24,
+   "end": 2.34,
+   "prob": 0.828,
+   "highlight": false
+  },
+  {
+   "line": "02",
+   "speaker": "ELIAS",
+   "word": "bridge",
+   "start": 2.34,
+   "end": 2.54,
+   "prob": 0.996,
+   "highlight": false
+  },
+  {
+   "line": "02",
+   "speaker": "ELIAS",
+   "word": "can't",
+   "start": 2.54,
+   "end": 2.84,
+   "prob": 0.995,
+   "highlight": false
+  },
+  {
+   "line": "02",
+   "speaker": "ELIAS",
+   "word": "hold",
+   "start": 2.84,
+   "end": 2.98,
+   "prob": 0.999,
+   "highlight": true
+  },
+  {
+   "line": "02",
+   "speaker": "ELIAS",
+   "word": "this",
+   "start": 2.98,
+   "end": 3.16,
+   "prob": 0.989,
+   "highlight": false
+  },
+  {
+   "line": "02",
+   "speaker": "ELIAS",
+   "word": "train.",
+   "start": 3.16,
+   "end": 3.42,
+   "prob": 1.0,
+   "highlight": false
+  },
+  {
+   "line": "03",
+   "speaker": "VEX",
+   "word": "Bram,",
+   "start": 3.7,
+   "end": 3.78,
+   "prob": 0.451,
+   "highlight": false
+  },
+  {
+   "line": "03",
+   "speaker": "VEX",
+   "word": "baggage.",
+   "start": 4.2,
+   "end": 4.28,
+   "prob": 0.97,
+   "highlight": true
+  },
+  {
+   "line": "03",
+   "speaker": "VEX",
+   "word": "Sable,",
+   "start": 4.2,
+   "end": 4.5,
+   "prob": 0.678,
+   "highlight": false
+  },
+  {
+   "line": "03",
+   "speaker": "VEX",
+   "word": "doors.",
+   "start": 4.5,
+   "end": 4.74,
+   "prob": 0.984,
+   "highlight": true
+  },
+  {
+   "line": "03",
+   "speaker": "VEX",
+   "word": "Truck",
+   "start": 5.06,
+   "end": 5.14,
+   "prob": 0.986,
+   "highlight": false
+  },
+  {
+   "line": "03",
+   "speaker": "VEX",
+   "word": "waits",
+   "start": 5.06,
+   "end": 5.26,
+   "prob": 0.821,
+   "highlight": false
+  },
+  {
+   "line": "03",
+   "speaker": "VEX",
+   "word": "under",
+   "start": 5.26,
+   "end": 5.46,
+   "prob": 0.959,
+   "highlight": false
+  },
+  {
+   "line": "03",
+   "speaker": "VEX",
+   "word": "it.",
+   "start": 5.46,
+   "end": 5.64,
+   "prob": 0.998,
+   "highlight": false
+  },
+  {
+   "line": "04",
+   "speaker": "ROSA",
+   "word": "Mile",
+   "start": 5.84,
+   "end": 5.92,
+   "prob": 0.976,
+   "highlight": true
+  },
+  {
+   "line": "04",
+   "speaker": "ROSA",
+   "word": "Six.",
+   "start": 5.88,
+   "end": 6.18,
+   "prob": 0.397,
+   "highlight": true
+  },
+  {
+   "line": "04",
+   "speaker": "ROSA",
+   "word": "Main",
+   "start": 6.62,
+   "end": 6.7,
+   "prob": 0.983,
+   "highlight": false
+  },
+  {
+   "line": "04",
+   "speaker": "ROSA",
+   "word": "line's",
+   "start": 6.621,
+   "end": 6.871,
+   "prob": 0.0,
+   "highlight": false
+  },
+  {
+   "line": "04",
+   "speaker": "ROSA",
+   "word": "blocked",
+   "start": 6.9,
+   "end": 7.18,
+   "prob": 0.996,
+   "highlight": false
+  },
+  {
+   "line": "04",
+   "speaker": "ROSA",
+   "word": "by",
+   "start": 7.18,
+   "end": 7.44,
+   "prob": 0.999,
+   "highlight": false
+  },
+  {
+   "line": "04",
+   "speaker": "ROSA",
+   "word": "snow.",
+   "start": 7.44,
+   "end": 7.68,
+   "prob": 0.99,
+   "highlight": false
+  },
+  {
+   "line": "05",
+   "speaker": "ELIAS",
+   "word": "We",
+   "start": 7.92,
+   "end": 8.0,
+   "prob": 0.993,
+   "highlight": false
+  },
+  {
+   "line": "05",
+   "speaker": "ELIAS",
+   "word": "stop",
+   "start": 7.98,
+   "end": 8.2,
+   "prob": 0.975,
+   "highlight": false
+  },
+  {
+   "line": "05",
+   "speaker": "ELIAS",
+   "word": "where",
+   "start": 8.2,
+   "end": 8.36,
+   "prob": 0.989,
+   "highlight": false
+  },
+  {
+   "line": "05",
+   "speaker": "ELIAS",
+   "word": "the",
+   "start": 8.36,
+   "end": 8.48,
+   "prob": 0.998,
+   "highlight": false
+  },
+  {
+   "line": "05",
+   "speaker": "ELIAS",
+   "word": "map",
+   "start": 8.48,
+   "end": 8.62,
+   "prob": 0.998,
+   "highlight": false
+  },
+  {
+   "line": "05",
+   "speaker": "ELIAS",
+   "word": "ends.",
+   "start": 8.62,
+   "end": 9.14,
+   "prob": 0.959,
+   "highlight": true
+  },
+  {
+   "line": "06",
+   "speaker": "WREN",
+   "word": "Doors",
+   "start": 9.56,
+   "end": 9.64,
+   "prob": 0.903,
+   "highlight": false
+  },
+  {
+   "line": "06",
+   "speaker": "WREN",
+   "word": "watched.",
+   "start": 9.6,
+   "end": 9.98,
+   "prob": 0.981,
+   "highlight": false
+  },
+  {
+   "line": "06",
+   "speaker": "WREN",
+   "word": "Biscuit",
+   "start": 10.28,
+   "end": 10.4,
+   "prob": 0.964,
+   "highlight": true
+  },
+  {
+   "line": "06",
+   "speaker": "WREN",
+   "word": "isn't.",
+   "start": 10.4,
+   "end": 10.72,
+   "prob": 0.997,
+   "highlight": false
+  },
+  {
+   "line": "07",
+   "speaker": "ELIAS",
+   "word": "One",
+   "start": 10.84,
+   "end": 11.0,
+   "prob": 0.954,
+   "highlight": false
+  },
+  {
+   "line": "07",
+   "speaker": "ELIAS",
+   "word": "bell,",
+   "start": 11.38,
+   "end": 11.46,
+   "prob": 0.895,
+   "highlight": true
+  },
+  {
+   "line": "07",
+   "speaker": "ELIAS",
+   "word": "pull",
+   "start": 11.44,
+   "end": 11.64,
+   "prob": 0.919,
+   "highlight": false
+  },
+  {
+   "line": "07",
+   "speaker": "ELIAS",
+   "word": "the",
+   "start": 11.64,
+   "end": 11.8,
+   "prob": 0.998,
+   "highlight": false
+  },
+  {
+   "line": "07",
+   "speaker": "ELIAS",
+   "word": "pin.",
+   "start": 11.8,
+   "end": 12.02,
+   "prob": 0.993,
+   "highlight": false
+  },
+  {
+   "line": "08",
+   "speaker": "MILO",
+   "word": "Why",
+   "start": 12.15,
+   "end": 12.4,
+   "prob": 0.0,
+   "highlight": false
+  },
+  {
+   "line": "08",
+   "speaker": "MILO",
+   "word": "me?",
+   "start": 12.56,
+   "end": 12.72,
+   "prob": 0.986,
+   "highlight": true
+  },
+  {
+   "line": "09",
+   "speaker": "ELIAS",
+   "word": "They",
+   "start": 13.18,
+   "end": 13.32,
+   "prob": 0.986,
+   "highlight": false
+  },
+  {
+   "line": "09",
+   "speaker": "ELIAS",
+   "word": "never",
+   "start": 13.32,
+   "end": 13.62,
+   "prob": 0.993,
+   "highlight": false
+  },
+  {
+   "line": "09",
+   "speaker": "ELIAS",
+   "word": "search",
+   "start": 13.62,
+   "end": 14.04,
+   "prob": 0.742,
+   "highlight": true
+  },
+  {
+   "line": "09",
+   "speaker": "ELIAS",
+   "word": "a",
+   "start": 14.04,
+   "end": 14.22,
+   "prob": 0.992,
+   "highlight": false
+  },
+  {
+   "line": "09",
+   "speaker": "ELIAS",
+   "word": "kid.",
+   "start": 14.22,
+   "end": 14.46,
+   "prob": 0.998,
+   "highlight": false
+  },
+  {
+   "line": "10",
+   "speaker": "ROSA",
+   "word": "Keep",
+   "start": 16.58,
+   "end": 16.78,
+   "prob": 0.993,
+   "highlight": true
+  },
+  {
+   "line": "10",
+   "speaker": "ROSA",
+   "word": "rolling.",
+   "start": 16.78,
+   "end": 17.08,
+   "prob": 0.989,
+   "highlight": true
+  },
+  {
+   "line": "10",
+   "speaker": "ROSA",
+   "word": "Got",
+   "start": 17.54,
+   "end": 17.64,
+   "prob": 0.995,
+   "highlight": false
+  },
+  {
+   "line": "10",
+   "speaker": "ROSA",
+   "word": "it.",
+   "start": 17.64,
+   "end": 17.92,
+   "prob": 0.998,
+   "highlight": false
+  },
+  {
+   "line": "11",
+   "speaker": "ELIAS",
+   "word": "One",
+   "start": 18.53,
+   "end": 18.7,
+   "prob": 0.999,
+   "highlight": false
+  },
+  {
+   "line": "11",
+   "speaker": "ELIAS",
+   "word": "car",
+   "start": 18.7,
+   "end": 18.92,
+   "prob": 0.995,
+   "highlight": false
+  },
+  {
+   "line": "11",
+   "speaker": "ELIAS",
+   "word": "at",
+   "start": 18.92,
+   "end": 19.06,
+   "prob": 0.998,
+   "highlight": false
+  },
+  {
+   "line": "11",
+   "speaker": "ELIAS",
+   "word": "a",
+   "start": 19.06,
+   "end": 19.16,
+   "prob": 0.995,
+   "highlight": false
+  },
+  {
+   "line": "11",
+   "speaker": "ELIAS",
+   "word": "time.",
+   "start": 19.16,
+   "end": 19.42,
+   "prob": 1.0,
+   "highlight": false
+  },
+  {
+   "line": "11",
+   "speaker": "ELIAS",
+   "word": "Follow",
+   "start": 19.68,
+   "end": 19.78,
+   "prob": 0.998,
+   "highlight": false
+  },
+  {
+   "line": "11",
+   "speaker": "ELIAS",
+   "word": "the",
+   "start": 19.78,
+   "end": 20.1,
+   "prob": 0.889,
+   "highlight": false
+  },
+  {
+   "line": "11",
+   "speaker": "ELIAS",
+   "word": "lantern.",
+   "start": 20.1,
+   "end": 20.6,
+   "prob": 0.595,
+   "highlight": true
+  },
+  {
+   "line": "12",
+   "speaker": "ELIAS",
+   "word": "Cash",
+   "start": 25.08,
+   "end": 25.38,
+   "prob": 0.917,
+   "highlight": true
+  },
+  {
+   "line": "12",
+   "speaker": "ELIAS",
+   "word": "takes",
+   "start": 25.38,
+   "end": 25.92,
+   "prob": 0.374,
+   "highlight": false
+  },
+  {
+   "line": "12",
+   "speaker": "ELIAS",
+   "word": "all",
+   "start": 25.92,
+   "end": 26.2,
+   "prob": 0.999,
+   "highlight": false
+  },
+  {
+   "line": "12",
+   "speaker": "ELIAS",
+   "word": "three",
+   "start": 26.2,
+   "end": 26.46,
+   "prob": 0.981,
+   "highlight": false
+  },
+  {
+   "line": "12",
+   "speaker": "ELIAS",
+   "word": "of",
+   "start": 26.46,
+   "end": 26.62,
+   "prob": 0.999,
+   "highlight": false
+  },
+  {
+   "line": "12",
+   "speaker": "ELIAS",
+   "word": "you.",
+   "start": 26.62,
+   "end": 26.82,
+   "prob": 1.0,
+   "highlight": false
+  },
+  {
+   "line": "13",
+   "speaker": "VEX",
+   "word": "All",
+   "start": 27.08,
+   "end": 27.28,
+   "prob": 0.996,
+   "highlight": false
+  },
+  {
+   "line": "13",
+   "speaker": "VEX",
+   "word": "three.",
+   "start": 27.28,
+   "end": 27.76,
+   "prob": 0.996,
+   "highlight": false
+  },
+  {
+   "line": "13",
+   "speaker": "VEX",
+   "word": "Baggage",
+   "start": 28.24,
+   "end": 28.42,
+   "prob": 0.924,
+   "highlight": true
+  },
+  {
+   "line": "13",
+   "speaker": "VEX",
+   "word": "car.",
+   "start": 28.42,
+   "end": 28.7,
+   "prob": 0.968,
+   "highlight": false
+  },
+  {
+   "line": "13",
+   "speaker": "VEX",
+   "word": "Now.",
+   "start": 28.7,
+   "end": 29.1,
+   "prob": 0.96,
+   "highlight": false
+  },
+  {
+   "line": "14",
+   "speaker": "ROSA",
+   "word": "Mile",
+   "start": 31.58,
+   "end": 31.76,
+   "prob": 0.637,
+   "highlight": true
+  },
+  {
+   "line": "14",
+   "speaker": "ROSA",
+   "word": "Nine.",
+   "start": 31.76,
+   "end": 32.08,
+   "prob": 0.21,
+   "highlight": true
+  },
+  {
+   "line": "14",
+   "speaker": "ROSA",
+   "word": "Slowing.",
+   "start": 32.5,
+   "end": 32.66,
+   "prob": 0.955,
+   "highlight": false
+  },
+  {
+   "line": "14",
+   "speaker": "ROSA",
+   "word": "Still",
+   "start": 33.24,
+   "end": 33.32,
+   "prob": 0.974,
+   "highlight": false
+  },
+  {
+   "line": "14",
+   "speaker": "ROSA",
+   "word": "rolling.",
+   "start": 33.32,
+   "end": 33.58,
+   "prob": 0.992,
+   "highlight": false
+  },
+  {
+   "line": "15",
+   "speaker": "ROSA",
+   "word": "Throttle",
+   "start": 33.92,
+   "end": 34.14,
+   "prob": 0.876,
+   "highlight": false
+  },
+  {
+   "line": "15",
+   "speaker": "ROSA",
+   "word": "locked.",
+   "start": 34.56,
+   "end": 34.64,
+   "prob": 0.977,
+   "highlight": true
+  },
+  {
+   "line": "15",
+   "speaker": "ROSA",
+   "word": "Now",
+   "start": 35.12,
+   "end": 35.28,
+   "prob": 0.997,
+   "highlight": false
+  },
+  {
+   "line": "15",
+   "speaker": "ROSA",
+   "word": "I",
+   "start": 35.28,
+   "end": 35.44,
+   "prob": 0.975,
+   "highlight": false
+  },
+  {
+   "line": "15",
+   "speaker": "ROSA",
+   "word": "climb.",
+   "start": 35.44,
+   "end": 35.7,
+   "prob": 0.994,
+   "highlight": false
+  },
+  {
+   "line": "16",
+   "speaker": "WREN",
+   "word": "Bell!",
+   "start": 40.08,
+   "end": 40.48,
+   "prob": 0.723,
+   "highlight": true
+  },
+  {
+   "line": "16",
+   "speaker": "WREN",
+   "word": "Pulling!",
+   "start": 41.04,
+   "end": 41.38,
+   "prob": 0.745,
+   "highlight": false
+  },
+  {
+   "line": "17",
+   "speaker": "VEX",
+   "word": "Wait.",
+   "start": 42.08,
+   "end": 42.28,
+   "prob": 0.973,
+   "highlight": false
+  },
+  {
+   "line": "17",
+   "speaker": "VEX",
+   "word": "Where",
+   "start": 42.52,
+   "end": 42.6,
+   "prob": 0.992,
+   "highlight": false
+  },
+  {
+   "line": "17",
+   "speaker": "VEX",
+   "word": "are",
+   "start": 42.56,
+   "end": 42.7,
+   "prob": 0.995,
+   "highlight": false
+  },
+  {
+   "line": "17",
+   "speaker": "VEX",
+   "word": "the",
+   "start": 42.7,
+   "end": 42.82,
+   "prob": 0.997,
+   "highlight": false
+  },
+  {
+   "line": "17",
+   "speaker": "VEX",
+   "word": "passengers?",
+   "start": 42.82,
+   "end": 43.2,
+   "prob": 0.982,
+   "highlight": true
+  },
+  {
+   "line": "18",
+   "speaker": "ELIAS",
+   "word": "Already",
+   "start": 43.86,
+   "end": 44.12,
+   "prob": 0.987,
+   "highlight": false
+  },
+  {
+   "line": "18",
+   "speaker": "ELIAS",
+   "word": "gone.",
+   "start": 44.54,
+   "end": 44.76,
+   "prob": 0.977,
+   "highlight": true
+  },
+  {
+   "line": "18",
+   "speaker": "ELIAS",
+   "word": "You",
+   "start": 44.96,
+   "end": 45.04,
+   "prob": 0.997,
+   "highlight": false
+  },
+  {
+   "line": "18",
+   "speaker": "ELIAS",
+   "word": "wanted",
+   "start": 45.02,
+   "end": 45.2,
+   "prob": 0.996,
+   "highlight": false
+  },
+  {
+   "line": "18",
+   "speaker": "ELIAS",
+   "word": "the",
+   "start": 45.2,
+   "end": 45.4,
+   "prob": 0.97,
+   "highlight": false
+  },
+  {
+   "line": "18",
+   "speaker": "ELIAS",
+   "word": "bridge.",
+   "start": 45.4,
+   "end": 45.68,
+   "prob": 0.986,
+   "highlight": false
+  },
+  {
+   "line": "19",
+   "speaker": "VEX",
+   "word": "Stop",
+   "start": 49.1,
+   "end": 49.42,
+   "prob": 0.935,
+   "highlight": true
+  },
+  {
+   "line": "19",
+   "speaker": "VEX",
+   "word": "this",
+   "start": 49.84,
+   "end": 50.0,
+   "prob": 0.995,
+   "highlight": false
+  },
+  {
+   "line": "19",
+   "speaker": "VEX",
+   "word": "car!",
+   "start": 50.0,
+   "end": 50.44,
+   "prob": 0.989,
+   "highlight": false
+  },
+  {
+   "line": "20",
+   "speaker": "MILO",
+   "word": "Station",
+   "start": 51.12,
+   "end": 51.38,
+   "prob": 0.674,
+   "highlight": false
+  },
+  {
+   "line": "20",
+   "speaker": "MILO",
+   "word": "sign!",
+   "start": 51.447,
+   "end": 51.697,
+   "prob": 0.0,
+   "highlight": false
+  },
+  {
+   "line": "20",
+   "speaker": "MILO",
+   "word": "Turning",
+   "start": 51.96,
+   "end": 52.06,
+   "prob": 0.912,
+   "highlight": false
+  },
+  {
+   "line": "20",
+   "speaker": "MILO",
+   "word": "the",
+   "start": 52.06,
+   "end": 52.26,
+   "prob": 0.995,
+   "highlight": false
+  },
+  {
+   "line": "20",
+   "speaker": "MILO",
+   "word": "key...",
+   "start": 52.26,
+   "end": 52.5,
+   "prob": 0.986,
+   "highlight": false
+  },
+  {
+   "line": "20",
+   "speaker": "MILO",
+   "word": "now!",
+   "start": 53.04,
+   "end": 53.12,
+   "prob": 0.977,
+   "highlight": true
+  },
+  {
+   "line": "21",
+   "speaker": "ELIAS",
+   "word": "The",
+   "start": 59.58,
+   "end": 59.8,
+   "prob": 0.945,
+   "highlight": false
+  },
+  {
+   "line": "21",
+   "speaker": "ELIAS",
+   "word": "last",
+   "start": 59.8,
+   "end": 60.22,
+   "prob": 0.771,
+   "highlight": true
+  },
+  {
+   "line": "21",
+   "speaker": "ELIAS",
+   "word": "stop",
+   "start": 60.22,
+   "end": 60.56,
+   "prob": 0.995,
+   "highlight": true
+  },
+  {
+   "line": "21",
+   "speaker": "ELIAS",
+   "word": "isn't",
+   "start": 60.56,
+   "end": 60.92,
+   "prob": 0.976,
+   "highlight": false
+  },
+  {
+   "line": "21",
+   "speaker": "ELIAS",
+   "word": "on",
+   "start": 60.92,
+   "end": 61.06,
+   "prob": 0.996,
+   "highlight": false
+  },
+  {
+   "line": "21",
+   "speaker": "ELIAS",
+   "word": "the",
+   "start": 61.06,
+   "end": 61.16,
+   "prob": 0.999,
+   "highlight": false
+  },
+  {
+   "line": "21",
+   "speaker": "ELIAS",
+   "word": "map.",
+   "start": 61.16,
+   "end": 61.44,
+   "prob": 0.993,
+   "highlight": false
+  }
+ ],
+ "verbatim_tokens": 113,
+ "script_tokens": 117,
+ "heard": "Take us to the old bridge. Nobody moves. That bridge can't hold this train. Bram, baggage sable doors. Truck waits under it. Mile six. Main lines blocked by snow. We stop where the map ends. Doors watched. Biscuit isn't. One. Bell pull the pin. What? Me? They never search a kid. Keep rolling. Got it. One car at a time. Follow the lantern. Cash takes all three of you. All three. Baggage car now. Mile nine. Slowing. Still rolling. Throttle. Locked. Now I climb. Bell. Pulling. Wait. Where are the passengers? Already. Gone. You wanted the bridge. Stop. This car. Station side. Turning the key. Now. The last stop isn't on the map."
+}

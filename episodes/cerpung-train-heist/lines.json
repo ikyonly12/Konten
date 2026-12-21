@@ -1,0 +1,655 @@
+{
+ "engine_note": "Pocket TTS (Kyutai, CC BY 4.0 weights) rosa=fantine milo=marius; Kokoro-82M (Apache 2.0) elias=am_michael/am_fenrir vex=am_onyx/am_fenrir wren=af_sky/af_bella. Elias moved off Pocket jean: articulation failed verbatim gate at tempo-fit. ElevenLabs key unavailable in this run.",
+ "lines": [
+  {
+   "id": "01",
+   "speaker": "VEX",
+   "window": [
+    0.05,
+    2.2
+   ],
+   "text": "Take us to the old bridge. Nobody moves.",
+   "highlights": [
+    {
+     "word": "old",
+     "occ": 0
+    }
+   ],
+   "gain_class": "hook",
+   "chunks": [
+    [
+     "Take us to the old bridge.",
+     0.1,
+     "first",
+     1.12
+    ],
+    [
+     "Nobody moves.",
+     0,
+     null,
+     1.12
+    ]
+   ]
+  },
+  {
+   "id": "02",
+   "speaker": "ELIAS",
+   "window": [
+    2.22,
+    3.5
+   ],
+   "text": "That bridge can't hold this train.",
+   "highlights": [
+    {
+     "word": "hold",
+     "occ": 0
+    }
+   ],
+   "gain_class": "neutral",
+   "chunks": [
+    [
+     "That bridge can't hold this train.",
+     0,
+     "first",
+     1.18
+    ]
+   ]
+  },
+  {
+   "id": "03",
+   "speaker": "VEX",
+   "window": [
+    3.5,
+    5.62
+   ],
+   "text": "Bram, baggage. Sable, doors. Truck waits under it.",
+   "highlights": [
+    {
+     "word": "baggage",
+     "occ": 0
+    },
+    {
+     "word": "doors",
+     "occ": 0
+    }
+   ],
+   "gain_class": "excited",
+   "chunks": [
+    [
+     "Bram.",
+     0.08,
+     null,
+     1.15
+    ],
+    [
+     "Baggage. Sable, doors.",
+     0.06,
+     "first",
+     1.35
+    ],
+    [
+     "Truck waits under it.",
+     0,
+     null,
+     1.35
+    ]
+   ]
+  },
+  {
+   "id": "04",
+   "speaker": "ROSA",
+   "window": [
+    5.7,
+    7.85
+   ],
+   "text": "Mile Six. Main line's blocked by snow.",
+   "highlights": [
+    {
+     "word": "Mile",
+     "occ": 0
+    },
+    {
+     "word": "Six",
+     "occ": 0
+    }
+   ],
+   "gain_class": "radio",
+   "chunks": [
+    [
+     "Mile Six.",
+     0.08,
+     "first",
+     0.95
+    ],
+    [
+     "Main line's blocked by snow.",
+     0,
+     null,
+     0.98
+    ]
+   ]
+  },
+  {
+   "id": "05",
+   "speaker": "ELIAS",
+   "window": [
+    7.9,
+    9.3
+   ],
+   "text": "We stop where the map ends.",
+   "highlights": [
+    {
+     "word": "ends",
+     "occ": 0
+    }
+   ],
+   "gain_class": "warm",
+   "chunks": [
+    [
+     "We stop where the map",
+     0.16,
+     null,
+     1.12
+    ],
+    [
+     "ends.",
+     0,
+     "only",
+     1.04
+    ]
+   ]
+  },
+  {
+   "id": "06",
+   "speaker": "WREN",
+   "window": [
+    9.38,
+    10.74
+   ],
+   "text": "Doors watched. Biscuit isn't.",
+   "highlights": [
+    {
+     "word": "Biscuit",
+     "occ": 0
+    }
+   ],
+   "gain_class": "neutral",
+   "chunks": [
+    [
+     "Doors watched. Biscuit isn't.",
+     0,
+     "first",
+     1.05
+    ]
+   ]
+  },
+  {
+   "id": "07",
+   "speaker": "ELIAS",
+   "window": [
+    10.8,
+    12.08
+   ],
+   "text": "One bell, pull the pin.",
+   "highlights": [
+    {
+     "word": "bell",
+     "occ": 0
+    }
+   ],
+   "gain_class": "whisper",
+   "chunks": [
+    [
+     "One",
+     0.18,
+     null,
+     1.06
+    ],
+    [
+     "bell, pull the pin.",
+     0,
+     "first",
+     1.04
+    ]
+   ]
+  },
+  {
+   "id": "08",
+   "speaker": "MILO",
+   "window": [
+    12.15,
+    13.05
+   ],
+   "text": "Why me?",
+   "highlights": [
+    {
+     "word": "me",
+     "occ": 0
+    }
+   ],
+   "gain_class": "neutral",
+   "chunks": [
+    [
+     "Why",
+     0.14,
+     null,
+     0.98
+    ],
+    [
+     "me?",
+     0,
+     "only",
+     0.92
+    ]
+   ]
+  },
+  {
+   "id": "09",
+   "speaker": "ELIAS",
+   "window": [
+    13.2,
+    14.55
+   ],
+   "text": "They never search a kid.",
+   "highlights": [
+    {
+     "word": "search",
+     "occ": 0
+    }
+   ],
+   "gain_class": "warm",
+   "chunks": [
+    [
+     "They never",
+     0.16,
+     null,
+     1.12
+    ],
+    [
+     "search a kid.",
+     0,
+     "first",
+     1.09
+    ]
+   ]
+  },
+  {
+   "id": "10",
+   "speaker": "ROSA",
+   "window": [
+    16.6,
+    18.4
+   ],
+   "text": "Keep rolling. Got it.",
+   "highlights": [
+    {
+     "word": "Keep",
+     "occ": 0
+    },
+    {
+     "word": "rolling",
+     "occ": 0
+    }
+   ],
+   "gain_class": "whisper",
+   "chunks": [
+    [
+     "Keep rolling.",
+     0.22,
+     "first",
+     0.92
+    ],
+    [
+     "Got it.",
+     0,
+     null,
+     0.95
+    ]
+   ]
+  },
+  {
+   "id": "11",
+   "speaker": "ELIAS",
+   "window": [
+    18.55,
+    20.75
+   ],
+   "text": "One car at a time. Follow the lantern.",
+   "highlights": [
+    {
+     "word": "lantern",
+     "occ": 0
+    }
+   ],
+   "gain_class": "whisper",
+   "chunks": [
+    [
+     "One car at a time.",
+     0.18,
+     null,
+     1.14
+    ],
+    [
+     "Follow the",
+     0.14,
+     null,
+     1.12
+    ],
+    [
+     "lantern.",
+     0,
+     "only",
+     1.04
+    ]
+   ]
+  },
+  {
+   "id": "12",
+   "speaker": "ELIAS",
+   "window": [
+    25.1,
+    27.0
+   ],
+   "text": "Cash takes all three of you.",
+   "highlights": [
+    {
+     "word": "Cash",
+     "occ": 0
+    }
+   ],
+   "gain_class": "excited",
+   "chunks": [
+    [
+     "Cash",
+     0.18,
+     "only",
+     1.06
+    ],
+    [
+     "takes all three of you.",
+     0,
+     null,
+     1.12
+    ]
+   ]
+  },
+  {
+   "id": "13",
+   "speaker": "VEX",
+   "window": [
+    27.05,
+    29.3
+   ],
+   "text": "All three. Baggage car. Now.",
+   "highlights": [
+    {
+     "word": "Baggage",
+     "occ": 0
+    }
+   ],
+   "gain_class": "excited",
+   "chunks": [
+    [
+     "All three.",
+     0.16,
+     null,
+     0.98
+    ],
+    [
+     "Baggage car. Now.",
+     0,
+     "first",
+     0.95
+    ]
+   ]
+  },
+  {
+   "id": "14",
+   "speaker": "ROSA",
+   "window": [
+    31.6,
+    33.7
+   ],
+   "text": "Mile Nine. Slowing. Still rolling.",
+   "highlights": [
+    {
+     "word": "Mile",
+     "occ": 0
+    },
+    {
+     "word": "Nine",
+     "occ": 0
+    }
+   ],
+   "gain_class": "radio",
+   "chunks": [
+    [
+     "Mile Nine.",
+     0.2,
+     "first",
+     0.95
+    ],
+    [
+     "Slowing. Still rolling.",
+     0,
+     null,
+     0.95
+    ]
+   ]
+  },
+  {
+   "id": "15",
+   "speaker": "ROSA",
+   "window": [
+    33.8,
+    35.8
+   ],
+   "text": "Throttle locked. Now I climb.",
+   "highlights": [
+    {
+     "word": "locked",
+     "occ": 0
+    }
+   ],
+   "gain_class": "neutral",
+   "chunks": [
+    [
+     "Throttle",
+     0.14,
+     null,
+     0.98
+    ],
+    [
+     "locked. Now I climb.",
+     0,
+     "first",
+     0.95
+    ]
+   ]
+  },
+  {
+   "id": "16",
+   "speaker": "WREN",
+   "window": [
+    40.1,
+    42.0
+   ],
+   "text": "Bell! Pulling!",
+   "highlights": [
+    {
+     "word": "Bell",
+     "occ": 0
+    }
+   ],
+   "gain_class": "excited",
+   "chunks": [
+    [
+     "Bell!",
+     0.2,
+     "only",
+     0.95
+    ],
+    [
+     "Pulling!",
+     0,
+     null,
+     0.92
+    ]
+   ]
+  },
+  {
+   "id": "17",
+   "speaker": "VEX",
+   "window": [
+    42.1,
+    43.7
+   ],
+   "text": "Wait. Where are the passengers?",
+   "highlights": [
+    {
+     "word": "passengers",
+     "occ": 0
+    }
+   ],
+   "gain_class": "excited",
+   "chunks": [
+    [
+     "Wait. Where are the passengers?",
+     0,
+     "first",
+     1.08
+    ]
+   ]
+  },
+  {
+   "id": "18",
+   "speaker": "ELIAS",
+   "window": [
+    43.8,
+    45.95
+   ],
+   "text": "Already gone. You wanted the bridge.",
+   "highlights": [
+    {
+     "word": "gone",
+     "occ": 0
+    }
+   ],
+   "gain_class": "payoff",
+   "chunks": [
+    [
+     "Already",
+     0.14,
+     null,
+     1.12
+    ],
+    [
+     "gone. You wanted the bridge.",
+     0,
+     "first",
+     1.12
+    ]
+   ]
+  },
+  {
+   "id": "19",
+   "speaker": "VEX",
+   "window": [
+    49.1,
+    51.0
+   ],
+   "text": "Stop this car!",
+   "highlights": [
+    {
+     "word": "Stop",
+     "occ": 0
+    }
+   ],
+   "gain_class": "excited",
+   "chunks": [
+    [
+     "Stop",
+     0.2,
+     "only",
+     0.92
+    ],
+    [
+     "this car!",
+     0,
+     null,
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "20",
+   "speaker": "MILO",
+   "window": [
+    51.1,
+    53.6
+   ],
+   "text": "Station sign! Turning the key... now!",
+   "highlights": [
+    {
+     "word": "now",
+     "occ": 0
+    }
+   ],
+   "gain_class": "payoff",
+   "chunks": [
+    [
+     "Station sign!",
+     0.18,
+     null,
+     1.0
+    ],
+    [
+     "Turning the key...",
+     0.22,
+     null,
+     0.95
+    ],
+    [
+     "now!",
+     0,
+     "only",
+     0.9
+    ]
+   ]
+  },
+  {
+   "id": "21",
+   "speaker": "ELIAS",
+   "window": [
+    59.6,
+    62.0
+   ],
+   "text": "The last stop isn't on the map.",
+   "highlights": [
+    {
+     "word": "last",
+     "occ": 0
+    },
+    {
+     "word": "stop",
+     "occ": 0
+    }
+   ],
+   "gain_class": "payoff",
+   "chunks": [
+    [
+     "The",
+     0.16,
+     null,
+     1.06
+    ],
+    [
+     "last stop isn't on the map.",
+     0,
+     "first",
+     1.04
+    ]
+   ]
+  }
+ ]
+}
