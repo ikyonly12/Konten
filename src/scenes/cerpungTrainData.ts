@@ -37,8 +37,8 @@ export const CAPTION_ANCHOR = {x: 540, y: 1620}; // static center, never follows
 export const LIGHTING = {
   keyPos: [-8, 10, 7] as Vec3, keyColor: '#a8c8ff', keyIntensity: 1.9, // moon, camera-left
   warmColor: '#ffb45e', warmIntensity: 2.6, // lantern/windows point glow (scene)
-  fillColor: '#5a76b8', fillIntensity: 0.5, hemiIntensity: 1.05,
-  exposure: 1.12, bloomThreshold: 1.0, bloomStrength: 0.32, glowCap: 0.1,
+  fillColor: '#5a76b8', fillIntensity: 0.65, hemiIntensity: 1.32,
+  exposure: 1.30, bloomThreshold: 1.0, bloomStrength: 0.32, glowCap: 0.1,
   contactCore: 0.42, contactPenumbra: 0.3,
   source: 'moon camera-left + warm car windows/lantern/headlamp (all visible)',
 };
@@ -368,9 +368,9 @@ export const SHOTS: Shot[] = [
    cam: [0.3, 5.1, 5.2], look: [0.1, 4.35, -0.8], label: 'signal bell rings, Wren pulls coupling pin ECU',
    chars: {wren: {pos: [-0.95, 3.75, -0.9], expr: 'shock', pose: 'pull', gaze: H(-2.4, 1.6, 0.6)}}},
   {id: 's21', start: 42, end: 44.5, zone: 'switch', kind: 'medium', delta: 3, longTake: true,
-   cam: [-1.6, 2.6, 8.6], camTo: [0.4, 2.6, 9.4], look: [-0.9, 2.3, -1], lookTo: [0.2, 2.3, -1],
+   cam: [-0.9, 2.9, 11.5], camTo: [0.2, 2.9, 12.0], look: [-0.7, 2.5, -1], lookTo: [0, 2.5, -1],
    label: 'LONG TAKE face-off <5m: Vex baggage door vs Elias at switch, gap widening',
-   chars: {vex: {pos: [-2.3, 1.15, -1.2], expr: 'gasp', pose: 'handsUp', gaze: H(-0.35, 2.6, 0.3)},
+   chars: {vex: {pos: [-1.9, 1.15, -1.2], expr: 'gasp', pose: 'handsUp', gaze: H(-0.35, 2.6, 0.3)},
            elias: {pos: [-0.35, 0, 0.3], expr: 'smug', pose: 'lever', gaze: H(-2.3, 3.6, -1.2), prop: 'lantern'}}},
   {id: 's22', start: 44.5, end: 47, zone: 'switch', kind: 'medium', delta: 2,
    cam: [0, 2.9, 11.4], look: [0, 2.25, -1], label: 'Elias flips switch, padlocks it, takes handle, boards dining car',
@@ -400,7 +400,7 @@ export const SHOTS: Shot[] = [
            wren: {pos: [1.35, 0.72, -0.6], expr: 'laugh', pose: 'present', gaze: H(-0.35, 3.2)},
            rosa: {pos: [-1.15, 0.72, -0.6], expr: 'grin', pose: 'hug', gaze: H(-0.35, 3.2)}}},
   {id: 's29', start: 59.5, end: 62, zone: 'station', kind: 'medium', delta: 2,
-   cam: [0, 2.15, 7.8], look: [0, 2.25, -0.8], label: 'Elias lantern + switch handle before station sign, memory line', extras: 3,
+   cam: [0, 2.4, 9.4], look: [0, 2.4, -0.8], label: 'Elias lantern + switch handle before station sign, memory line', extras: 3,
    cat: [1.9, 2.8, -0.7],
    chars: {elias: {pos: [-0.75, 0, -0.45], expr: 'soft', pose: 'lantern', side: 'R', gaze: H(-0.7, 2.55, 5), prop: 'lantern'},
            rosa: {pos: [-2.05, 0, -0.7], expr: 'soft', pose: 'idle', gaze: H(-0.75)},
