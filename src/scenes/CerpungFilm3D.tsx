@@ -160,10 +160,17 @@ const CardChar: React.FC<{
         <spriteMaterial map={makeHaloTexture(spec.rim)} transparent opacity={0.26}
           blending={THREE.AdditiveBlending} depthWrite={false} />
       </sprite>
-      <mesh position={[0, height / 2, 0]}>
+      <mesh position={[0, height / 2 - height * (42 / 768), 0]}>
         <planeGeometry args={[w, height]} />
         <meshBasicMaterial map={tex} transparent alphaTest={0.08} side={THREE.DoubleSide} />
       </mesh>
+      {/* salju menumpuk di kepala & bahu */}
+      {[[0, 0.97, 0.30], [-0.26, 0.79, 0.24], [0.26, 0.79, 0.24]].map(([ox, oy, ow], i) => (
+        <mesh key={i} position={[ox * w, oy * height - height * (42 / 768), 0.03]} scale={[1, 0.24, 0.45]}>
+          <sphereGeometry args={[ow * w * 0.20, 12, 8]} />
+          <meshBasicMaterial color="#cddcf4" transparent opacity={0.88} />
+        </mesh>
+      ))}
       {/* pool cahaya berwarna + contact shadow menempel permukaan */}
       <mesh position={[0, 0.03, 0.05]} rotation={[-Math.PI / 2, 0, 0]}>
         <planeGeometry args={[w * 1.7, w * 0.85]} />
@@ -210,9 +217,9 @@ const Car: React.FC<{u: number; color: string; trim: string; lit?: number; frame
           <meshStandardMaterial map={side} roughness={0.5} metalness={0.2} />
         </mesh>
       ))}
-      {/* snow roof cap */}
+      {/* snow roof cap tebal + gundukan salju di punggung atap */}
       <mesh position={[0, 3.05, 0]} rotation={[Math.PI / 2, 0, 0]}>
-        <cylinderGeometry args={[1.58, 1.58, CAR_L - 0.3, 18, 1, false, Math.PI, Math.PI]} />
+        <cylinderGeometry args={[1.66, 1.66, CAR_L - 0.3, 18, 1, false, Math.PI, Math.PI]} />
         <meshStandardMaterial map={roofTex()} roughness={0.92} />
       </mesh>
       {/* windows: emissive menempel dinding, dua sisi */}
@@ -541,66 +548,227 @@ const Landscape: React.FC<{frame: number}> = ({frame}) => {
           <meshStandardMaterial color="#3d4f7d" roughness={1} flatShading />
         </mesh>
       ))}
-      {/* moon */}
-      <mesh position={[95, 88, -300]}>
-        <sphereGeometry args={[11, 24, 18]} />
-        <meshBasicMaterial color="#e8eefc" fog={false} />
-      </mesh>
-      <sprite position={[95, 88, -299]} scale={[64, 64, 1]}>
-        <spriteMaterial map={makeHaloTexture('#bcd2ff')} transparent opacity={0.5}
+    </group>
+  );
+};
+
+/* ---------------- langit hidup: bulan termotivasi, awan, burung, Santa ----
+   Bulan di arah cahaya utama (directional dari posisi yang sama).
+   Awan berlapis mengelilingi dunia dan bergerak; burung + Santa rusa
+   siluet melintasi bulan/awan. Semua deterministik fungsi frame. */
+const MOON_POS = new THREE.Vector3(-240, 50, 178);
+const santaTex = () => canvasTex('santa-silhouette', 1024, 256, (c) => {
+  c.clearRect(0, 0, 1024, 256);
+  c.fillStyle = '#070d24'; c.strokeStyle = '#070d24'; c.lineCap = 'round';
+  const deer = (x: number, y: number, s: number, ph: number) => {
+    c.beginPath(); c.ellipse(x, y, 52 * s, 20 * s, -0.08, 0, Math.PI * 2); c.fill(); // badan
+    c.lineWidth = 13 * s;
+    c.beginPath(); c.moveTo(x + 42 * s, y - 8 * s); c.lineTo(x + 74 * s, y - 44 * s); c.stroke(); // leher
+    c.beginPath(); c.ellipse(x + 86 * s, y - 50 * s, 20 * s, 11 * s, 0.5, 0, Math.PI * 2); c.fill(); // kepala
+    c.lineWidth = 5 * s; // tanduk
+    for (const d of [-1, 1]) {
+      c.beginPath(); c.moveTo(x + 78 * s, y - 58 * s);
+      c.quadraticCurveTo(x + (66 + d * 8) * s, y - 92 * s, x + (52 + d * 16) * s, y - 104 * s); c.stroke();
+      c.beginPath(); c.moveTo(x + 70 * s, y - 80 * s); c.lineTo(x + (86 + d * 6) * s, y - 96 * s); c.stroke();
+    }
+    c.lineWidth = 9 * s; // kaki berlari
+    const legs: [number, number, number, number][] = [
+      [34, 14, 62, 44], [26, 16, 4, 48], [-34, 14, -64, 40], [-26, 16, -2, 50]];
+    legs.forEach(([ax, ay, bx, by], i) => {
+      const sw = Math.sin(ph + i * 1.7) * 10 * s;
+      c.beginPath(); c.moveTo(x + ax * s, y + ay * s);
+      c.quadraticCurveTo(x + (ax + bx) / 2 * s, y + (ay + by) / 2 * s + 8 * s, x + bx * s + sw, y + by * s); c.stroke();
+    });
+    c.beginPath(); c.moveTo(x - 50 * s, y - 10 * s); c.lineTo(x - 68 * s, y - 24 * s); c.lineWidth = 8 * s; c.stroke(); // ekor
+  };
+  deer(760, 118, 0.92, 0); deer(585, 132, 0.82, 2.1); deer(425, 120, 0.74, 4.2);
+  c.lineWidth = 3.5; // tali kekang
+  c.beginPath(); c.moveTo(300, 128); c.quadraticCurveTo(520, 92, 838, 84); c.stroke();
+  c.beginPath(); c.moveTo(300, 140); c.quadraticCurveTo(500, 122, 672, 104); c.stroke();
+  // kereta luncur + Santa + karung
+  c.lineWidth = 10;
+  c.beginPath(); c.moveTo(120, 188); c.quadraticCurveTo(230, 202, 318, 178);
+  c.quadraticCurveTo(338, 172, 332, 150); c.stroke(); // runner melengkung
+  c.beginPath(); c.moveTo(150, 150); c.lineTo(150, 186); c.moveTo(268, 152); c.lineTo(268, 188); c.stroke();
+  c.beginPath(); c.ellipse(215, 142, 78, 30, 0, 0, Math.PI * 2); c.fill(); // badan sleigh
+  c.beginPath(); c.ellipse(150, 104, 42, 46, 0, 0, Math.PI * 2); c.fill(); // karung hadiah
+  c.beginPath(); c.ellipse(238, 96, 34, 44, -0.15, 0, Math.PI * 2); c.fill(); // badan Santa
+  c.beginPath(); c.arc(252, 48, 21, 0, Math.PI * 2); c.fill(); // kepala
+  c.beginPath(); c.moveTo(232, 38); c.quadraticCurveTo(252, 2, 292, 26);
+  c.quadraticCurveTo(262, 30, 272, 44); c.closePath(); c.fill(); // topi
+  c.lineWidth = 13;
+  c.beginPath(); c.moveTo(252, 92); c.quadraticCurveTo(292, 104, 306, 130); c.stroke(); // lengan pegang tali
+});
+const birdsTex = () => canvasTex('birds-silhouette', 512, 256, (c, rng) => {
+  c.clearRect(0, 0, 512, 256);
+  c.strokeStyle = '#0a122e'; c.lineCap = 'round';
+  for (let i = 0; i < 15; i++) {
+    const x = 40 + (i % 5) * 96 + rng() * 34, y = 36 + Math.floor(i / 5) * 72 + rng() * 30;
+    const s = 13 + rng() * 12, flap = rng() * 8;
+    c.lineWidth = 5.5;
+    c.beginPath(); c.moveTo(x - s, y - flap);
+    c.quadraticCurveTo(x - s * 0.35, y + 5, x, y);
+    c.quadraticCurveTo(x + s * 0.35, y + 5, x + s, y - flap); c.stroke();
+  }
+});
+const SkyLife: React.FC<{frame: number}> = ({frame}) => {
+  const clouds = useMemo(() => {
+    const rng = mulberry(4242);
+    return Array.from({length: 52}, (_, i) => ({
+      ang: (i / 52) * Math.PI * 2 + rng() * 0.22,
+      r: 195 + rng() * 105, y: 34 + rng() * 46,
+      w: 62 + rng() * 88, h: 13 + rng() * 17,
+      op: 0.22 + rng() * 0.26, sp: 0.00016 + rng() * 0.0003,
+      tint: rng() > 0.45 ? '#46598c' : '#2c3d6b',
+    }));
+  }, []);
+  // Santa melintasi bulan: lintasan periodik 390 frame, tepat di depan bulan di tengah
+  const santaT = (((frame + 377) % 390) / 390);
+  const santaX = MOON_POS.x - (santaT - 0.5) * 330;
+  const santaY = MOON_POS.y + 17 + Math.sin(santaT * Math.PI * 2) * 7;
+  const birdT = ((frame * 0.55 + 140) % 520) / 520;
+  const bird2T = ((frame * 0.4 + 330) % 520) / 520;
+  return (
+    <group>
+      {/* bulan: sumber cahaya utama, halo + kawah */}
+      <sprite position={MOON_POS.clone().add(new THREE.Vector3(0, 0, -4))} scale={[150, 150, 1]}>
+        <spriteMaterial map={makeHaloTexture('#bcd2ff')} transparent opacity={0.55}
           blending={THREE.AdditiveBlending} depthWrite={false} fog={false} />
+      </sprite>
+      <mesh position={MOON_POS}>
+        <sphereGeometry args={[17, 32, 24]} />
+        <meshBasicMaterial color="#f2f6ff" fog={false} />
+      </mesh>
+      {[[-5, 4, 3.4], [6, -3, 4.4], [1, 8, 2.4], [-8, -6, 2.8], [9, 7, 2.0]].map(([ox, oy, r], i) => (
+        <mesh key={i} position={[MOON_POS.x + ox, MOON_POS.y + oy, MOON_POS.z + 16.2]}>
+          <circleGeometry args={[r, 20]} />
+          <meshBasicMaterial color="#c9d6f2" transparent opacity={0.75} fog={false} />
+        </mesh>
+      ))}
+      {/* awan berlapis bergerak mengelilingi dunia */}
+      {clouds.map((cl, i) => {
+        const a = cl.ang + frame * cl.sp;
+        return (
+          <sprite key={i} position={[Math.sin(a) * cl.r, cl.y, Math.cos(a) * cl.r - 40]}
+            scale={[cl.w, cl.h, 1]}>
+            <spriteMaterial map={makeHaloTexture(cl.tint)} transparent opacity={cl.op}
+              depthWrite={false} fog={false} />
+          </sprite>
+        );
+      })}
+      {/* burung siluet dua kawanan */}
+      <sprite position={[-150 - birdT * 170, 58 + Math.sin(frame * 0.03) * 4, 235]} scale={[74, 37, 1]}>
+        <spriteMaterial map={birdsTex()} transparent opacity={0.92} depthWrite={false} fog={false} />
+      </sprite>
+      <sprite position={[190 - bird2T * 380, 52 + Math.cos(frame * 0.025) * 5, -245]} scale={[56, 28, 1]}>
+        <spriteMaterial map={birdsTex()} transparent opacity={0.8} depthWrite={false} fog={false} />
+      </sprite>
+      {/* Santa + rusa siluet melintasi bulan/awan */}
+      <sprite position={[santaX, santaY, MOON_POS.z + 26]} scale={[152, 38, 1]}>
+        <spriteMaterial map={santaTex()} transparent opacity={0.96} depthWrite={false} fog={false} />
       </sprite>
     </group>
   );
 };
 
-/* ---------------- atmosphere: snow streaks + steam ---------------- */
-const SnowStreaks: React.FC<{frame: number; center: THREE.Vector3}> = ({frame, center}) => {
-  const N = 850;
+/* ---------------- atmosphere: snow streaks + steam ----------------
+   Salju deras 3 lapis kedalaman, billboard streak menghadap kamera dan
+   dimiringkan searah angin/kecepatan kereta, ukuran diskalakan terhadap
+   jarak supaya terbaca di layar ponsel dari sudut kamera mana pun.
+   Deterministik: posisi murni fungsi frame + seed. */
+type SnowLayer = {n: number; dMin: number; dMax: number; len: [number, number];
+  thick: number; opacity: number; speed: number; seed: number};
+const SNOW_LAYERS: SnowLayer[] = [
+  // dekat kamera: flake besar blur melintas (bokeh salju)
+  {n: 300, dMin: 3.5, dMax: 13, len: [0.040, 0.085], thick: 0.34, opacity: 0.34, speed: 0.020, seed: 11},
+  // tengah: streak utama pembawa kesan hujan salju deras
+  {n: 1250, dMin: 13, dMax: 42, len: [0.013, 0.030], thick: 0.16, opacity: 0.82, speed: 0.013, seed: 23},
+  // jauh: padat kecil mengisi langit & latar
+  {n: 1200, dMin: 42, dMax: 105, len: [0.007, 0.016], thick: 0.18, opacity: 0.62, speed: 0.008, seed: 37},
+];
+const SnowLayerMesh: React.FC<{frame: number; camPos: THREE.Vector3;
+  right: THREE.Vector3; up: THREE.Vector3; fwd: THREE.Vector3;
+  camQuat: THREE.Quaternion; layer: SnowLayer}> =
+({frame, camPos, right, up, fwd, camQuat, layer}) => {
   const seeds = useMemo(() => {
-    const rng = mulberry(99);
-    return Array.from({length: N}, () => ({x: rng(), y: rng(), z: rng(), s: 0.6 + rng() * 0.9}));
-  }, []);
-  const geo = useMemo(() => new THREE.BoxGeometry(0.02, 0.02, 1), []);
-  const mat = useMemo(() => new THREE.MeshBasicMaterial({color: '#dfe9ff', transparent: true, opacity: 0.3}), []);
+    const rng = mulberry(layer.seed);
+    return Array.from({length: layer.n}, () => ({
+      x: rng() * 2 - 1, y: rng() * 2 - 1, d: rng(), s: 0.65 + rng() * 0.7,
+      len: layer.len[0] + rng() * (layer.len[1] - layer.len[0]),
+      tilt: -0.42 + rng() * 0.22,
+    }));
+  }, [layer]);
+  const geo = useMemo(() => new THREE.PlaneGeometry(1, 1), []);
+  const mat = useMemo(() => new THREE.MeshBasicMaterial({
+    map: makeHaloTexture('#ffffff'), color: '#f2f7ff', transparent: true,
+    opacity: layer.opacity, depthWrite: false, side: THREE.DoubleSide,
+  }), [layer]);
   const ref = React.useRef<THREE.InstancedMesh>(null);
   React.useLayoutEffect(() => {
     const m = ref.current; if (!m) return;
     const dummy = new THREE.Object3D();
-    const W = 90, H = 42, D = 110;
-    for (let i = 0; i < N; i++) {
+    const qTilt = new THREE.Quaternion();
+    const zAxis = new THREE.Vector3(0, 0, 1);
+    for (let i = 0; i < layer.n; i++) {
       const sd = seeds[i];
-      // angin hampir horizontal + kecepatan kereta: streak miring panjang
-      const x = ((sd.x * W + frame * 0.55 * sd.s) % W) - W / 2;
-      const y = H - ((sd.y * H + frame * 0.16 * sd.s) % H);
-      const z = ((sd.z * D + frame * 1.15 * sd.s) % D) - D / 2;
-      dummy.position.set(center.x + x, y - 6, center.z + z);
-      dummy.rotation.set(0.32, 0.5, 0.12);
-      dummy.scale.set(1, 1, (0.22 + sd.s * 0.34));
+      const dist = layer.dMin + sd.d * (layer.dMax - layer.dMin);
+      // frustum pada jarak dist (fov vertikal 46°, aspek 9:16)
+      const halfH = Math.tan(THREE.MathUtils.degToRad(23)) * dist;
+      const halfW = halfH * (1080 / 1920);
+      // angin + kecepatan kereta: meluncur menyamping & jatuh, wrap penuh
+      const drift = frame * layer.speed * sd.s;
+      let fx = sd.x - drift * 2.6;
+      fx = ((fx + 1.25) % 2.5 + 2.5) % 2.5 - 1.25;
+      let fy = sd.y - drift * 1.15;
+      fy = ((fy + 1.2) % 2.4 + 2.4) % 2.4 - 1.2;
+      dummy.position.copy(camPos)
+        .addScaledVector(fwd, dist)
+        .addScaledVector(right, fx * halfW)
+        .addScaledVector(up, fy * halfH);
+      qTilt.setFromAxisAngle(zAxis, sd.tilt);
+      dummy.quaternion.copy(camQuat).multiply(qTilt);
+      const len = sd.len * dist;
+      dummy.scale.set(len, Math.max(len * layer.thick, dist * 0.0016), 1);
       dummy.updateMatrix();
       m.setMatrixAt(i, dummy.matrix);
     }
     m.instanceMatrix.needsUpdate = true;
-  }, [frame, center, seeds]);
-  return <instancedMesh ref={ref} args={[geo, mat, N]} frustumCulled={false} />;
+  }, [frame, camPos, right, up, fwd, camQuat, layer, seeds]);
+  return <instancedMesh ref={ref} args={[geo, mat, layer.n]} frustumCulled={false} renderOrder={20} />;
+};
+const SnowStreaks: React.FC<{frame: number; camPos: THREE.Vector3; look: THREE.Vector3}> =
+({frame, camPos, look}) => {
+  const fwd = look.clone().sub(camPos).normalize();
+  const right = new THREE.Vector3().crossVectors(fwd, new THREE.Vector3(0, 1, 0)).normalize();
+  const up = new THREE.Vector3().crossVectors(right, fwd).normalize();
+  const camQuat = new THREE.Quaternion().setFromRotationMatrix(
+    new THREE.Matrix4().lookAt(new THREE.Vector3(), fwd.clone().negate(), up));
+  return (
+    <group>
+      {SNOW_LAYERS.map((layer) => (
+        <SnowLayerMesh key={layer.seed} frame={frame} camPos={camPos}
+          right={right} up={up} fwd={fwd} camQuat={camQuat} layer={layer} />
+      ))}
+    </group>
+  );
 };
 const Steam: React.FC<{frame: number; origin: THREE.Vector3}> = ({frame, origin}) => {
-  const puffs = useMemo(() => Array.from({length: 26}, (_, i) => i), []);
+  const puffs = useMemo(() => Array.from({length: 40}, (_, i) => i), []);
   return (
     <group>
       {puffs.map((i) => {
-        const life = ((frame * 0.014 + i / 26) % 1);
+        const life = ((frame * 0.016 + i / 40) % 1);
         const p = origin.clone().add(new THREE.Vector3(
-          Math.sin(i * 2.7 + life * 5) * (0.4 + life * 2.2) + life * 7.5,
-          life * 7.5,
-          life * 17 + Math.cos(i * 1.9) * life * 1.6,
+          Math.sin(i * 2.7 + life * 5) * (0.5 + life * 3.2) + life * 11,
+          life * 10.5,
+          life * 26 + Math.cos(i * 1.9) * life * 2.4,
         ));
-        const s = 1.1 + life * 6.4;
+        const s = 1.9 + life * 11.5;
         const warm = life < 0.3;
         return (
-          <sprite key={i} position={p} scale={[s, s * 0.82, 1]}>
-            <spriteMaterial map={makeHaloTexture(warm ? '#ffd9b0' : '#aebfe0')} transparent
-              opacity={0.34 * (1 - life) * Math.min(1, life * 6)} depthWrite={false} />
+          <sprite key={i} position={p} scale={[s, s * 0.8, 1]}>
+            <spriteMaterial map={makeHaloTexture(warm ? '#ffd9b0' : '#c3d2ee')} transparent
+              opacity={0.52 * (1 - life) * Math.min(1, life * 5)} depthWrite={false} />
           </sprite>
         );
       })}
@@ -734,7 +902,9 @@ const Interior: React.FC<{frame: number; camPos: THREE.Vector3}> = ({frame, camP
 
 /* ---------------- shot grammar: kamera ruang penuh ---------------- */
 type Shot = {name: string; from: THREE.Vector3; to: THREE.Vector3; lookFrom: THREE.Vector3; lookTo: THREE.Vector3};
-const roofChar = (u: number, lat = 0) => curvePoint(u, lat, ROOF_Y);
+const roofSurfaceY = (lat: number) =>
+  3.05 + Math.sqrt(Math.max(0, 1.66 * 1.66 - lat * lat)) + 0.02;
+const roofChar = (u: number, lat = 0) => curvePoint(u, lat, roofSurfaceY(lat));
 function shots(): Shot[] {
   const c = (u: number, lat: number, h: number) => curvePoint(u, lat, h);
   return [
@@ -781,7 +951,8 @@ const Scene: React.FC<{frame: number}> = ({frame: rawFrame}) => {
     <>
       <fogExp2 attach="fog" args={['#22335f', 0.0028]} />
       <hemisphereLight args={['#93b2e8', '#2a3358', 1.5]} />
-      <directionalLight position={[60, 80, -120]} intensity={1.9} color="#bcd2ff" castShadow
+      {/* cahaya utama termotivasi bulan: arah persis dari bulan di langit */}
+      <directionalLight position={[-240, 50, 178]} intensity={2.3} color="#cfe0ff" castShadow
         shadow-mapSize={[2048, 2048]} shadow-camera-left={-70} shadow-camera-right={70}
         shadow-camera-top={70} shadow-camera-bottom={-70} shadow-camera-far={320} shadow-bias={-0.0016} shadow-normalBias={0.6} />
       <ambientLight intensity={0.42} color="#4a5f9e" />
@@ -792,6 +963,7 @@ const Scene: React.FC<{frame: number}> = ({frame: rawFrame}) => {
           fragmentShader="varying vec3 vP; void main(){ float h=clamp(normalize(vP).y*1.6+0.25,0.0,1.0); vec3 c=mix(vec3(0.10,0.15,0.32),vec3(0.03,0.05,0.16),h); c+=vec3(0.10,0.05,0.01)*pow(1.0-h,3.0); gl_FragColor=vec4(c,1.0); }" />
       </mesh>
       <Landscape frame={frame} />
+      <SkyLife frame={frame} />
       <Viaduct />
       <Rails />
       <Lamps frame={frame} />
@@ -807,7 +979,10 @@ const Scene: React.FC<{frame: number}> = ({frame: rawFrame}) => {
           faceYaw={curveYaw(rc.u) + (i % 2 ? 0.5 : -0.4)} />
       ))}
       <Steam frame={frame} origin={steamOrigin} />
-      <SnowStreaks frame={frame} center={camPos.clone().add(look.clone().sub(camPos).normalize().multiplyScalar(26))} />
+      {/* salju hanya eksterior; interior salju terlihat lewat jendela */}
+      {shotIdx !== 6 && shotIdx !== 7 && (
+        <SnowStreaks frame={frame} camPos={camPos} look={look} />
+      )}
       <Interior frame={frame} camPos={camPos} />
       <Post strength={0.55} threshold={0.82} vignette={0.16} />
     </>
