@@ -420,3 +420,57 @@ scene (`src/scenes/cerpungV3Data.ts`: `V3_FRAMES`, `V3_FPS`, `poseV3At(frame)`).
   ALGORITMA (sinyal hook 1-3 dtk, retention curve, completion, loop,
   share/save/comment trigger, watch time, sinyal negatif scroll-away).
   Temuan keduanya masuk loop perbaikan.
+
+## Kaidah shot grammar + dunia hidup (verdict user 2026-12-21, belajar dulu)
+Bedah terukur: pachinko 31 shot keras/64,3 dtk (median 2,0 dtk), kita
+35 shot/48 dtk template identik 3 episode. Pachinko: set berubah 43%
+cut, skala 60%, subjek 57%, informasi baru 100%, cut >=2 perubahan
+100%, cut hanya ganti pembicara kanan-kiri 0/30. Kita: 1 set 35/35,
+sudut frontal 35/35, 79% cut tanpa informasi baru, 59% setup ulangan,
+14-20 mikro-jump punch-in 3-5% per video. Itulah patah-patah: delta
+semantik kecil, ritme metronom.
+
+### Aturan keras cut vs long take
+- Cut sah HANYA bila >=2 dari {set, skala, sudut, subjek, informasi}
+  berubah signifikan, target 3. Satu perubahan = long take camera
+  movement / pop / karakter masuk frame, bukan cut.
+- Ganti pembicara kanan-kiri TIDAK PERNAH cukup alasan cut. Percakapan
+  dua orang sejajar = long take: kamera truck/push/reframe halus dari
+  shot A ke B, atau two-shot hidup. Reverse-shot wajib sekalian ganti
+  skala+sudut (two-shot->OTS CU, frontal->profil) + prop/gestur baru.
+- Setiap cut wajib informasi baru yang bisa disebutkan satu frasa;
+  tidak bisa disebutkan = cut dekoratif, hapus.
+- Wide hanya geografi/sistem baru (~1/5 shot), CU reaksi/prop/
+  punchline, insert bukti payoff (boleh 0,3 dtk, kembali ke reaksi).
+- Shot kembali tidak pernah framing persis sama; setup (subjek+skala+
+  sudut) ulangan <=25% cut. Template shot tidak boleh identik antar
+  episode: grammar diturunkan dari cerita, bukan jadwal tetap.
+- Mikro-jump dilarang: punch-in jump 3-5% dan pop-in tanpa sebab =
+  gate gagal. Perubahan skala dalam shot harus gerakan kamera kontinu.
+- Ritme median ~2,0 dtk/shot; <1 dtk hanya insert/reaksi; >=3 dtk
+  establishing/prop yang perlu dibaca. Bukan metronom 1,3 dtk.
+- Gate signifikansi shot (pra-render, dari beat sheet): tiap cut
+  dideklarasikan delta {set,skala,sudut,subjek,info}; cut <2 delta
+  ditolak; % cut info-baru >=80%; set berbeda >=4 per 48-60 dtk;
+  sudut non-frontal >=30% shot; setup ulangan <=25%.
+
+### Checklist dunia hidup (benchmark e6 kepala desa)
+- Peta >=6 zona satu koordinat; >=2 landmark terlihat dari >=3 zona;
+  pembuka/penutup callback geografi. Bukan satu dinding panggung.
+- Shot lebar >=4 lapis kedalaman; bidang flat tanpa tekstur <=15%.
+- Edge-density median >=8% (270x480), puncak >=11%; value siang
+  155-170, saturasi 105-125 (library kita 198/76 = pucat, gagal).
+- Aktivitas latar >=8 karakter aktivitas mandiri berbeda, >=1 hewan/
+  kendaraan, >=2 gerak ambien per shot lebar; nol pose latar identik
+  berulang. Dunia tidak mati saat dialog berhenti.
+- Cahaya satu sumber terbaca arahnya, bayangan kontak+arah konsisten,
+  tekstur cahaya bergerak (dappled/refleksi); rim/partikel cerpung
+  tetap wajib per matriks kondisi.
+- >=5 material bertekstur per zona; nol dinding/lantai flat >1/3 frame.
+- >=8 signage terbaca penuh nol terpotong; >=1 benda tokoh muncul
+  hook-tengah-callback teks persis; >=1 insert bukti perubahan dunia.
+- Transformasi dunia >=3 fase terukur, keadaan kontinu antar fase.
+- Kamera dunia: hard cut <=6/50 dtk di zona sama (long take/tracking
+  antar zona terlihat, bukan teleport), reframing beat <=2,2 dtk.
+- Lampaui e6: nol morph, nol signage ganda/garbled, nol muncul-hilang,
+  nol keadaan dunia bocor sebelum waktunya.
