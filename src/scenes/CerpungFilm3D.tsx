@@ -12,7 +12,7 @@ import {Post} from './CerpungStoryTest';
 import {FILM_CAST, makeCharacterTexture, makeHaloTexture, makePoolTexture} from './film3d/characterCard';
 
 export const FILM_FPS = 30;
-export const FILM_FRAMES = 390; // 13 shot x 30 frame (shot 13 = parallax pair)
+export const FILM_FRAMES = 720; // video proof film 24 dtk: 12 shot x 60 frame (2 dtk/shot)
 
 /* ---------------- deterministic rng ---------------- */
 const mulberry = (seed: number) => () => {
@@ -622,9 +622,10 @@ const SkyLife: React.FC<{frame: number}> = ({frame}) => {
       tint: rng() > 0.45 ? '#46598c' : '#2c3d6b',
     }));
   }, []);
-  // Santa melintasi bulan: lintasan periodik 390 frame, tepat di depan bulan di tengah
-  const santaT = (((frame + 377) % 390) / 390);
-  const santaX = MOON_POS.x - (santaT - 0.5) * 330;
+  // Santa melintasi bulan: periodik 720 frame, tepat di depan bulan pada
+  // shot 09 low-hero (frame 510), bergerak kiri->kanan searah rusa memimpin
+  const santaT = (((frame + 570) % 720) / 720);
+  const santaX = MOON_POS.x + (santaT - 0.5) * 330;
   const santaY = MOON_POS.y + 30 + Math.sin(santaT * Math.PI * 2) * 7;
   const birdT = ((frame * 0.55 + 140) % 520) / 520;
   const bird2T = ((frame * 0.4 + 330) % 520) / 520;
@@ -680,16 +681,34 @@ type SnowLayer = {n: number; dMin: number; dMax: number; len: [number, number];
   thick: number; opacity: number; speed: number; seed: number};
 const SNOW_LAYERS: SnowLayer[] = [
   // dekat kamera: flake besar blur melintas (bokeh salju)
-  {n: 300, dMin: 3.5, dMax: 13, len: [0.040, 0.085], thick: 0.34, opacity: 0.34, speed: 0.020, seed: 11},
-  // tengah: streak utama pembawa kesan hujan salju deras
-  {n: 1250, dMin: 13, dMax: 42, len: [0.013, 0.030], thick: 0.16, opacity: 0.82, speed: 0.013, seed: 23},
+  {n: 105, dMin: 3.5, dMax: 13, len: [0.032, 0.065], thick: 0.30, opacity: 0.22, speed: 0.020, seed: 11},
+  // tengah: streak utama pembawa kesan hujan salju
+  {n: 640, dMin: 13, dMax: 42, len: [0.012, 0.027], thick: 0.15, opacity: 0.72, speed: 0.013, seed: 23},
   // jauh: padat kecil mengisi langit & latar
-  {n: 1200, dMin: 42, dMax: 105, len: [0.007, 0.016], thick: 0.18, opacity: 0.62, speed: 0.008, seed: 37},
+  {n: 620, dMin: 42, dMax: 105, len: [0.007, 0.015], thick: 0.17, opacity: 0.52, speed: 0.008, seed: 37},
+];
+/* Aturan salju per jarak shot (user 2026-12-21): tebal hanya shot jauh/wide,
+   menipis mengikuti shot sampai close-up; flake dekat kamera dimatikan di
+   close-up agar wajah bersih. [densitasAwal, densitasAkhir, dekatAwal, dekatAkhir]
+   diinterpolasi sepanjang shot mengikuti gerakan kamera mendekat. */
+const SNOW_BY_SHOT: [number, number, number, number][] = [
+  [1.00, 1.00, 1.00, 1.00], // 01 wide diagonal — deras
+  [0.55, 0.42, 0.45, 0.30], // 02 roof dolly — medium menipis
+  [0.42, 0.36, 0.28, 0.20], // 03 side tracking — medium-close
+  [0.68, 0.60, 0.55, 0.45], // 04 reverse — medium-wide
+  [1.00, 0.92, 0.70, 0.60], // 05 crane aerial — wide deras
+  [0.20, 0.16, 0.00, 0.00], // 06 OTS roof — close-up tipis, dekat mati
+  [0.00, 0.00, 0.00, 0.00], // 07 interior — lewat jendela
+  [0.00, 0.00, 0.00, 0.00], // 08 interior OTS — lewat jendela
+  [0.85, 0.80, 0.70, 0.60], // 09 low hero loco — wide-medium
+  [0.90, 0.85, 0.80, 0.70], // 10 behind — wide
+  [0.38, 0.28, 0.18, 0.08], // 11 dialogue truck — medium-close menipis
+  [1.00, 1.00, 1.00, 1.00], // 12 wide opposite — deras
 ];
 const SnowLayerMesh: React.FC<{frame: number; camPos: THREE.Vector3;
   right: THREE.Vector3; up: THREE.Vector3; fwd: THREE.Vector3;
-  camQuat: THREE.Quaternion; layer: SnowLayer}> =
-({frame, camPos, right, up, fwd, camQuat, layer}) => {
+  camQuat: THREE.Quaternion; layer: SnowLayer; factor: number}> =
+({frame, camPos, right, up, fwd, camQuat, layer, factor}) => {
   const seeds = useMemo(() => {
     const rng = mulberry(layer.seed);
     return Array.from({length: layer.n}, () => ({
@@ -701,11 +720,13 @@ const SnowLayerMesh: React.FC<{frame: number; camPos: THREE.Vector3;
   const geo = useMemo(() => new THREE.PlaneGeometry(1, 1), []);
   const mat = useMemo(() => new THREE.MeshBasicMaterial({
     map: makeHaloTexture('#ffffff'), color: '#f2f7ff', transparent: true,
-    opacity: layer.opacity, depthWrite: false, side: THREE.DoubleSide,
-  }), [layer]);
+    opacity: layer.opacity * (0.45 + 0.55 * Math.min(1, factor)),
+    depthWrite: false, side: THREE.DoubleSide,
+  }), [layer, factor]);
   const ref = React.useRef<THREE.InstancedMesh>(null);
   React.useLayoutEffect(() => {
     const m = ref.current; if (!m) return;
+    m.count = Math.round(layer.n * Math.min(1, Math.max(0, factor)));
     const dummy = new THREE.Object3D();
     const qTilt = new THREE.Quaternion();
     const zAxis = new THREE.Vector3(0, 0, 1);
@@ -733,11 +754,12 @@ const SnowLayerMesh: React.FC<{frame: number; camPos: THREE.Vector3;
       m.setMatrixAt(i, dummy.matrix);
     }
     m.instanceMatrix.needsUpdate = true;
-  }, [frame, camPos, right, up, fwd, camQuat, layer, seeds]);
+  }, [frame, camPos, right, up, fwd, camQuat, layer, seeds, factor]);
   return <instancedMesh ref={ref} args={[geo, mat, layer.n]} frustumCulled={false} renderOrder={20} />;
 };
-const SnowStreaks: React.FC<{frame: number; camPos: THREE.Vector3; look: THREE.Vector3}> =
-({frame, camPos, look}) => {
+const SnowStreaks: React.FC<{frame: number; camPos: THREE.Vector3; look: THREE.Vector3;
+  density: number; near: number}> =
+({frame, camPos, look, density, near}) => {
   const fwd = look.clone().sub(camPos).normalize();
   const right = new THREE.Vector3().crossVectors(fwd, new THREE.Vector3(0, 1, 0)).normalize();
   const up = new THREE.Vector3().crossVectors(right, fwd).normalize();
@@ -745,9 +767,10 @@ const SnowStreaks: React.FC<{frame: number; camPos: THREE.Vector3; look: THREE.V
     new THREE.Matrix4().lookAt(new THREE.Vector3(), fwd.clone().negate(), up));
   return (
     <group>
-      {SNOW_LAYERS.map((layer) => (
+      {SNOW_LAYERS.map((layer, i) => (
         <SnowLayerMesh key={layer.seed} frame={frame} camPos={camPos}
-          right={right} up={up} fwd={fwd} camQuat={camQuat} layer={layer} />
+          right={right} up={up} fwd={fwd} camQuat={camQuat} layer={layer}
+          factor={i === 0 ? near : density} />
       ))}
     </group>
   );
@@ -925,14 +948,15 @@ function shots(): Shot[] {
 }
 export const FILM_SHOTS = shots().map((s) => s.name);
 
-const Scene: React.FC<{frame: number}> = ({frame: rawFrame}) => {
-  const frame = rawFrame >= 360 ? 360 : rawFrame;
+const Scene: React.FC<{frame: number}> = ({frame}) => {
   const camera = useThree((s) => s.camera);
-  const shotIdx = Math.min(12, Math.floor(rawFrame / 30));
-  const local = (rawFrame % 30) / 29;
+  const shotIdx = Math.min(11, Math.floor(frame / 60));
+  const local = (frame % 60) / 59;
   const shot = shots()[shotIdx];
-  // parallax shot: lompat diskrit di tengah agar pasangan still bersih
-  const t = shotIdx === 12 ? (local < 0.5 ? 0 : 1) : ease(local);
+  const t = ease(local);
+  const snowRule = SNOW_BY_SHOT[shotIdx];
+  const snowDensity = lerp(snowRule[0], snowRule[1], t);
+  const snowNear = lerp(snowRule[2], snowRule[3], t);
   const camPos = lerp3(shot.from, shot.to, t);
   const look = lerp3(shot.lookFrom, shot.lookTo, t);
   camera.position.copy(camPos);
@@ -980,8 +1004,9 @@ const Scene: React.FC<{frame: number}> = ({frame: rawFrame}) => {
       ))}
       <Steam frame={frame} origin={steamOrigin} />
       {/* salju hanya eksterior; interior salju terlihat lewat jendela */}
-      {shotIdx !== 6 && shotIdx !== 7 && (
-        <SnowStreaks frame={frame} camPos={camPos} look={look} />
+      {snowDensity > 0 && (
+        <SnowStreaks frame={frame} camPos={camPos} look={look}
+          density={snowDensity} near={snowNear} />
       )}
       <Interior frame={frame} camPos={camPos} />
       <Post strength={0.55} threshold={0.82} vignette={0.16} />

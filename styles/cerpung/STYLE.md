@@ -105,6 +105,32 @@ Sound 4 stem: dialog raja, musik duck 3-6 dB, ambience -30..-25 dBFS
 kontinu lintas cut, foley memberi berat, hening pra-payoff 0,8-1,5 dtk
 dengan ambience tipis. Motif 2-4 nada per karakter terikat warna rim.
 
+#### Balance SFX vs dialog (aturan user 2026-12-21)
+Dialog SELALU paling depan. SFX, ambience, dan musik tidak boleh
+melebihi level dialog: stem non-dialog RMS minimal 6 dB di bawah
+stem dialog dan peak-nya tidak melampaui peak dialog; musik/ambience
+di-ducking 3-6 dB lagi selama dialog aktif (sidechain dari envelope
+dialog, attack <=20 ms, release 250-400 ms), naik kembali hanya di
+jeda. SFX aksen sesaat boleh menonjol di jeda dialog, tidak menutupi
+kata. Gate: `scripts/cerpung-audio-stem-gate.py` mengukur RMS+peak
+per stem sebelum mux; stem non-dialog yang menyamai/melebihi dialog
+= gate gagal, turunkan/ducking lalu ukur ulang.
+
+#### Suara diegetik per sumber (aturan user 2026-12-21)
+Setiap suara diperlakukan sesuai asal fisiknya, bukan satu resep
+untuk semua: radio kabin/telepon = band sempit 300-3400 Hz + static/
+hiss tipis + kompresi keras + sedikit distorsi, level di bawah dialog
+langsung; suara langsung di ruang sama = bersih full-band; bisikan =
+dekat, kering, detail napas, level rendah tapi intim; suara lewat
+dinding/atap/pintu tertutup = lowpass teredam (cutoff 400-900 Hz),
+kehilangan detail konsonan; suara jauh = level turun mengikuti jarak,
+high-frequency berkurang, reverb ruang naik; panning mengikuti
+posisi sumber relatif kamera dan berubah mengikuti gerakan kamera/
+sumber. Gate: deklarasikan perlakuan tiap sumber di beat sheet;
+stem radio wajib terukur band-nya lebih sempit dari stem langsung
+(gate stem memeriksa spectral rolloff radio < langsung), sumber
+tanpa deklarasi asal = gate gagal.
+
 ### Color script emosi
 Rasio biru:oranye bergerak per fase: hook biru + 1 titik oranye →
 titik rendah biru total → payoff oranye dominan. 6-8 color key sebelum
