@@ -559,7 +559,7 @@ const Landscape: React.FC<{frame: number}> = ({frame}) => {
 const MOON_POS = new THREE.Vector3(-240, 50, 178);
 const santaTex = () => canvasTex('santa-silhouette', 1024, 256, (c) => {
   c.clearRect(0, 0, 1024, 256);
-  c.fillStyle = '#070d24'; c.strokeStyle = '#070d24'; c.lineCap = 'round';
+  c.fillStyle = '#000208'; c.strokeStyle = '#000208'; c.lineCap = 'round';
   const deer = (x: number, y: number, s: number, ph: number) => {
     c.beginPath(); c.ellipse(x, y, 52 * s, 20 * s, -0.08, 0, Math.PI * 2); c.fill(); // badan
     c.lineWidth = 13 * s;
@@ -625,7 +625,7 @@ const SkyLife: React.FC<{frame: number}> = ({frame}) => {
   // Santa melintasi bulan: lintasan periodik 390 frame, tepat di depan bulan di tengah
   const santaT = (((frame + 377) % 390) / 390);
   const santaX = MOON_POS.x - (santaT - 0.5) * 330;
-  const santaY = MOON_POS.y + 17 + Math.sin(santaT * Math.PI * 2) * 7;
+  const santaY = MOON_POS.y + 30 + Math.sin(santaT * Math.PI * 2) * 7;
   const birdT = ((frame * 0.55 + 140) % 520) / 520;
   const bird2T = ((frame * 0.4 + 330) % 520) / 520;
   return (
@@ -664,7 +664,7 @@ const SkyLife: React.FC<{frame: number}> = ({frame}) => {
         <spriteMaterial map={birdsTex()} transparent opacity={0.8} depthWrite={false} fog={false} />
       </sprite>
       {/* Santa + rusa siluet melintasi bulan/awan */}
-      <sprite position={[santaX, santaY, MOON_POS.z + 26]} scale={[152, 38, 1]}>
+      <sprite position={[santaX, santaY, MOON_POS.z + 26]} scale={[152, 38, 1]} renderOrder={5}>
         <spriteMaterial map={santaTex()} transparent opacity={0.96} depthWrite={false} fog={false} />
       </sprite>
     </group>
